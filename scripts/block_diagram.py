@@ -30,7 +30,7 @@ box(3.75, ymid, 1.5, 1.0, 'Fixed\nattenuator\n(sets EIRP)', RF)
 box(5.9, ymid, 1.5, 4.9, '1:4\nWilkinson\ndivider\n(printed)', RF)
 arrow((2.5, ymid), (2.95, ymid), RF); arrow((4.55, ymid), (5.1, ymid), RF)
 for i, y in enumerate(ys):
-    box(8.3, y, 2.0, 0.95, f'MAPS-011019\n6-bit phase shifter {i+1}', RF, 8.5)
+    box(8.3, y, 2.0, 0.95, f'PE44820 (addr {i})\n8-bit phase shifter {i+1}', RF, 8.5)
     box(10.5, y, 1.1, 0.95, f'Patch {i+1}', RF, 8.5)
     arrow((6.7, y), (7.25, y), RF); arrow((9.35, y), (9.9, y), RF)
 ax.text(10.5, 2.9, 'aperture-coupled\nλ/2 = 61 mm pitch', ha='center', fontsize=7.5, color='#ccc')
@@ -49,7 +49,7 @@ ax.text(1.62, 4.2, 'SPI', fontsize=8, color=DIG)
 line([(4.3, 2.5), (4.3, 2.85), (8.3, 2.85)], DIG); arrow((8.3, 2.85), (8.3, 3.28), DIG)
 for a, b in zip(ys[::-1][:-1], ys[::-1][1:]):
     arrow((8.3, a + 0.52), (8.3, b - 0.52), DIG)
-ax.text(6.1, 2.97, 'SPI: daisy-chained, common latch', fontsize=8, color=DIG)
+ax.text(6.1, 2.97, 'SPI: shared bus, 4-bit address per chip', fontsize=8, color=DIG)
 line([(4.3, 1.3), (4.3, 1.0)], DIG); arrow((4.3, 1.0), (5.55, 1.0), DIG)
 
 ax.set_ylim(-1.0, 9.6)
