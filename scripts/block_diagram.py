@@ -49,7 +49,7 @@ ax.text(1.62, 4.2, 'SPI', fontsize=8, color=DIG)
 line([(4.3, 2.5), (4.3, 2.85), (8.3, 2.85)], DIG); arrow((8.3, 2.85), (8.3, 3.28), DIG)
 for a, b in zip(ys[::-1][:-1], ys[::-1][1:]):
     arrow((8.3, a + 0.52), (8.3, b - 0.52), DIG)
-ax.text(6.1, 2.97, 'SPI: shared bus, 4-bit address per chip', fontsize=8, color=DIG)
+ax.text(5.2, 2.97, 'SPI: shared bus, 4-bit address per chip', fontsize=8, color=DIG)
 line([(4.3, 1.3), (4.3, 1.0)], DIG); arrow((4.3, 1.0), (5.55, 1.0), DIG)
 
 ax.set_ylim(-1.0, 9.6)
