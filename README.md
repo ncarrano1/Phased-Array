@@ -32,6 +32,8 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 
 Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch and divider dimensions in the layout are placeholders until the HFSS and ADS designs are done.
 
+Firmware for both boards builds and has been checked on the host, but not yet on hardware; see `firmware/README.md`. The PC script that runs the measurements is next.
+
 ## Phase shifter: PE44820 at 2.45 GHz
 
 The PE44820 replaced the MACOM MAPS-011019 on cost. Its nominal band is 1.7–2.2 GHz; 2.45 GHz operation uses the narrowband optimization in pSemi Application Note 45.
@@ -275,6 +277,7 @@ Change the constants and rerun.
 - `scripts/rf_budget.py` — line widths, patch starting dimensions and the loss budget
 - `hardware/` — KiCad projects, BOMs and the generator scripts in `hardware/gen/`
 - `hardware/lib/` — the project's symbols, footprints (`phased_array.pretty`) and 3D models (`phased_array.3dshapes`)
+- `firmware/` — STM32 firmware for both boards: build, programming and the USB command protocol are in `firmware/README.md`
 - `docs/schematics/` — schematic PDFs
 - `docs/layout/` — copper plots and 3D renders of each board
 
