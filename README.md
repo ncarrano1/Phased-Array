@@ -99,6 +99,39 @@ Patch starting point for HFSS, with the patch on L1 and ground on L3:
 - εr anywhere from 4.2 to 4.7 moves resonance by about 140 MHz, more than twice the bandwidth, so the tolerance sweep matters
 - The 2.0 mm version of the same stackup (JLC04201H-7628, core 1.465 mm) is worth one HFSS run for comparison
 
+## Patch simulation (HFSS)
+
+The model is built by `sim/hfss/build_patch.py`. `docs/hfss_patch_guide.md` walks through the same model by hand.
+
+**Model:**
+- **Patch:** one patch on a 70 mm square board, with the board's vias: a 0.4 mm feed via 4.2 mm off centre, and a shorting via at the centre.
+- **Ground:** the 1.05 mm clearance hole in L3 around the feed.
+- **Feed:** a coax wave port, de-embedded to the ground plane.
+- **Substrate:** the two FR-4 layers are merged into one 1.2754 mm substrate at the series-combined εr of 4.57, with tan δ 0.02. Two separate layers exceed the student licence's mesh limit.
+
+### Pass 1: starting dimensions (W 36.7 mm, L 28.4 mm, fo 4.2 mm)
+
+![HFSS model, pass 1: substrate, patch and feed inside the air box](docs/hfss/pass1_model.webp)
+
+The model: the 70 mm FR-4 board with the patch on top, the feed coax below the ground plane, and the air box (radiation boundary) around everything.
+
+| S11 | Smith chart |
+|---|---|
+| ![S11, pass 1](docs/hfss/pass1_s11.webp) | ![Smith chart, pass 1](docs/hfss/pass1_smith.webp) |
+
+| Result | Value |
+|---|---|
+| Resonance (S11 minimum) | 2.385 GHz, 2.7 % below target |
+| S11 at resonance | −6.93 dB (\|Γ\| = 0.45) |
+| Input impedance there | 20.3 + j12.4 Ω |
+
+**What it shows:**
+- **Resonance:** the closed-form starting length is 2.7 % long, which is typical. L comes down to about 28.4 × 2.385 / 2.45 ≈ 27.65 mm.
+- **Undercoupled:** the resonance loop on the Smith chart is small, reaching only about 20–25 Ω, because the feed is too close to the patch centre. The input resistance of a probe-fed patch goes roughly as sin²(π·fo/L). Reaching 50 Ω, with some margin for the reactance below, needs fo of about 8 mm.
+- **Inductive offset:** the whole loop sits on the inductive side. That's the feed via's own reactance, a 0.4 mm probe through 1.28 mm of substrate: about +j18 Ω by the standard probe formula, close to what HFSS shows. The board has it too. The best match will therefore fall slightly above the resonance peak, where the patch turns capacitive and cancels it.
+
+**Next:** sweep fo from 6 to 9 mm, then set L from the new resonance, and repeat until S11 is at least 15 dB down at 2.45 GHz.
+
 ## Loss budget
 
 From the synthesizer pin to one antenna port, without the attenuator:

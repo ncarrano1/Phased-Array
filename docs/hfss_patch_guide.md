@@ -2,6 +2,8 @@
 
 A step-by-step walk-through for someone who hasn't used HFSS before. It builds one patch exactly as the board makes it, tunes it to 2.45 GHz and 50 Ω, runs the FR-4 tolerance sweep, and exports the numbers and pattern the layout and PC software need. Menu names are from Ansys Electronics Desktop (AEDT) 2024–2026. If a menu has moved in your version, the right-click menus in the Project Manager tree usually offer the same command.
 
+**Shortcut:** `sim/hfss/build_patch.py` builds the whole model, with the fixes found on the student licence, and starts the solve. Open a project, then **Automation > Run Script** (or **Tools > Run Script**), and pick the file. From the Windows VM, the repo is under the Mac's shared folder, for example `\\Mac\Home\projects\Phased-Array\sim\hfss\build_patch.py`. It adds a design called `patch_script`; then carry on from part 7 (looking at the results) and part 8 (tuning, where its `Tune_L` and `Tune_fo` parametric setups are ready to run). The manual steps below are the same model built by hand, with two differences: the script uses one substrate box with the series-combined εr of 4.57 (two boxes exceed the student mesh limit), and a 3 mm mesh limit on the patch.
+
 Plan on an afternoon for parts 1–7, the first working model. Tuning and the tolerance sweep (parts 8–10) are mostly waiting for runs.
 
 ## What you're building
@@ -64,8 +66,8 @@ Material properties can only use project variables, whose names start with `$`.
 | `ts` | `1` | Thickness scale, for the tolerance sweep |
 | `h1` | `0.2104mm*ts` | Prepreg thickness (L1 to L2) |
 | `h2` | `1.065mm*ts` | Core thickness (L2 to L3) |
-| `G` | `100mm` | Ground plane and board size, square |
-| `pad` | `31mm` | Air around the model, a quarter wavelength at 2.45 GHz |
+| `G` | `70mm` | Ground plane and board size, square: 15–20 mm of ground beyond the patch, close to the 61 mm each patch gets on the board. 100 mm runs past the student mesh limit |
+| `pad` | `25mm` | Air around the model, about λ/5 at 2.45 GHz. λ/4 (31 mm) is the usual rule, but costs mesh the student licence doesn't have |
 | `rv` | `0.2mm` | Via radius: the board's 0.4 mm drill |
 | `rc` | `1.05mm` | Radius of the hole in the L3 ground around the feed via, measured on the routed board (the 0.8 mm pour clearance kept around RF nets). The coax under the ground uses the same radius so it joins the ground plane cleanly |
 | `m2` | `5mm` | How far L2 is cleared beyond the patch (used in part 11) |
@@ -129,7 +131,7 @@ Then cut the hole:
 | `Short` | Cylinder (axis Z) | `0`, `0`, `0` | `rv` | `h1+h2` | `pec` |
 | `CoaxAir` | Cylinder (axis Z) | `0`, `fo`, `-pad` | `rc` | `pad` | `vacuum` |
 
-The probe runs from the bottom of the coax, through the hole in the ground and both dielectrics, up to the patch. The coax is a quarter wavelength long, so its bottom face can sit on the edge of the air box, where a port has to be. The length is removed again later with de-embedding.
+The probe runs from the bottom of the coax, through the hole in the ground and both dielectrics, up to the patch. The coax is as long as the air gap (`pad`), so its bottom face can sit on the edge of the air box, where a port has to be. The length is removed again later with de-embedding.
 
 ### 4.5 Remove overlaps
 
@@ -187,6 +189,7 @@ The coax's bottom face now lies on the bottom face of the air box. That's intend
    - Solution Frequency: **2.45 GHz**.
    - Maximum Number of Passes: **15**.
    - Maximum Delta S: **0.02**.
+   - On the **Options** tab, set Maximum Refinement Per Pass to **20** %, so the mesh grows gently and stays under the student limit.
    - Click OK. It appears in the tree as `Setup1`.
 2. Right-click `Setup1` and choose **Add Frequency Sweep**:
    - Sweep Type: **Interpolating**.
@@ -309,7 +312,7 @@ I'll put the dimensions into the footprint generator, regenerate the boards, and
 | S11 close to 0 dB everywhere | Nothing is radiating. Check that the probe touches the patch (its height is `pad+h1+h2`), that `Patch` has a boundary, and that the coax wall is assigned |
 | S11 dip far from 2.45 GHz (or none in the sweep) | Usually units: check **Modeler > Units** is mm and the variables have `mm` on them. Widen the sweep to 1.5–3.5 GHz to find it |
 | Not converging in 15 passes | Raise the passes to 20, or add a mesh operation on the patch: select it, then **HFSS > Mesh > Assign Mesh Operation > On Selection > Length Based**, maximum 2 mm |
-| Run stops with a licence or problem-size message | The student licence limits problem size. Shrink `G` to 80 mm and `pad` to 28 mm, or relax Delta S to 0.03 |
+| "Mesh size ... is greater than the limit for simulation in Ansys Electronics Desktop Student" | The student licence caps the mesh (a 100 mm board with 31 mm of air reached 66,713 elements). Use `G = 70mm` and `pad = 25mm`, and 20 % refinement per pass. If it's still over, merge `Core` and `Prepreg` into one 1.29 mm box with εr 4.57 (series-combined): the thin prepreg layer is the biggest element count |
 | Pattern export has many columns | The report had several traces. Make a report with only the Phi = 0deg trace, then export |
 
 ## Later: the four-patch array
