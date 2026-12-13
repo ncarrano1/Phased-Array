@@ -10,16 +10,16 @@ OUT = os.path.join(HERE, "..", "coupons", "coupons.kicad_sch")
 
 R0402 = "Resistor_SMD:R_0402_1005Metric"
 C0402 = "Capacitor_SMD:C_0402_1005Metric"
-SMA = "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+SMA = "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 QW = "70.7R quarter-wave"
 
 s = Schematic("coupons", "2.4 GHz 1x4 phased array: test coupons", paper="A3", date="2026-12-12")
 
 
 def sma(ref, x, y, net, facing_right=False):
-    """Edge SMA with its centre pin at the side facing the circuit."""
-    s.part(ref, "Connector:Conn_Coaxial", "SMA edge", x, y, {1: net, 2: "GND"}, footprint=SMA,
-           mirror=facing_right)
+    """Vertical SMA jack, drawn with its centre pin on the side facing the circuit."""
+    s.part(ref, "Connector:Conn_Coaxial", "SMA vertical", x, y, {1: net, 2: "GND"}, footprint=SMA,
+           mirror=facing_right, fields={"LCSC": "C496549"})
 
 
 def tee(ref, pin, y):

@@ -17,6 +17,7 @@ KICAD_SYMBOLS = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols"
 LOCAL_LIBS = {"phased_array": os.path.join(os.path.dirname(__file__), "..", "lib", "phased_array.kicad_sym")}
 NS = uuid.UUID("6d0c7a52-2f0e-4f0e-9d53-2b9f1c5f6a10")
 NC = None            # use as a net name to place a no-connect flag
+NOT_PARTS = {"phased_array:PATCH", "phased_array:MLIN_QW", "Connector:TestPoint"}      # printed copper: excluded from the BOM
 
 
 def is_power(net):
@@ -183,7 +184,7 @@ class Schematic:
             ref_at, val_at, just = fields_at, (fields_at[0], fields_at[1] + 2.54), "left"
         mir = "\t\t(mirror y)\n" if mirror else ""
         s = (f'\t(symbol\n\t\t(lib_id "{lib_id}")\n\t\t(at {_num(x)} {_num(y)} {rot})\n{mir}\t\t(unit 1)\n'
-             f'\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom {"no" if power else "yes"})\n'
+             f'\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom {"no" if power or lib_id in NOT_PARTS else "yes"})\n'
              f'\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {"yes" if dnp else "no"})\n'
              f'\t\t(uuid "{_uid(self.project, ref)}")\n')
         s += _text_prop("Reference", ref, *ref_at, hide=power, justify=just, angle=fa)

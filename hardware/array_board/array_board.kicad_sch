@@ -6449,6 +6449,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "phased_array:2450LP14B100"
 			(pin_names
 				(offset 1.016)
@@ -6478,7 +6601,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "phased_array:Johanson_2450LP14B100"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7513,13 +7636,9 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Antenna"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "phased_array:PATCH"
 			(pin_names
-				(offset 1.016)
-				(hide yes)
+				(offset 0.508)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -7527,28 +7646,26 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "AE"
-				(at -1.905 1.905 0)
+				(at 6.35 1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
 				)
 			)
-			(property "Value" "Antenna"
-				(at -1.905 0 0)
+			(property "Value" "PATCH"
+				(at 6.35 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7559,7 +7676,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "~"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7570,7 +7687,7 @@
 					)
 				)
 			)
-			(property "Description" "Antenna"
+			(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7581,48 +7698,24 @@
 					)
 				)
 			)
-			(property "ki_keywords" "antenna"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Antenna_0_1"
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -3.81)
-					)
+			(symbol "PATCH_0_1"
+				(rectangle
+					(start -2.54 2.54)
+					(end 5.08 -2.54)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0 -2.54) (xy -1.27 2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
+						(type background)
 					)
 				)
 			)
-			(symbol "Antenna_1_1"
-				(pin input line
+			(symbol "PATCH_1_1"
+				(pin passive line
 					(at 0 -5.08 90)
 					(length 2.54)
-					(name "A"
+					(name "FEED"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7630,6 +7723,24 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7669,7 +7780,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7691,7 +7802,7 @@
 					)
 				)
 			)
-			(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+			(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8820,6 +8931,10 @@
 	(no_connect
 		(at 124.46 203.2)
 		(uuid "a6849a6a-cd48-50cb-a612-5c0ed9a0d98d")
+	)
+	(no_connect
+		(at 124.46 210.82)
+		(uuid "77d506ea-97fc-5a4b-9333-10332192c621")
 	)
 	(no_connect
 		(at 124.46 218.44)
@@ -10996,6 +11111,36 @@
 	)
 	(wire
 		(pts
+			(xy 325.12 198.12) (xy 332.74 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "021cb676-1578-52b1-95e0-f1bece91aea5")
+	)
+	(wire
+		(pts
+			(xy 332.74 198.12) (xy 332.74 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62a6a248-d679-51c3-ad23-d91a63dc6020")
+	)
+	(label "SYN_MUXOUT"
+		(at 326.39 198.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "312526e0-a25b-5075-bbb5-99e58d9c7cbf")
+	)
+	(wire
+		(pts
 			(xy 325.12 205.74) (xy 345.44 205.74)
 		)
 		(stroke
@@ -12853,16 +12998,6 @@
 		)
 		(uuid "31009141-45f1-565c-a0e3-1b0ed10b813b")
 	)
-	(label "SYN_MUXOUT"
-		(at 124.46 210.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fd4ae3fe-e070-5ea8-a437-77bfae273a30")
-	)
 	(label "SYN_DATA"
 		(at 124.46 213.36 0)
 		(effects
@@ -13022,16 +13157,6 @@
 			(justify left bottom)
 		)
 		(uuid "0119c201-86a2-5f17-bcd0-417247e7d586")
-	)
-	(label "SYN_MUXOUT"
-		(at 325.12 198.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1774135b-4bdd-56c6-be25-9b5082bd6881")
 	)
 	(label "SYN_CE"
 		(at 248.92 193.04 90)
@@ -21138,6 +21263,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 332.74 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "84b856b0-7d89-5006-ad62-55883bffd44c")
+		(property "Reference" "TP1"
+			(at 336.55 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MUXOUT"
+			(at 336.55 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 332.74 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 332.74 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 332.74 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a137ed02-7203-59a5-8953-b5912c3ae89d")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_US")
 		(at 248.92 196.85 0)
 		(unit 1)
@@ -22138,7 +22341,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Johanson_2450LP14B100"
 			(at 254 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -22483,7 +22686,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Johanson_2450LP14B100"
 			(at 309.88 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -22736,7 +22939,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 350.52 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22747,7 +22950,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 353.06 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -22770,6 +22973,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 353.06 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 353.06 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -23298,18 +23512,18 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna")
+		(lib_id "phased_array:PATCH")
 		(at 548.64 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "09d920f7-c4e7-5476-9bba-d0c0cc2da070")
 		(property "Reference" "AE1"
-			(at 551.18 68.58 0)
+			(at 556.26 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23320,7 +23534,7 @@
 			)
 		)
 		(property "Value" "Patch 1"
-			(at 551.18 71.12 0)
+			(at 556.26 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23330,7 +23544,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 			(at 548.64 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -23341,7 +23555,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 548.64 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -23352,7 +23566,7 @@
 				)
 			)
 		)
-		(property "Description" "Antenna"
+		(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 			(at 548.64 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -23365,6 +23579,9 @@
 		)
 		(pin "1"
 			(uuid "fd89139d-1756-5894-9e6b-65426e4c8867")
+		)
+		(pin "2"
+			(uuid "068a06f9-c7ad-5c39-a56c-f67ee9c667de")
 		)
 		(instances
 			(project "array_board"
@@ -23381,7 +23598,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23406,7 +23623,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 482.6 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -23428,7 +23645,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 482.6 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -23957,18 +24174,18 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna")
+		(lib_id "phased_array:PATCH")
 		(at 548.64 152.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "40d3f953-77c0-572b-85e1-7daaaffa4e42")
 		(property "Reference" "AE2"
-			(at 551.18 144.78 0)
+			(at 556.26 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23979,7 +24196,7 @@
 			)
 		)
 		(property "Value" "Patch 2"
-			(at 551.18 147.32 0)
+			(at 556.26 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23989,7 +24206,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 			(at 548.64 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -24000,7 +24217,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 548.64 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -24011,7 +24228,7 @@
 				)
 			)
 		)
-		(property "Description" "Antenna"
+		(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 			(at 548.64 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -24024,6 +24241,9 @@
 		)
 		(pin "1"
 			(uuid "9a28995f-1594-5e71-a0ca-fe5fcf3ae574")
+		)
+		(pin "2"
+			(uuid "5b85172b-1724-5f00-a9fb-b003ff215b67")
 		)
 		(instances
 			(project "array_board"
@@ -24040,7 +24260,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -24065,7 +24285,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 482.6 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -24087,7 +24307,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 482.6 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -24616,18 +24836,18 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna")
+		(lib_id "phased_array:PATCH")
 		(at 548.64 228.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0c028188-3f92-58cd-bed4-6617cf8d6f4a")
 		(property "Reference" "AE3"
-			(at 551.18 220.98 0)
+			(at 556.26 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24638,7 +24858,7 @@
 			)
 		)
 		(property "Value" "Patch 3"
-			(at 551.18 223.52 0)
+			(at 556.26 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24648,7 +24868,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 			(at 548.64 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -24659,7 +24879,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 548.64 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -24670,7 +24890,7 @@
 				)
 			)
 		)
-		(property "Description" "Antenna"
+		(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 			(at 548.64 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -24683,6 +24903,9 @@
 		)
 		(pin "1"
 			(uuid "b9e83a91-b3ee-5478-9bc5-03e03cee8c75")
+		)
+		(pin "2"
+			(uuid "d42ba980-834d-5f04-b7fc-8d84cf3c78f2")
 		)
 		(instances
 			(project "array_board"
@@ -24699,7 +24922,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -24724,7 +24947,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 482.6 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -24746,7 +24969,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 482.6 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -25275,18 +25498,18 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna")
+		(lib_id "phased_array:PATCH")
 		(at 548.64 304.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "366bee14-8917-556f-898a-42ebb326fbe3")
 		(property "Reference" "AE4"
-			(at 551.18 297.18 0)
+			(at 556.26 297.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25297,7 +25520,7 @@
 			)
 		)
 		(property "Value" "Patch 4"
-			(at 551.18 299.72 0)
+			(at 556.26 299.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25307,7 +25530,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 			(at 548.64 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -25318,7 +25541,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 548.64 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -25329,7 +25552,7 @@
 				)
 			)
 		)
-		(property "Description" "Antenna"
+		(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 			(at 548.64 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -25342,6 +25565,9 @@
 		)
 		(pin "1"
 			(uuid "329ab5d0-3b47-5ff1-9a91-2aa42e6feabd")
+		)
+		(pin "2"
+			(uuid "22dfcde9-4ef5-5a0d-b20a-b372c89ec949")
 		)
 		(instances
 			(project "array_board"
@@ -25358,7 +25584,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25383,7 +25609,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 482.6 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -25405,7 +25631,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 482.6 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -25599,7 +25825,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25624,7 +25850,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 452.12 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -25646,7 +25872,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 452.12 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -25759,7 +25985,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25784,7 +26010,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 452.12 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -25806,7 +26032,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 452.12 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -29413,8 +29639,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 502.92 162.56 90)
+		(lib_id "power:GND")
+		(at 551.18 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29424,7 +29650,7 @@
 		(dnp no)
 		(uuid "07cb4085-636f-59cc-8abe-18de95a83ae6")
 		(property "Reference" "#PWR77"
-			(at 497.84 162.56 90)
+			(at 551.18 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29434,8 +29660,9 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 497.84 162.56 90)
+		(property "Value" "GND"
+			(at 551.18 85.09 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29445,7 +29672,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 162.56 0)
+			(at 551.18 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29456,7 +29683,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 162.56 0)
+			(at 551.18 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29466,8 +29693,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 502.92 162.56 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 551.18 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29490,8 +29717,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 502.92 165.1 270)
+		(lib_id "power:+3V3")
+		(at 502.92 162.56 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29501,6 +29728,83 @@
 		(dnp no)
 		(uuid "1356e86f-b6aa-5354-a58e-4c8a899aacaf")
 		(property "Reference" "#PWR78"
+			(at 497.84 162.56 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 497.84 162.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 502.92 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 502.92 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "abeb7d4b-4fd5-55e9-9be8-d93b234d93ec")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR78")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 502.92 165.1 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "336ec79c-e684-57e0-b64f-5340227048f6")
+		(property "Reference" "#PWR79"
 			(at 497.84 165.1 90)
 			(hide yes)
 			(show_name no)
@@ -29556,12 +29860,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "abeb7d4b-4fd5-55e9-9be8-d93b234d93ec")
+			(uuid "dfe45de1-3043-5ee0-9280-65258b3e8522")
 		)
 		(instances
 			(project "array_board"
 				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR78")
+					(reference "#PWR79")
 					(unit 1)
 				)
 			)
@@ -29577,8 +29881,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "336ec79c-e684-57e0-b64f-5340227048f6")
-		(property "Reference" "#PWR79"
+		(uuid "512d7ac6-f286-5dec-8e47-92b7edf6a022")
+		(property "Reference" "#PWR80"
 			(at 497.84 167.64 90)
 			(hide yes)
 			(show_name no)
@@ -29623,84 +29927,6 @@
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 502.92 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dfe45de1-3043-5ee0-9280-65258b3e8522")
-		)
-		(instances
-			(project "array_board"
-				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR79")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 502.92 170.18 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "512d7ac6-f286-5dec-8e47-92b7edf6a022")
-		(property "Reference" "#PWR80"
-			(at 497.84 170.18 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 497.84 170.18 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 502.92 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 502.92 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29724,7 +29950,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 502.92 172.72 270)
+		(at 502.92 170.18 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29734,7 +29960,7 @@
 		(dnp no)
 		(uuid "17ad5241-351b-5f0b-886d-83a64d3de2f2")
 		(property "Reference" "#PWR81"
-			(at 497.84 172.72 90)
+			(at 497.84 170.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29745,7 +29971,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 497.84 172.72 90)
+			(at 497.84 170.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29756,7 +29982,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 172.72 0)
+			(at 502.92 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29767,7 +29993,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 172.72 0)
+			(at 502.92 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29778,7 +30004,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 172.72 0)
+			(at 502.92 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29802,7 +30028,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 502.92 175.26 270)
+		(at 502.92 172.72 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29812,7 +30038,7 @@
 		(dnp no)
 		(uuid "369c9843-77a1-5897-b138-2da5cdf632ee")
 		(property "Reference" "#PWR82"
-			(at 497.84 175.26 90)
+			(at 497.84 172.72 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29823,7 +30049,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 497.84 175.26 90)
+			(at 497.84 172.72 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29834,7 +30060,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 175.26 0)
+			(at 502.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29845,7 +30071,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 175.26 0)
+			(at 502.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29856,7 +30082,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 175.26 0)
+			(at 502.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29880,7 +30106,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 525.78 190.5 0)
+		(at 502.92 175.26 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29890,7 +30116,7 @@
 		(dnp no)
 		(uuid "6a5cccea-11aa-5407-9bca-ec0b2caf86d8")
 		(property "Reference" "#PWR83"
-			(at 525.78 194.31 0)
+			(at 497.84 175.26 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29901,7 +30127,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 525.78 194.31 0)
+			(at 497.84 175.26 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29912,7 +30138,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 525.78 190.5 0)
+			(at 502.92 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29923,7 +30149,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 525.78 190.5 0)
+			(at 502.92 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29934,7 +30160,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 525.78 190.5 0)
+			(at 502.92 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29958,7 +30184,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 520.7 190.5 0)
+		(at 525.78 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29968,6 +30194,84 @@
 		(dnp no)
 		(uuid "3d42f6fc-8636-5ba8-bfd9-9b2d52b22caf")
 		(property "Reference" "#PWR84"
+			(at 525.78 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 525.78 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 525.78 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 525.78 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 525.78 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "105b9c00-f49d-5e85-8e85-443bb13f7a61")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR84")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 520.7 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2fa7a93f-6f05-587b-9ef5-8e86f6d44e01")
+		(property "Reference" "#PWR85"
 			(at 520.7 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -30013,83 +30317,6 @@
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 520.7 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "105b9c00-f49d-5e85-8e85-443bb13f7a61")
-		)
-		(instances
-			(project "array_board"
-				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR84")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 502.92 238.76 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2fa7a93f-6f05-587b-9ef5-8e86f6d44e01")
-		(property "Reference" "#PWR85"
-			(at 497.84 238.76 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 497.84 238.76 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 502.92 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 502.92 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 502.92 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30113,7 +30340,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 502.92 241.3 270)
+		(at 551.18 157.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30123,7 +30350,7 @@
 		(dnp no)
 		(uuid "94750154-3e94-5e50-9ca5-65cd7a120791")
 		(property "Reference" "#PWR86"
-			(at 497.84 241.3 90)
+			(at 551.18 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30134,7 +30361,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 497.84 241.3 90)
+			(at 551.18 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30145,7 +30372,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 241.3 0)
+			(at 551.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30156,7 +30383,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 241.3 0)
+			(at 551.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30167,7 +30394,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 241.3 0)
+			(at 551.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30190,8 +30417,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 502.92 243.84 270)
+		(lib_id "power:+3V3")
+		(at 502.92 238.76 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30201,7 +30428,7 @@
 		(dnp no)
 		(uuid "8688b5ef-0b5e-5c5c-9a52-089ef812d70e")
 		(property "Reference" "#PWR87"
-			(at 497.84 243.84 90)
+			(at 497.84 238.76 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30211,9 +30438,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 497.84 243.84 90)
-			(hide yes)
+		(property "Value" "+3V3"
+			(at 497.84 238.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30223,7 +30449,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 243.84 0)
+			(at 502.92 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30234,7 +30460,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 243.84 0)
+			(at 502.92 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30244,8 +30470,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 243.84 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 502.92 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30268,8 +30494,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 502.92 246.38 90)
+		(lib_id "power:GND")
+		(at 502.92 241.3 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30279,7 +30505,7 @@
 		(dnp no)
 		(uuid "f06bfdee-c2a3-55e3-9273-36517f4f125f")
 		(property "Reference" "#PWR88"
-			(at 497.84 246.38 90)
+			(at 497.84 241.3 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30289,8 +30515,9 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 497.84 246.38 90)
+		(property "Value" "GND"
+			(at 497.84 241.3 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30300,7 +30527,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 246.38 0)
+			(at 502.92 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30311,7 +30538,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 246.38 0)
+			(at 502.92 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30321,8 +30548,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 502.92 246.38 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 502.92 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30346,7 +30573,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 502.92 248.92 270)
+		(at 502.92 243.84 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30356,7 +30583,7 @@
 		(dnp no)
 		(uuid "1452556a-49ea-5c78-b144-5eba3d6bdd6a")
 		(property "Reference" "#PWR89"
-			(at 497.84 248.92 90)
+			(at 497.84 243.84 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30367,7 +30594,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 497.84 248.92 90)
+			(at 497.84 243.84 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30378,7 +30605,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 248.92 0)
+			(at 502.92 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30389,7 +30616,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 248.92 0)
+			(at 502.92 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30400,7 +30627,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 248.92 0)
+			(at 502.92 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30423,8 +30650,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 502.92 251.46 270)
+		(lib_id "power:+3V3")
+		(at 502.92 246.38 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30434,7 +30661,7 @@
 		(dnp no)
 		(uuid "c80b4300-e5a4-5b30-a8b5-145e0703d215")
 		(property "Reference" "#PWR90"
-			(at 497.84 251.46 90)
+			(at 497.84 246.38 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30444,9 +30671,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 497.84 251.46 90)
-			(hide yes)
+		(property "Value" "+3V3"
+			(at 497.84 246.38 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30456,7 +30682,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 251.46 0)
+			(at 502.92 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30467,7 +30693,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 251.46 0)
+			(at 502.92 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30477,8 +30703,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 251.46 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 502.92 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30502,7 +30728,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 525.78 266.7 0)
+		(at 502.92 248.92 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30512,7 +30738,7 @@
 		(dnp no)
 		(uuid "4aa40ee9-7cf2-5ab6-8753-b2944160889b")
 		(property "Reference" "#PWR91"
-			(at 525.78 270.51 0)
+			(at 497.84 248.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30523,7 +30749,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 525.78 270.51 0)
+			(at 497.84 248.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30534,7 +30760,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 525.78 266.7 0)
+			(at 502.92 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30545,7 +30771,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 525.78 266.7 0)
+			(at 502.92 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30556,7 +30782,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 525.78 266.7 0)
+			(at 502.92 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30580,7 +30806,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 520.7 266.7 0)
+		(at 502.92 251.46 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30590,7 +30816,7 @@
 		(dnp no)
 		(uuid "507b5a5d-3708-595c-b33a-f157645c135e")
 		(property "Reference" "#PWR92"
-			(at 520.7 270.51 0)
+			(at 497.84 251.46 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30601,7 +30827,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 520.7 270.51 0)
+			(at 497.84 251.46 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30612,7 +30838,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 520.7 266.7 0)
+			(at 502.92 251.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30623,7 +30849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 520.7 266.7 0)
+			(at 502.92 251.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30634,7 +30860,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 520.7 266.7 0)
+			(at 502.92 251.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30657,8 +30883,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 502.92 314.96 90)
+		(lib_id "power:GND")
+		(at 525.78 266.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30668,7 +30894,7 @@
 		(dnp no)
 		(uuid "002f5a4c-e711-5ed8-a541-907ec2a68a13")
 		(property "Reference" "#PWR93"
-			(at 497.84 314.96 90)
+			(at 525.78 270.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30678,8 +30904,9 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 497.84 314.96 90)
+		(property "Value" "GND"
+			(at 525.78 270.51 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30689,7 +30916,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 314.96 0)
+			(at 525.78 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30700,7 +30927,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 314.96 0)
+			(at 525.78 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30710,8 +30937,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 502.92 314.96 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 525.78 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30735,7 +30962,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 502.92 317.5 270)
+		(at 520.7 266.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30745,7 +30972,7 @@
 		(dnp no)
 		(uuid "6c8f8c19-0d26-51ee-8f9c-0a83bcf03752")
 		(property "Reference" "#PWR94"
-			(at 497.84 317.5 90)
+			(at 520.7 270.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30756,7 +30983,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 497.84 317.5 90)
+			(at 520.7 270.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30767,7 +30994,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 317.5 0)
+			(at 520.7 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30778,7 +31005,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 317.5 0)
+			(at 520.7 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30789,7 +31016,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 317.5 0)
+			(at 520.7 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30812,8 +31039,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 502.92 320.04 90)
+		(lib_id "power:GND")
+		(at 551.18 233.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30823,7 +31050,7 @@
 		(dnp no)
 		(uuid "0f25ef1a-9971-516d-b0b3-69539dc5fac9")
 		(property "Reference" "#PWR95"
-			(at 497.84 320.04 90)
+			(at 551.18 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30833,8 +31060,9 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 497.84 320.04 90)
+		(property "Value" "GND"
+			(at 551.18 237.49 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30844,7 +31072,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 320.04 0)
+			(at 551.18 233.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30855,7 +31083,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 320.04 0)
+			(at 551.18 233.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30865,8 +31093,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 502.92 320.04 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 551.18 233.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30890,7 +31118,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 502.92 322.58 90)
+		(at 502.92 314.96 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30900,6 +31128,238 @@
 		(dnp no)
 		(uuid "e0fd6630-f1d9-51d3-9fb5-c51fb51567ab")
 		(property "Reference" "#PWR96"
+			(at 497.84 314.96 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 497.84 314.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 502.92 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 502.92 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8039aa2a-a726-5373-8a93-6840a2c77996")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR96")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 502.92 317.5 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d7fbfa78-775c-5c5d-80c6-13d1d1c546fe")
+		(property "Reference" "#PWR97"
+			(at 497.84 317.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 497.84 317.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 502.92 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 502.92 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8cf56e74-4dae-598d-adc6-2690da8cc5c1")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR97")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 502.92 320.04 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0a212b7b-a89b-5ca4-9bd1-4bd745b872c1")
+		(property "Reference" "#PWR98"
+			(at 497.84 320.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 497.84 320.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 502.92 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 502.92 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e901657-60ad-55b8-b283-5f583fb3fc4d")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR98")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 502.92 322.58 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dba52298-89c9-5244-8c6c-f17d26616985")
+		(property "Reference" "#PWR99"
 			(at 497.84 322.58 90)
 			(hide yes)
 			(show_name no)
@@ -30954,12 +31414,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8039aa2a-a726-5373-8a93-6840a2c77996")
+			(uuid "4cbf97d3-1658-5535-b674-655dbd4da81c")
 		)
 		(instances
 			(project "array_board"
 				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR96")
+					(reference "#PWR99")
 					(unit 1)
 				)
 			)
@@ -30975,243 +31435,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d7fbfa78-775c-5c5d-80c6-13d1d1c546fe")
-		(property "Reference" "#PWR97"
-			(at 497.84 325.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 497.84 325.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 502.92 325.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 502.92 325.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 325.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8cf56e74-4dae-598d-adc6-2690da8cc5c1")
-		)
-		(instances
-			(project "array_board"
-				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR97")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 502.92 327.66 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0a212b7b-a89b-5ca4-9bd1-4bd745b872c1")
-		(property "Reference" "#PWR98"
-			(at 497.84 327.66 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 497.84 327.66 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 502.92 327.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 502.92 327.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 327.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4e901657-60ad-55b8-b283-5f583fb3fc4d")
-		)
-		(instances
-			(project "array_board"
-				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR98")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 525.78 342.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dba52298-89c9-5244-8c6c-f17d26616985")
-		(property "Reference" "#PWR99"
-			(at 525.78 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 525.78 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 525.78 342.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 525.78 342.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 525.78 342.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4cbf97d3-1658-5535-b674-655dbd4da81c")
-		)
-		(instances
-			(project "array_board"
-				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR99")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 520.7 342.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
 		(uuid "79db17ed-f389-5504-9ad9-603827f5a6f9")
 		(property "Reference" "#PWR100"
-			(at 520.7 346.71 0)
+			(at 497.84 325.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31222,7 +31448,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 520.7 346.71 0)
+			(at 497.84 325.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31233,7 +31459,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 520.7 342.9 0)
+			(at 502.92 325.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31244,7 +31470,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 520.7 342.9 0)
+			(at 502.92 325.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31255,7 +31481,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 520.7 342.9 0)
+			(at 502.92 325.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31279,7 +31505,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 568.96 341.63 0)
+		(at 502.92 327.66 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31289,6 +31515,318 @@
 		(dnp no)
 		(uuid "b685bcc5-4026-5003-af3b-f64c258074b3")
 		(property "Reference" "#PWR101"
+			(at 497.84 327.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 497.84 327.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 502.92 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 502.92 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 502.92 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "91bacaae-522b-5321-b063-5fef023cefdd")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 525.78 342.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1dd86be1-0440-5f13-a132-793cb1ff86b5")
+		(property "Reference" "#PWR102"
+			(at 525.78 346.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 525.78 346.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 525.78 342.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 525.78 342.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 525.78 342.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "96497741-6d9f-5019-8fce-1ee374988ab3")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 520.7 342.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e0f9f16b-4340-5b7d-b780-1ff16a2a42f1")
+		(property "Reference" "#PWR103"
+			(at 520.7 346.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 520.7 346.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 520.7 342.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 520.7 342.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 520.7 342.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6711beb5-05ba-50d1-86cc-46d59770ffce")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 551.18 309.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fc2e380d-af12-5d8a-8f71-4fa4d06ef2dc")
+		(property "Reference" "#PWR104"
+			(at 551.18 313.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 551.18 313.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 551.18 309.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 551.18 309.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 551.18 309.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "251d9482-58ef-589f-b346-de09a02ea204")
+		)
+		(instances
+			(project "array_board"
+				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
+					(reference "#PWR104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 568.96 341.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7ecc818d-efaa-5f44-bc3b-ae4af96b612d")
+		(property "Reference" "#PWR105"
 			(at 568.96 345.44 0)
 			(hide yes)
 			(show_name no)
@@ -31344,12 +31882,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "91bacaae-522b-5321-b063-5fef023cefdd")
+			(uuid "a9f41d6d-49ab-5dfc-b96c-09c0be860e6d")
 		)
 		(instances
 			(project "array_board"
 				(path "/11f631b3-786d-5f8e-8084-353e223608fe"
-					(reference "#PWR101")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)

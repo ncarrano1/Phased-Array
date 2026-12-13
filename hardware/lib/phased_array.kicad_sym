@@ -719,7 +719,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Johanson_2450LP14B100"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -909,7 +909,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -931,7 +931,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1630,7 +1630,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "LFB182G45"
+	(symbol "SLFB18_2G45"
 		(pin_names
 			(offset 1.016)
 		)
@@ -1649,7 +1649,7 @@
 				)
 			)
 		)
-		(property "Value" "LFB182G45"
+		(property "Value" "SLFB18_2G45"
 			(at -5.08 -11.43 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1659,7 +1659,159 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Sunlord_SLFB18"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8755186293619724288"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2.45 GHz LTCC band-pass filter, 0603, 1.8 dB max"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SLFB18_2G45_0_1"
+			(rectangle
+				(start -5.08 2.54)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "SLFB18_2G45_1_1"
+			(pin passive line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "IN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "PATCH"
+		(pin_names
+			(offset 0.508)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "AE"
+			(at 6.35 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PATCH"
+			(at 6.35 -1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1681,7 +1833,7 @@
 				)
 			)
 		)
-		(property "Description" "2.45 GHz LTCC band-pass filter, 0603"
+		(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1692,10 +1844,10 @@
 				)
 			)
 		)
-		(symbol "LFB182G45_0_1"
+		(symbol "PATCH_0_1"
 			(rectangle
-				(start -5.08 2.54)
-				(end 5.08 -5.08)
+				(start -2.54 2.54)
+				(end 5.08 -2.54)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1705,11 +1857,11 @@
 				)
 			)
 		)
-		(symbol "LFB182G45_1_1"
+		(symbol "PATCH_1_1"
 			(pin passive line
-				(at -7.62 0 0)
+				(at 0 -5.08 90)
 				(length 2.54)
-				(name "IN"
+				(name "FEED"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1725,25 +1877,7 @@
 				)
 			)
 			(pin passive line
-				(at 7.62 0 180)
-				(length 2.54)
-				(name "OUT"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 -7.62 90)
+				(at 2.54 -5.08 90)
 				(length 2.54)
 				(name "GND"
 					(effects
@@ -1753,25 +1887,6 @@
 					)
 				)
 				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 -7.62 90)
-				(length 2.54)
-				(hide yes)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)

@@ -1871,7 +1871,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1893,7 +1893,7 @@
 					)
 				)
 			)
-			(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+			(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2620,7 +2620,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 48.26 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2631,7 +2631,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 45.72 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -2654,6 +2654,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 45.72 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 45.72 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -2701,7 +2712,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 104.14 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2712,7 +2723,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 106.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -2735,6 +2746,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 106.68 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 106.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -2968,7 +2990,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 55.88 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2979,7 +3001,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 53.34 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -3002,6 +3024,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 53.34 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 53.34 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -3049,7 +3082,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 121.92 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3060,7 +3093,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 124.46 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -3083,6 +3116,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 124.46 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 124.46 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -3786,7 +3830,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 177.8 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3797,7 +3841,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 175.26 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -3830,6 +3874,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C496549"
+			(at 175.26 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "85f361ff-b2a2-5da3-99ac-83d1119ca8d3")
 		)
@@ -3851,7 +3906,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -3876,7 +3931,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 205.74 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -3898,7 +3953,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 205.74 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -3930,7 +3985,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -3955,7 +4010,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 205.74 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -3977,7 +4032,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 205.74 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -4009,7 +4064,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4034,7 +4089,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 236.22 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4056,7 +4111,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 236.22 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4088,7 +4143,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4113,7 +4168,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 236.22 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4135,7 +4190,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 236.22 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4264,7 +4319,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 276.86 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4275,7 +4330,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 279.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4298,6 +4353,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 279.4 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 279.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4345,7 +4411,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 276.86 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4356,7 +4422,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 279.4 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4389,6 +4455,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C496549"
+			(at 279.4 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ce9419c6-4e81-5a31-b07e-0b4bfcc1e59b")
 		)
@@ -4410,7 +4487,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4435,7 +4512,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 236.22 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4457,7 +4534,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 236.22 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4489,7 +4566,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4514,7 +4591,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:NetTie_RF_0.17mm"
 			(at 236.22 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4536,7 +4613,7 @@
 				)
 			)
 		)
-		(property "Description" "Printed quarter-wave microstrip section (copper only, no part)"
+		(property "Description" "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper"
 			(at 236.22 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4665,7 +4742,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 276.86 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4676,7 +4753,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 279.4 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4699,6 +4776,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 279.4 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 279.4 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4746,7 +4834,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 276.86 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4757,7 +4845,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 279.4 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4780,6 +4868,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 279.4 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C496549"
 			(at 279.4 149.86 0)
 			(hide yes)
 			(show_name no)

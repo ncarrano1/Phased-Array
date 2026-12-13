@@ -155,7 +155,7 @@ s.part("U4", "MCU_ST_STM32F0:STM32F072C8Tx", "STM32F072C8T6", UX, UY, {
     43: NC, 45: NC, 46: NC, 21: NC, 22: NC,
     25: "PS_LE!", 26: "PS_CLK!", 27: NC, 28: "PS_SI!",                  # SPI2 to the phase shifters
     10: "HOME", 11: NC, 12: NC, 13: NC,
-    14: "SYN_LE", 15: "SYN_CLK", 16: "SYN_MUXOUT", 17: "SYN_DATA",       # SPI1 to the synthesizer
+    14: "SYN_LE", 15: "SYN_CLK", 16: NC, 17: "SYN_DATA",                 # SPI1 to the synthesizer
     29: "LED_STAT", 30: NC, 31: NC, 32: "USB_DM", 33: "USB_DP",
     34: "SWDIO!", 37: "SWCLK!", 38: NC},
     footprint="Package_QFP:LQFP-48_7x7mm_P0.5mm", fields={"LCSC": "C80488"}, fields_at=(UX + 22.86, UY + 30.48))
@@ -252,7 +252,7 @@ s.part("U5", "Timer_PLL:ADF4351", "ADF4351BCPZ", X5, Y5, {
     19: "SYN_TEMP!", 23: "SYN_VCOM!", 24: "SYN_VREF!", 22: "SYN_RSET!",
     6: "+3V3_RF!", 10: "+3V3_RF!", 16: "+3V3_VCO!", 17: "+3V3_VCO!", 28: "+3V3_RF!", 32: "+3V3_RF!",
     8: "GND!", 9: "GND!", 11: "GND!", 18: "GND!", 21: "GND!", 27: "GND!", 31: "GND!", 33: "GND!",
-    25: "SYN_LD", 30: "SYN_MUXOUT", 12: "RFOUT_P!", 13: "RFOUT_N!", 14: NC, 15: NC,
+    25: "SYN_LD", 30: "SYN_MUXOUT!", 12: "RFOUT_P!", 13: "RFOUT_N!", 14: NC, 15: NC,
     20: "VTUNE!", 7: "CP_OUT!", 5: NC},
     fields={"LCSC": "C654681"}, fields_at=(X5 + 10.16, Y5 + 35.56))
 # Supply pins: the two VCO pins on a higher wire, the four others in two pairs either side
@@ -307,6 +307,12 @@ for ref, val, pin, x in (("C34", "100n", 19, X5 - 48.26), ("C32", "100n", 23, X5
 gnd_pins = [s.pin("U5", n) for n in (8, 9, 11, 18, 21, 27, 31, 33)]
 gnd_pins += [s.pin(r, 2) for r in ("C34", "C32", "C33", "R12")]
 gnd_rail(gnd_pins, Y5 + 30.48, at=X5 - 15.24)
+# MUXOUT to a test pad for probing the PLL (lock detect reaches the MCU on LD)
+mx, my = s.pin("U5", 30)
+s.part("TP1", "Connector:TestPoint", "MUXOUT", mx + 7.62, my - 5.08, {1: "SYN_MUXOUT!"},
+       footprint="TestPoint:TestPoint_Pad_D1.0mm")
+s.wire((mx, my), (mx + 7.62, my), s.pin("TP1", 1))
+s.label("SYN_MUXOUT", mx + 1.27, my)
 # Default-off pull-downs on CE and PDB_RF
 R("R13", "10k", 248.92, 196.85, "SYN_CE", "GND")
 R("R14", "10k", 259.08, 196.85, "SYN_PDBRF", "GND")
@@ -356,8 +362,8 @@ s.part("FL2", "phased_array:2450LP14B100", "2450LP14B100", 309.88, y0, {2: "RF_P
        fields={"LCSC": "C3155792"})
 R("R24", "0R", 332.74, y0, "RF_F2!", "RF_DIV_IN!", 90)
 R("R25", "0R", 342.9, y0 - 11.43, "RF_EXT!", "RF_DIV_IN!", dnp=True)
-s.part("J4", "Connector:Conn_Coaxial", "SMA edge", 353.06, y0 - 25.4, {1: "RF_EXT!", 2: "GND"},
-       footprint="Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount")
+s.part("J4", "Connector:Conn_Coaxial", "SMA vertical", 353.06, y0 - 25.4, {1: "RF_EXT!", 2: "GND"},
+       footprint="phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical", fields={"LCSC": "C496549"})
 s.hbus(y0, [s.pin("FL1", 5), s.pin("R21", 1), s.pin("R22", 1)])
 s.hbus(y0, [s.pin("R22", 2), s.pin("R23", 1), s.pin("FL2", 2)])
 s.wire(s.pin("FL2", 5), s.pin("R24", 1))
@@ -396,8 +402,8 @@ for i, y in enumerate(PS_Y):
     s.hbus(ty + 10.16, [ca[1], cb[1]], extra=[PX + 20.32])
     s.power("GND", PX + 20.32, ty + 10.16)
     # antenna
-    s.part(f"AE{n}", "Device:Antenna", f"Patch {n}", PX + 27.94, LINE[i] - 5.08, {1: f"ANT{n}!"},
-           fields_at=(PX + 30.48, LINE[i] - 12.7))
+    s.part(f"AE{n}", "phased_array:PATCH", f"Patch {n}", PX + 27.94, LINE[i] - 5.08, {1: f"ANT{n}!", 2: "GND"},
+           fields_at=(PX + 35.56, LINE[i] - 12.7))
     s.wire(s.pin(u, 7), s.pin(f"AE{n}", 1))
     s.label(f"ANT{n}", PX + 17.78, LINE[i])
     # second-stage divider arm

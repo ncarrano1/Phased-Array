@@ -30,7 +30,7 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 
 ## Status
 
-Phase shifter questions resolved, stackup chosen, loss budget written, schematics drawn for both boards and the coupons, BOM costed. Layout is next, and it needs the patch dimensions from HFSS and the divider dimensions from ADS.
+Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch and divider dimensions in the layout are placeholders until the HFSS and ADS designs are done.
 
 ## Phase shifter: PE44820 at 2.45 GHz
 
@@ -134,7 +134,7 @@ The gearbox holds position unpowered, so the coils are switched off for each rea
 
 ## Detector range
 
-The AD8318 holds ±1 dB down to −60 dBm. With about −47 dBm at the beam peak at 2.5 m, the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. A Murata LFB182G45SG9B740 band-pass filter (C86154) and a TI TRF37D73 gain block (C2151367, 19.5 dB, 3.3 V) ahead of the AD8318 raise that to about 30 dB. The microcontroller can power the LNA down to read the detector floor. The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V.
+The AD8318 holds ±1 dB down to −60 dBm. With about −47 dBm at the beam peak at 2.5 m, the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. A Sunlord SLFB18-2R450G-07TF band-pass filter (C96751, 1.8 dB) and a TI TRF37D73 gain block (C2151367, 19.5 dB, 3.3 V) ahead of the AD8318 raise that to about 30 dB. The microcontroller can power the LNA down to read the detector floor. The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V.
 
 The detector is broadband, so it also sees Wi-Fi and Bluetooth. Firmware should take the median of many samples per point, and the 2.4 GHz Wi-Fi at the test site should be off during a run.
 
@@ -161,6 +161,7 @@ Design points worth knowing:
 
 - Two SPI buses. SPI1 drives the synthesizer and SPI2 the phase shifters, so the synthesizer's lines stay quiet while the beam is steered. The STM32F0's SPI can send the PE44820's 13-bit, LSB-first word directly.
 - The synthesizer is held off and its output muted by pull-downs until firmware enables it.
+- The synthesizer's MUXOUT pin goes to a test pad (TP1) for probing the PLL, not to the microcontroller. The ADF4351 has no register readback, and lock-detect reaches the microcontroller on its own LD pin.
 - A 0 Ω link selects between the synthesizer and an SMA at the divider input, so the array can also be driven from the VNA.
 - Both boards have a BOOT button for the STM32F072's built-in USB bootloader, as well as the SWD header.
 - The phase shifter coupon is at address 4 and plugs into header J6 on the array board, which shares the phase shifter bus.
@@ -170,26 +171,111 @@ Design points worth knowing:
 
 | Item | Cost |
 |---|---|
-| Parts | $286 |
+| Parts | $287 |
 | Extended-part fees, $3 per part type per order | $84 as one order, $117 as three |
 | PCBs, assembly setup, through-hole soldering, shipping | not quoted |
 
 Ten PE44820s are $194 of the parts total. With fabrication and shipping the order is likely $500 to $600, well above the earlier $350 estimate. This is not a quote.
 
+## Layout
+
+| Board | Size | File |
+|---|---|---|
+| Array | 250 × 110 mm | `hardware/array_board/array_board.kicad_pcb` |
+| Detector | 90 × 80 mm | `hardware/detector_board/detector_board.kicad_pcb` |
+| Coupons | 80 × 120 mm, three strips on V-cuts | `hardware/coupons/coupons.kicad_pcb` |
+
+All three have 3 mm corner radii. The mounting holes sit 4 mm in from each edge.
+
+Each board carries its name and revision (REV A) on the back silkscreen, the component side. The coupon panel labels each strip, so the coupons stay identifiable after they're snapped apart. The text and the revision letter are set in `finish.py` (`REV`, `LABELS`). Bump `REV` for each board change sent to fabrication, then rerun `finish.py`.
+
+The coupon panel is a separate JLCPCB order. Its single phase shifter is measured on the VNA in all 512 states to build the PE44820 lookup table at 2.45 GHz, and gives the chip's return loss there.
+
+Layer use is the same on all three:
+
+| Layer | Use |
+|---|---|
+| F.Cu (L1) | Patches only |
+| In1.Cu (L2) | Ground and routed signals; cleared for 5 mm around each patch |
+| In2.Cu (L3) | Solid ground: the patches' ground and the microstrips' reference |
+| B.Cu (L4) | Every part, the RF microstrips, routing and a ground pour |
+
+All parts are on the back, so JLCPCB assembles one side, and nothing but the patches is on the radiating face.
+
+**RF path on the array board.** The RF path is drawn by the layout script, not the autorouter, so it comes out the same on every run:
+
+- Patches sit on a 61.2 mm pitch. Each is fed by a via 4.2 mm off centre and has a shorting via at its centre.
+- The divider is a two-stage corporate Wilkinson. Each of the four paths from the divider input to a patch is the mirror image of the others, so all four are the same length.
+- The arms are 0.17 mm, 70.7 Ω lines with the 100 Ω resistor across their ends; everything else is 0.36 mm, 50 Ω.
+- Lines narrow to 0.25 mm for the last millimetre into fine-pitch pins.
+- The ground pour keeps 0.8 mm clear of every microstrip, through a custom rule in the `.kicad_dru` file.
+
+**Everything else.**
+
+- **Routing:** every other net is autorouted by Freerouting on B.Cu and In1.Cu, with In2.Cu reserved as solid ground.
+- **Ground:** every ground pad has a via beside it, per your preference, with one exception. On packages with an exposed pad (the PE44820, ADF4351, AD8318 and LNA), ground pins are tied straight into the exposed pad and use its via array. A via just outside those packages would block the neighbouring signal pins.
+- **Finishing pass:** `finish.py` closes any connection the autorouter leaves, with a straight or L-shaped track or an inner-layer detour, but only where a clearance check passes. It then refills the pours and runs DRC with the schematic check.
+- **Pours:** they connect solidly, with no thermal reliefs, and are stitched on a 4 mm grid.
+- **Patches:** no via goes through a patch other than its own feed and short.
+
+**Regenerating.** Each board has a script, run with KiCad's own Python:
+
+```bash
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/gen/layout_array.py
+```
+
+- `layout_detector.py` and `layout_coupons.py` regenerate the other two boards. Adding `--no-route` stops after placement and the fixed RF copper.
+- Each script overwrites its board. To change the layout, edit the script, or finish the board by hand in KiCad and stop using the script.
+- Shared code is in `layout_common.py`. `gen_footprints.py` makes the patch, net-tie, filter and SMA footprints, and `gen_models.py` the three STEP models KiCad's library lacks.
+- After a layout run, `finish.py <board>` does the finishing pass and the pour refill. To refill and check by hand:
+
+```bash
+/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb drc --refill-zones --save-board --schematic-parity hardware/array_board/array_board.kicad_pcb
+```
+
+**Hand-placed synthesizer parts.** The loop filter is fixed copper as well. After the flip to the back, CPout and VTUNE end up on opposite sides of the ADF4351, so the charge-pump net crosses under the chip on In1.Cu, shielded by In2.Cu. The bias parts fan out beside their own pins.
+
+**3D models.** Every component has a STEP model, so KiCad's 3D viewer and a STEP export show the assembled board. KiCad's library has most of them. Where it lacks the exact one:
+
+| Part | Model used |
+|---|---|
+| AD8318 (LFCSP-16), ADF4351 (LFCSP-32), PE44820 (QFN-32), TRF37D73 (WSON-8) | KiCad model of the same body and pin pitch; only the hidden exposed pad differs in size |
+| Abracon ASE oscillator, 3.2 × 2.5 mm | KiCad's 3225 four-pad crystal model, same body |
+| BWSMA-KE-Z001 SMA | KiCad's Amphenol 132134-11 model: the same four-leg vertical jack on the same 5.08 mm square |
+| HRO TYPE-C-31-M-12 USB-C, Johanson 2450LP14B100, Sunlord SLFB18 | Simple box models from the datasheet outlines, made by `gen_models.py` into `hardware/lib/phased_array.3dshapes/` |
+
+Patches, net ties, test pads and mounting holes are copper or holes, not parts, so they have no model. `render.sh` writes 3D top and bottom views (`*_3d_top.png`, `*_3d_bottom.png`) next to the copper plots.
+
+**Placeholders.** These come from closed-form estimates, not from your simulations:
+
+- Patch size (36.7 × 28.4 mm) and feed offset (4.2 mm), in `gen_footprints.py`
+- Wilkinson arm length (17.2 mm) and arm spacing, in `layout_array.py` and `layout_coupons.py`
+
+Change the constants and rerun.
+
+**Part changes made for layout:**
+
+- **SMAs:** the vertical through-hole BAT Wireless BWSMA-KE-Z001 (C496549, $0.40, 139k in stock). JLCPCB's edge-launch SMAs cost $7–9.
+- **Detector band-pass filter:** the Sunlord SLFB18-2R450G-07TF, because Murata's datasheet for its part has no package drawing.
+
 ## Open items
 
 - Return loss of the PE44820 at 2.45 GHz, to be measured on the coupon
 - Patch design and tolerance sweep in HFSS; divider in ADS
-- Footprints still to draw: both filters, the patch and the printed divider. The SMA footprint has to be checked against the JLCPCB connector, and the band-pass filter's pin order against Murata's drawing.
 - Loop filter values are calculated (50 kHz, 50°), not yet checked in ADIsimPLL
-- PCB layout and a JLCPCB quote
+- Patch dimensions, feed offset and divider arm geometry in the layout are placeholders until the HFSS and ADS designs are done
+- Hand review of the autorouted nets, especially the synthesizer's decoupling and reference, and a +3V3 track the router ran past patch 2's feed via (on B.Cu, shielded from the patch by In2.Cu, but closer to the feed than it should be)
+- Silkscreen: reference text overlaps in dense areas
+- A 3D check of connector clearances against the motor mount and cables, and a JLCPCB quote
 
 ## Repo layout
 
 - `docs/` — diagrams
 - `scripts/block_diagram.py` — regenerates the block diagram
 - `scripts/rf_budget.py` — line widths, patch starting dimensions and the loss budget
-- `hardware/` — KiCad projects, the symbol library, BOMs and the generator scripts in `hardware/gen/`
+- `hardware/` — KiCad projects, BOMs and the generator scripts in `hardware/gen/`
+- `hardware/lib/` — the project's symbols, footprints (`phased_array.pretty`) and 3D models (`phased_array.3dshapes`)
 - `docs/schematics/` — schematic PDFs
+- `docs/layout/` — copper plots and 3D renders of each board
 
 Run either from the repo root, for example `python3 scripts/rf_budget.py`.

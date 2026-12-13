@@ -113,15 +113,15 @@ p = [("2", "IN", "passive", L - 2.54, 0, 0), ("5", "OUT", "passive", R + 2.54, 0
      ("1", "GND", "passive", 0, B - 2.54, 90)]
 for n in [3, 4, 6]:
     p.append((str(n), "GND", "passive", 0, B - 2.54, 90, True))
-syms.append(symbol("2450LP14B100", "FL", "", "https://www.johansontechnology.com/datasheets/2450LP14B100/2450LP14B100.pdf",
+syms.append(symbol("2450LP14B100", "FL", "phased_array:Johanson_2450LP14B100", "https://www.johansontechnology.com/datasheets/2450LP14B100/2450LP14B100.pdf",
                    "2.45 GHz harmonic low-pass filter, 0603, 0.5 dB max, 35 dB at 2f0, 25 dB at 3f0",
                    (L, T, R, B), p, (L, T + 1.27), (L, B - 1.27 - 5.08)))
 
 # --- Printed quarter-wave microstrip arm (net tie drawn in copper) ---
 L, R, T, B = -5.08, 5.08, 1.27, -1.27
 p = [("1", "~", "passive", L - 2.54, 0, 0), ("2", "~", "passive", R + 2.54, 0, 180)]
-syms.append(symbol("MLIN_QW", "TL", "", "~",
-                   "Printed quarter-wave microstrip section (copper only, no part)",
+syms.append(symbol("MLIN_QW", "TL", "phased_array:NetTie_RF_0.17mm", "~",
+                   "Printed quarter-wave line: the footprint is a net tie marking where the line starts; the line is drawn as copper",
                    (L, T, R, B), p, (L, T + 1.27), (L, B - 1.27), pin_names_offset=0))
 
 # --- AD8318 log detector (LFCSP-16 4x4, datasheet Table 3) ---
@@ -152,12 +152,21 @@ syms.append(symbol("TRF37D73", "U", "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm
                    "1 MHz to 6 GHz gain block, 19.5 dB, 3.3 V, WSON-8",
                    (L, T, R, B), p, (L, T + 3.81), (5.08, T + 3.81)))
 
-# --- Murata LFB18 2.45 GHz band-pass filter (0603, 4 terminals). Check pin order against the part drawing ---
+# --- Sunlord SLFB18 2.45 GHz band-pass filter (0603, 4 terminals: 4 IN, 2 OUT, 1 and 3 GND) ---
 L, R, T, B = -5.08, 5.08, 2.54, -5.08
-p = [("1", "IN", "passive", L - 2.54, 0, 0), ("3", "OUT", "passive", R + 2.54, 0, 180),
-     ("2", "GND", "passive", 0, B - 2.54, 90), ("4", "GND", "passive", 0, B - 2.54, 90, True)]
-syms.append(symbol("LFB182G45", "FL", "", "~", "2.45 GHz LTCC band-pass filter, 0603",
+p = [("4", "IN", "passive", L - 2.54, 0, 0), ("2", "OUT", "passive", R + 2.54, 0, 180),
+     ("1", "GND", "passive", 0, B - 2.54, 90), ("3", "GND", "passive", 0, B - 2.54, 90, True)]
+syms.append(symbol("SLFB18_2G45", "FL", "phased_array:Sunlord_SLFB18",
+                   "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8755186293619724288",
+                   "2.45 GHz LTCC band-pass filter, 0603, 1.8 dB max",
                    (L, T, R, B), p, (L, T + 1.27), (L, B - 1.27 - 5.08)))
+
+# --- Via-fed patch: pin 1 feed, pin 2 the centre shorting via to ground (net-tied in the footprint) ---
+L, R, T, B = -2.54, 5.08, 2.54, -2.54
+p = [("1", "FEED", "passive", 0, B - 2.54, 90), ("2", "GND", "passive", 2.54, B - 2.54, 90)]
+syms.append(symbol("PATCH", "AE", "phased_array:Patch_2G45_ViaFed", "~",
+                   "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground",
+                   (L, T, R, B), p, (R + 1.27, 1.27), (R + 1.27, -1.27), pin_names_offset=0.508))
 
 open(out, "w").write('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "kicad_symbol_editor")\n\t(generator_version "10.0")\n'
                      + "".join(syms) + ')\n')

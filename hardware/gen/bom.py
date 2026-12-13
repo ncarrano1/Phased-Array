@@ -15,7 +15,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.expanduser("~/Library/Application Support/kicad-mcp/jlcpcb_parts.db")
 BOARDS = {"array_board": 2, "detector_board": 2, "coupons": 2}     # assembled quantity of each
-NOT_PARTS = ("TL", "AE")                                           # printed copper
+NOT_PARTS = ("TL", "AE", "TP")                                     # printed copper and test pads
 
 # Generic parts: (symbol, value) -> JLCPCB part number
 GENERIC = {
@@ -31,7 +31,7 @@ GENERIC = {
     ("Device:FerriteBead", "600R@100MHz"): "C1002", ("Device:Polyfuse", "500mA hold"): "C69688",
     ("Device:LED", "RED"): "C2286", ("Device:LED", "WHITE"): "C2290", ("Device:L", "18n"): "C82917",
     ("Switch:SW_Push", "RESET"): "C231329", ("Switch:SW_Push", "BOOT (USB DFU)"): "C231329",
-    ("Connector:Conn_Coaxial", "SMA edge"): "C20617215",
+    ("Connector:Conn_Coaxial", "SMA vertical"): "C496549",
     ("Connector_Generic:Conn_02x05_Odd_Even", "SWD 2x5 1.27mm"): "C2935458",
     ("Connector_Generic:Conn_01x03", "HOME sensor"): "C144394",
     ("Connector_Generic:Conn_01x05", "Coupon control"): "C492404",

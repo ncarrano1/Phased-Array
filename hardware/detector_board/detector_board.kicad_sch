@@ -4620,13 +4620,9 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Antenna"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "phased_array:PATCH"
 			(pin_names
-				(offset 1.016)
-				(hide yes)
+				(offset 0.508)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4634,28 +4630,26 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "AE"
-				(at -1.905 1.905 0)
+				(at 6.35 1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
 				)
 			)
-			(property "Value" "Antenna"
-				(at -1.905 0 0)
+			(property "Value" "PATCH"
+				(at 6.35 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4666,7 +4660,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "~"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4677,7 +4671,7 @@
 					)
 				)
 			)
-			(property "Description" "Antenna"
+			(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4688,48 +4682,24 @@
 					)
 				)
 			)
-			(property "ki_keywords" "antenna"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Antenna_0_1"
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -3.81)
-					)
+			(symbol "PATCH_0_1"
+				(rectangle
+					(start -2.54 2.54)
+					(end 5.08 -2.54)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0 -2.54) (xy -1.27 2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
+						(type background)
 					)
 				)
 			)
-			(symbol "Antenna_1_1"
-				(pin input line
+			(symbol "PATCH_1_1"
+				(pin passive line
 					(at 0 -5.08 90)
 					(length 2.54)
-					(name "A"
+					(name "FEED"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4737,6 +4707,24 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4933,7 +4921,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "phased_array:LFB182G45"
+		(symbol "phased_array:SLFB18_2G45"
 			(pin_names
 				(offset 1.016)
 			)
@@ -4952,7 +4940,7 @@
 					)
 				)
 			)
-			(property "Value" "LFB182G45"
+			(property "Value" "SLFB18_2G45"
 				(at -5.08 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4962,7 +4950,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "phased_array:Sunlord_SLFB18"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4973,7 +4961,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8755186293619724288"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4984,7 +4972,7 @@
 					)
 				)
 			)
-			(property "Description" "2.45 GHz LTCC band-pass filter, 0603"
+			(property "Description" "2.45 GHz LTCC band-pass filter, 0603, 1.8 dB max"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4995,7 +4983,7 @@
 					)
 				)
 			)
-			(symbol "LFB182G45_0_1"
+			(symbol "SLFB18_2G45_0_1"
 				(rectangle
 					(start -5.08 2.54)
 					(end 5.08 -5.08)
@@ -5008,7 +4996,7 @@
 					)
 				)
 			)
-			(symbol "LFB182G45_1_1"
+			(symbol "SLFB18_2G45_1_1"
 				(pin passive line
 					(at -7.62 0 0)
 					(length 2.54)
@@ -5019,7 +5007,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5037,7 +5025,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5055,7 +5043,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5074,7 +5062,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7755,14 +7743,14 @@
 		(uuid "327b936b-bc92-5308-abc2-0b57c71f52d9")
 	)
 	(label "ANT"
-		(at 254 101.6 0)
+		(at 252.73 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "c0e19a66-2c85-574f-a811-eb50a8b3973d")
+		(uuid "27fdbbc5-4944-54b2-abf1-90039ecd0f08")
 	)
 	(label "RF_EXT"
 		(at 271.78 83.82 90)
@@ -13256,18 +13244,19 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna")
+		(lib_id "phased_array:PATCH")
 		(at 251.46 96.52 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ca5f89aa-1eae-58b4-b1b6-9e54a5df3078")
 		(property "Reference" "AE1"
-			(at 255.27 93.98 0)
+			(at 252.73 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13278,7 +13267,7 @@
 			)
 		)
 		(property "Value" "RX patch"
-			(at 255.27 96.52 0)
+			(at 252.73 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13288,7 +13277,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Patch_2G45_ViaFed"
 			(at 251.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13299,7 +13288,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 251.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13310,7 +13299,7 @@
 				)
 			)
 		)
-		(property "Description" "Antenna"
+		(property "Description" "Via-fed microstrip patch, 2.45 GHz, centre shorting via to ground"
 			(at 251.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13323,6 +13312,9 @@
 		)
 		(pin "1"
 			(uuid "a38f0eba-942e-50b6-987e-846fe3e5cdc6")
+		)
+		(pin "2"
+			(uuid "f5c6ae51-4cb5-5f1c-ae48-32fcd135733d")
 		)
 		(instances
 			(project "detector_board"
@@ -13515,7 +13507,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMA edge"
+		(property "Value" "SMA vertical"
 			(at 281.94 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13526,7 +13518,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 			(at 284.48 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -13559,6 +13551,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C496549"
+			(at 284.48 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "16e9df7d-1706-5039-b10e-3a0dccb96276")
 		)
@@ -13575,7 +13578,7 @@
 		)
 	)
 	(symbol
-		(lib_id "phased_array:LFB182G45")
+		(lib_id "phased_array:SLFB18_2G45")
 		(at 289.56 101.6 0)
 		(unit 1)
 		(body_style 1)
@@ -13596,7 +13599,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LFB182G45SG9B740"
+		(property "Value" "SLFB18-2R450G-07TF"
 			(at 287.02 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13607,7 +13610,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "phased_array:Sunlord_SLFB18"
 			(at 289.56 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13618,7 +13621,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8755186293619724288"
 			(at 289.56 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13629,7 +13632,7 @@
 				)
 			)
 		)
-		(property "Description" "2.45 GHz LTCC band-pass filter, 0603"
+		(property "Description" "2.45 GHz LTCC band-pass filter, 0603, 1.8 dB max"
 			(at 289.56 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13640,7 +13643,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C86154"
+		(property "LCSC" "C96751"
 			(at 289.56 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13650,18 +13653,18 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(pin "4"
+			(uuid "cc315120-5a6a-51f5-81b6-7268849e8ec6")
+		)
+		(pin "2"
+			(uuid "1fa4a33b-0450-5bc1-94b3-fe6736c7e242")
 		)
 		(pin "1"
 			(uuid "b073a764-f28d-50c3-80ef-dda650eb8821")
 		)
 		(pin "3"
 			(uuid "cc9e56fa-324c-535f-b5bf-3bb502678b0f")
-		)
-		(pin "2"
-			(uuid "1fa4a33b-0450-5bc1-94b3-fe6736c7e242")
-		)
-		(pin "4"
-			(uuid "cc315120-5a6a-51f5-81b6-7268849e8ec6")
 		)
 		(instances
 			(project "detector_board"
@@ -16454,7 +16457,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 284.48 86.36 0)
+		(at 248.92 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16464,7 +16467,7 @@
 		(dnp no)
 		(uuid "8ef049b9-3ffe-59b5-ba8c-bdec45edb805")
 		(property "Reference" "#PWR34"
-			(at 284.48 90.17 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16475,7 +16478,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 284.48 90.17 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16486,7 +16489,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 284.48 86.36 0)
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16497,7 +16500,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 284.48 86.36 0)
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16508,7 +16511,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 284.48 86.36 0)
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16532,7 +16535,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 289.56 109.22 0)
+		(at 284.48 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16542,7 +16545,7 @@
 		(dnp no)
 		(uuid "51b01535-58fe-58c3-8619-63e45e693602")
 		(property "Reference" "#PWR35"
-			(at 289.56 113.03 0)
+			(at 284.48 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16553,7 +16556,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 289.56 113.03 0)
+			(at 284.48 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16564,7 +16567,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 289.56 109.22 0)
+			(at 284.48 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16575,7 +16578,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 109.22 0)
+			(at 284.48 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16586,7 +16589,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 289.56 109.22 0)
+			(at 284.48 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16609,8 +16612,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 322.58 96.52 0)
+		(lib_id "power:GND")
+		(at 289.56 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16620,7 +16623,7 @@
 		(dnp no)
 		(uuid "96778ac1-df09-5f69-9649-0e05fb8f5b51")
 		(property "Reference" "#PWR36"
-			(at 322.58 92.71 0)
+			(at 289.56 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16630,8 +16633,9 @@
 				)
 			)
 		)
-		(property "Value" "+3V3_LNA"
-			(at 322.58 92.71 0)
+		(property "Value" "GND"
+			(at 289.56 113.03 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16641,7 +16645,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 322.58 96.52 0)
+			(at 289.56 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16652,7 +16656,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 322.58 96.52 0)
+			(at 289.56 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16662,8 +16666,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 322.58 96.52 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 289.56 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16686,8 +16690,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 322.58 114.3 0)
+		(lib_id "power:+3V3")
+		(at 322.58 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16697,6 +16701,83 @@
 		(dnp no)
 		(uuid "c807ebe7-8597-5eb2-9235-674ff07dd6cc")
 		(property "Reference" "#PWR37"
+			(at 322.58 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3_LNA"
+			(at 322.58 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 322.58 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "25d74603-4d8e-5a7b-8e60-d30d55769df6")
+		)
+		(instances
+			(project "detector_board"
+				(path "/ebe977a5-e500-532d-b523-41f5902f4ba7"
+					(reference "#PWR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa55ca25-b2c8-5edf-95dc-f2d98874c8a8")
+		(property "Reference" "#PWR38"
 			(at 322.58 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -16752,12 +16833,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "25d74603-4d8e-5a7b-8e60-d30d55769df6")
+			(uuid "78dd5640-26d5-536a-9966-035939099b7a")
 		)
 		(instances
 			(project "detector_board"
 				(path "/ebe977a5-e500-532d-b523-41f5902f4ba7"
-					(reference "#PWR37")
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -16773,8 +16854,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "aa55ca25-b2c8-5edf-95dc-f2d98874c8a8")
-		(property "Reference" "#PWR38"
+		(uuid "b6055b44-32fd-53e2-8659-333718a88b86")
+		(property "Reference" "#PWR39"
 			(at 337.82 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -16819,84 +16900,6 @@
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 337.82 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "78dd5640-26d5-536a-9966-035939099b7a")
-		)
-		(instances
-			(project "detector_board"
-				(path "/ebe977a5-e500-532d-b523-41f5902f4ba7"
-					(reference "#PWR38")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 355.6 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b6055b44-32fd-53e2-8659-333718a88b86")
-		(property "Reference" "#PWR39"
-			(at 355.6 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 355.6 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 355.6 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 355.6 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 355.6 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16920,7 +16923,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 370.84 114.3 0)
+		(at 355.6 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16930,7 +16933,7 @@
 		(dnp no)
 		(uuid "f89c3399-1ae2-5f64-a529-e8d4112ccd8b")
 		(property "Reference" "#PWR40"
-			(at 370.84 118.11 0)
+			(at 355.6 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16941,7 +16944,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 370.84 118.11 0)
+			(at 355.6 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16952,7 +16955,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 114.3 0)
+			(at 355.6 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16963,7 +16966,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 114.3 0)
+			(at 355.6 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16974,7 +16977,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 370.84 114.3 0)
+			(at 355.6 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16998,7 +17001,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 411.48 121.92 0)
+		(at 370.84 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17008,7 +17011,7 @@
 		(dnp no)
 		(uuid "2268af05-1d75-516d-a0b4-6f6c85184e99")
 		(property "Reference" "#PWR41"
-			(at 411.48 125.73 0)
+			(at 370.84 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17019,7 +17022,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 411.48 125.73 0)
+			(at 370.84 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17030,7 +17033,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 411.48 121.92 0)
+			(at 370.84 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17041,7 +17044,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 411.48 121.92 0)
+			(at 370.84 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17052,7 +17055,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 411.48 121.92 0)
+			(at 370.84 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17076,7 +17079,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 421.64 119.38 0)
+		(at 411.48 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17086,7 +17089,7 @@
 		(dnp no)
 		(uuid "caa36c40-f03b-5d10-a9d3-444441e04f5d")
 		(property "Reference" "#PWR42"
-			(at 421.64 123.19 0)
+			(at 411.48 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17097,7 +17100,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 421.64 123.19 0)
+			(at 411.48 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17108,7 +17111,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 421.64 119.38 0)
+			(at 411.48 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17119,7 +17122,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 421.64 119.38 0)
+			(at 411.48 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17130,7 +17133,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 421.64 119.38 0)
+			(at 411.48 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17154,7 +17157,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 447.04 114.3 0)
+		(at 421.64 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17164,7 +17167,7 @@
 		(dnp no)
 		(uuid "0e1bcdea-a0ea-5d85-a2c2-f8f58eb440d2")
 		(property "Reference" "#PWR43"
-			(at 447.04 118.11 0)
+			(at 421.64 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17175,7 +17178,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 447.04 118.11 0)
+			(at 421.64 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17186,7 +17189,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 447.04 114.3 0)
+			(at 421.64 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17197,7 +17200,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 447.04 114.3 0)
+			(at 421.64 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17208,7 +17211,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 447.04 114.3 0)
+			(at 421.64 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17232,7 +17235,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 467.36 106.68 0)
+		(at 447.04 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17242,6 +17245,84 @@
 		(dnp no)
 		(uuid "40d9ca90-fb64-5536-be53-07c1694f529b")
 		(property "Reference" "#PWR44"
+			(at 447.04 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 447.04 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 447.04 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 447.04 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 447.04 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6f01657a-1524-5426-87bf-54ed2ddeb2d8")
+		)
+		(instances
+			(project "detector_board"
+				(path "/ebe977a5-e500-532d-b523-41f5902f4ba7"
+					(reference "#PWR44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 467.36 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52981efa-84ad-545f-9d67-61ad691b7915")
+		(property "Reference" "#PWR45"
 			(at 467.36 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -17297,12 +17378,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6f01657a-1524-5426-87bf-54ed2ddeb2d8")
+			(uuid "89fe153e-5d5a-5df2-91e3-716bcefe68ed")
 		)
 		(instances
 			(project "detector_board"
 				(path "/ebe977a5-e500-532d-b523-41f5902f4ba7"
-					(reference "#PWR44")
+					(reference "#PWR45")
 					(unit 1)
 				)
 			)

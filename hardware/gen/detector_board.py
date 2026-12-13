@@ -16,7 +16,7 @@ C0603 = "Capacitor_SMD:C_0603_1608Metric"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
 L0603 = "Inductor_SMD:L_0603_1608Metric"
 LDO = "Regulator_Linear:LP5907MFX-3.3"
-SMA = "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+SMA = "phased_array:SMA_BAT_BWSMA-KE-Z001_Vertical"
 
 s = Schematic("detector_board", "2.4 GHz 1x4 phased array: detector board", date="2026-12-12")
 
@@ -192,12 +192,14 @@ s.text("PA1 (ADC_IN1) reads detector power and PA2 (ADC_IN2) the AD8318 temperat
 # ================================================================ receive chain
 section("Receive chain: patch, band-pass filter, LNA, AD8318 log detector", 241.3, 25.4, 487.68, 162.56)
 y0 = 101.6
-s.part("AE1", "Device:Antenna", "RX patch", 251.46, y0 - 5.08, {1: "ANT!"})
+s.part("AE1", "phased_array:PATCH", "RX patch", 251.46, y0 - 5.08, {1: "ANT!", 2: "GND"}, mirror=True,
+       fields_at=(252.73, y0 - 12.7))
 R("R6", "0R", 261.62, y0, "ANT!", "BPF_IN!", 90)
 R("R7", "0R", 271.78, y0 - 7.62, "RF_EXT!", "BPF_IN!", dnp=True)
-s.part("J3", "Connector:Conn_Coaxial", "SMA edge", 284.48, y0 - 20.32, {1: "RF_EXT!", 2: "GND"}, footprint=SMA)
-s.part("FL1", "phased_array:LFB182G45", "LFB182G45SG9B740", 289.56, y0, {1: "BPF_IN!", 3: "BPF_OUT!", 2: "GND"},
-       fields={"LCSC": "C86154"}, fields_at=(287.02, y0 - 7.62))
+s.part("J3", "Connector:Conn_Coaxial", "SMA vertical", 284.48, y0 - 20.32, {1: "RF_EXT!", 2: "GND"}, footprint=SMA,
+       fields={"LCSC": "C496549"})
+s.part("FL1", "phased_array:SLFB18_2G45", "SLFB18-2R450G-07TF", 289.56, y0, {4: "BPF_IN!", 2: "BPF_OUT!", 1: "GND"},
+       fields={"LCSC": "C96751"}, fields_at=(287.02, y0 - 7.62))
 C("C18", "100p", 304.8, y0, "BPF_OUT!", "LNA_IN!", 90)
 s.part("U4", "phased_array:TRF37D73", "TRF37D73", 322.58, y0 + 2.54,
        {2: "LNA_IN!", 7: "LNA_OUT!", 5: "LNA_PD!", 1: "+3V3_LNA", 9: "GND"}, fields={"LCSC": "C2151367"})
@@ -212,14 +214,14 @@ s.part("U5", "phased_array:AD8318", "AD8318ACPZ", DX, DY, {
     fields={"LCSC": "C578694"}, fields_at=(DX - 12.7, DY + 22.86))
 # RF path
 s.wire(s.pin("AE1", 1), s.pin("R6", 1))
-s.hbus(y0, [s.pin("R6", 2), s.pin("R7", 2), s.pin("FL1", 1)])
+s.hbus(y0, [s.pin("R6", 2), s.pin("R7", 2), s.pin("FL1", 4)])
 s.wire(s.pin("R7", 1), (271.78, y0 - 20.32), s.pin("J3", 1))
-s.wire(s.pin("FL1", 3), s.pin("C18", 1))
+s.wire(s.pin("FL1", 2), s.pin("C18", 1))
 s.wire(s.pin("C18", 2), s.pin("U4", 2))
 s.hbus(y0, [s.pin("U4", 7), s.pin("L1", 2), s.pin("C19", 1)])
 s.hbus(y0, [s.pin("C19", 2), s.pin("R8", 1), s.pin("C20", 1)])
 s.wire(s.pin("C20", 2), s.pin("U5", 14))
-s.label("ANT", 254.0, y0)
+s.label("ANT", 252.73, y0)
 s.label("RF_EXT", 271.78, y0 - 17.78, 90)
 # LNA power-down from the microcontroller
 px, py = s.pin("U4", 5)

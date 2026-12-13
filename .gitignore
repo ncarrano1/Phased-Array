@@ -3,3 +3,7 @@ __pycache__/
 *-backups/
 fp-info-cache
 .DS_Store
+*.ses
+*.dsn
+*.lck
+~*

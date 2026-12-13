@@ -1,0 +1,164 @@
+(footprint "Patch_2G45_ViaFed"
+	(version 20250114)
+	(generator "phased_array_gen")
+	(layer "F.Cu")
+	(descr "Via-fed patch 36.7 x 28.4 mm on F.Cu, feed 4.2 mm off centre (placeholder); In1.Cu cleared")
+	(property "Reference" "REF**"
+		(at 0 -16.2 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PATCH_2G45"
+		(at 0 16.2 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd custom
+		(at 0 0)
+		(size 0.8 0.8)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -18.35 -18.4) (xy 18.35 -18.4) (xy 18.35 10) (xy -18.35 10)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 0.9 0.9)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers yes)
+	)
+	(pad "2" thru_hole circle
+		(at 0 -4.2)
+		(size 0.9 0.9)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_line
+		(start -18.35 -18.4)
+		(end 18.35 -18.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 18.35 -18.4)
+		(end 18.35 10)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 18.35 10)
+		(end -18.35 10)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -18.35 10)
+		(end -18.35 -18.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -23.85 -23.9)
+		(end 23.85 -23.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 23.85 -23.9)
+		(end 23.85 15.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 23.85 15.5)
+		(end -23.85 15.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -23.85 15.5)
+		(end -23.85 -23.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "In1.Cu")
+		(uuid "00000000-0000-0000-0000-00000000aa01")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -23.35 -23.4) (xy 23.35 -23.4) (xy 23.35 15) (xy -23.35 15)
+			)
+		)
+	)
+	(net_tie_pad_groups "1,2")
+	(embedded_fonts no)
+)
