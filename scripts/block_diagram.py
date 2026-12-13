@@ -25,18 +25,19 @@ ax.add_patch(Rectangle((12.6, 0.35), 2.6, 8.75, fill=False, ec='#777', ls='--', 
 ax.text(12.72, 8.8, 'DETECTOR BOARD', color='#bbb', fontsize=9.5)
 
 ys = [7.7, 6.4, 5.1, 3.8]; ymid = 5.75
-box(1.5, ymid, 1.9, 1.3, 'ADF4351\nsynthesizer\n2.45 GHz CW', RF)
-box(3.75, ymid, 1.5, 1.0, 'Fixed\nattenuator\n(sets EIRP)', RF)
+box(1.25, ymid, 1.6, 1.3, 'ADF4351\nsynthesizer\n2.45 GHz CW', RF)
+box(2.85, ymid, 1.0, 1.0, 'Low-pass\nfilter', RF, 8.5)
+box(4.25, ymid, 1.2, 1.0, '7 dB pad\n(sets EIRP)', RF, 8.5)
 box(5.9, ymid, 1.5, 4.9, '1:4\nWilkinson\ndivider\n(printed)', RF)
-arrow((2.5, ymid), (2.95, ymid), RF); arrow((4.55, ymid), (5.1, ymid), RF)
+arrow((2.09, ymid), (2.31, ymid), RF); arrow((3.39, ymid), (3.61, ymid), RF); arrow((4.89, ymid), (5.1, ymid), RF)
 for i, y in enumerate(ys):
     box(8.3, y, 2.0, 0.95, f'PE44820 (addr {i})\n8-bit phase shifter {i+1}', RF, 8.5)
     box(10.5, y, 1.1, 0.95, f'Patch {i+1}', RF, 8.5)
     arrow((6.7, y), (7.25, y), RF); arrow((9.35, y), (9.9, y), RF)
-ax.text(10.5, 2.9, 'aperture-coupled\nλ/2 = 61 mm pitch', ha='center', fontsize=7.5, color='#ccc')
+ax.text(10.5, 2.9, 'via-fed\nλ/2 = 61 mm pitch', ha='center', fontsize=7.5, color='#ccc')
 
 # control
-box(3.75, 1.9, 2.1, 1.1, 'STM32\n(F072 / G0B1 class)', DIG)
+box(3.75, 1.9, 2.1, 1.1, 'STM32F072', DIG)
 box(1.4, 1.9, 1.7, 0.9, 'USB port\n(to PC, Python)', DIG)
 box(6.3, 1.0, 1.5, 0.8, 'ULN2003\nstepper driver', DIG, 8.5)
 box(8.55, 1.0, 1.9, 0.8, 'Stepper header\n(+ home sensor in)', DIG, 8.5)
@@ -58,11 +59,12 @@ arrow((8.55, 0.58), (8.55, -0.08), DIG)
 # free space + detector
 arrow((11.15, ymid), (13.2, ymid), RF, '-|>', ls=':')
 ax.text(11.95, ymid + 0.22, 'free space\n2–3 m', ha='center', fontsize=8, color=RF)
-box(13.9, ymid, 1.3, 0.95, 'RX patch', RF, 8.5)
-box(13.9, 4.0, 1.9, 1.0, 'AD8318\nlog detector', RF, 8.5)
-box(13.9, 2.3, 1.9, 1.0, 'STM32 (same part)\n12-bit ADC → USB', DIG, 8.5)
-arrow((13.9, ymid - 0.52), (13.9, 4.55), RF); arrow((13.9, 3.45), (13.9, 2.85), DIG)
-ax.text(14.02, 3.12, 'Vout ∝ dBm', fontsize=7.5, color=DIG)
+box(13.9, ymid, 1.3, 0.8, 'RX patch', RF, 8.5)
+box(13.9, 4.65, 1.9, 0.8, 'Band-pass filter\n+ LNA', RF, 8.5)
+box(13.9, 3.5, 1.9, 0.8, 'AD8318\nlog detector', RF, 8.5)
+box(13.9, 2.3, 1.9, 0.9, 'STM32 (same part)\n12-bit ADC → USB', DIG, 8.5)
+arrow((13.9, ymid - 0.44), (13.9, 5.09), RF); arrow((13.9, 4.21), (13.9, 3.94), RF); arrow((13.9, 3.06), (13.9, 2.79), DIG)
+ax.text(14.02, 2.9, 'Vout ∝ dBm', fontsize=7, color=DIG)
 ax.text(13.9, 1.2, 'logs power vs\nturntable angle\n& phase state', ha='center', fontsize=7.5, color='#ccc')
 
 # legend
@@ -70,5 +72,5 @@ for i, (c, t) in enumerate([(RF, 'RF (2.45 GHz)'), (DIG, 'digital / control'), (
     ax.plot([7.9 + i*1.15 - 0.0, 8.2 + i*1.15], [0.62 - 0, 0.62], c=c, lw=2) if False else None
 ax.plot([9.75, 10.05], [1.15, 1.15], c=RF, lw=2); ax.text(10.1, 1.15, 'RF', va='center', fontsize=8)
 ax.plot([9.75, 10.05], [0.85, 0.85], c=DIG, lw=2); ax.text(10.1, 0.85, 'digital', va='center', fontsize=8)
-ax.set_title('2.4 GHz 1×4 electronically steered array: preliminary block diagram', fontsize=12)
+ax.set_title('2.4 GHz 1×4 electronically steered array: block diagram', fontsize=12)
 plt.tight_layout(); plt.savefig('docs/array_block_diagram.png')
