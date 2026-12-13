@@ -47,7 +47,25 @@ class ElementPattern:
 
     @classmethod
     def load(cls, path: str) -> "ElementPattern":
-        t = np.loadtxt(path, delimiter=",", comments="#")
+        """CSV of angle (deg) and gain (dB). An HFSS far-field report exported as CSV loads as it
+        is: the header picks out the Theta column and the first dB/gain column (export the phi = 0
+        cut, theta -180 to 180, with only that one trace in the report). Without a header, the
+        first two columns are angle and gain."""
+        rows, ia, ig = [], 0, 1
+        with open(path) as f:
+            for line in f:
+                parts = [p.strip().strip('"') for p in line.split(",")]
+                try:
+                    vals = [float(p) for p in parts]
+                except ValueError:                  # a header: find the Theta and dB columns
+                    low = [p.lower() for p in parts]
+                    ia = next((i for i, p in enumerate(low) if p.startswith("theta")), ia)
+                    ig = next((i for i, p in enumerate(low) if "db(" in p or "gain" in p), ig)
+                    continue
+                if len(vals) > max(ia, ig):
+                    rows.append((vals[ia], vals[ig]))
+        t = np.array(rows)
+        t = t[(t[:, 0] >= -180) & (t[:, 0] <= 180)]
         return cls(table=t[np.argsort(t[:, 0])])
 
     def db(self, theta_deg) -> np.ndarray:

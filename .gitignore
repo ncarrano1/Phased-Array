@@ -10,3 +10,6 @@ fp-info-cache
 firmware/build/
 pc/sim_out/
 .pytest_cache/
+*.aedtresults/
+*.aedt.lock
+*.aedt.auto

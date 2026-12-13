@@ -206,7 +206,9 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 
 **RF path on the array board.** The RF path is drawn by the layout script, not the autorouter, so it comes out the same on every run:
 
-- Patches sit on a 61.2 mm pitch. Each is fed by a via 4.2 mm off centre and has a shorting via at its centre.
+- Patches sit on a 61.2 mm pitch. Each has two vias:
+  - **Feed via:** carries the signal up from the phase shifter's microstrip on L4. The input resistance rises from zero at the patch centre to a few hundred ohms at the edge, so the feed sits off centre where it is about 50 Ω (4.2 mm, a placeholder until HFSS).
+  - **Shorting via:** ties the patch centre to the L3 ground. The PE44820 needs no DC-blocking capacitors only if its RF ports sit at 0 V; without a DC path the patch and the shifter's RF1 port would float and could collect static when the board is handled. The centre line is the voltage null of the TM10 mode, so the short carries almost no RF current and leaves the antenna unchanged. The HFSS model includes it to confirm that.
 - The divider is a two-stage corporate Wilkinson. Each of the four paths from the divider input to a patch is the mirror image of the others, so all four are the same length.
 - The arms are 0.17 mm, 70.7 Ω lines with the 100 Ω resistor across their ends; everything else is 0.36 mm, 50 Ω.
 - Lines narrow to 0.25 mm for the last millimetre into fine-pitch pins.
@@ -281,5 +283,6 @@ Change the constants and rerun.
 - `pc/` — Python measurement software: board control, pattern cuts, beam tracking, REV calibration, phase table, plots against the model (`pc/README.md`)
 - `docs/schematics/` — schematic PDFs
 - `docs/layout/` — copper plots and 3D renders of each board
+- `docs/hfss_patch_guide.md` — step-by-step HFSS guide for the patch: model, tuning, tolerance sweep, pattern export
 
 Run either from the repo root, for example `python3 scripts/rf_budget.py`.
