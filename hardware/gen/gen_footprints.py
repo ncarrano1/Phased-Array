@@ -2,16 +2,17 @@
 
 Run:  python3 hardware/gen/gen_footprints.py
 
-Patch dimensions and the feed offset are placeholders from closed-form estimates
-(scripts/rf_budget.py); replace them with the HFSS design before ordering.
+Patch dimensions and the feed offset come from the HFSS design (sim/hfss, README "Patch simulation"):
+tuned with copper conductors on the merged-substrate model, centred at 2.410 GHz so every FR-4
+tolerance corner stays within reach of the 2.400-2.4835 GHz band.
 """
 import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "phased_array.pretty")
 
 PATCH_W = 36.7          # mm, non-resonant side (x)
-PATCH_L = 28.4          # mm, resonant side (y)
-FEED_OFFSET = 4.2       # mm from patch centre toward +y, for about 50 ohm (placeholder)
+PATCH_L = 28.22         # mm, resonant side (y): HFSS match at 2.410 GHz, centred for FR-4 spread
+FEED_OFFSET = 7.5       # mm from patch centre toward +y: 50 ohm match in HFSS
 L2_MARGIN = 5.0         # mm of In1.Cu cleared around the patch
 
 
@@ -126,7 +127,7 @@ keep = (f'\t(zone\n\t\t(net 0)\n\t\t(net_name "")\n\t\t(layer "In1.Cu")\n\t\t(uu
         f'\t\t\t)\n\t\t)\n\t)\n')
 fps["Patch_2G45_ViaFed"] = footprint(
     "Patch_2G45_ViaFed",
-    f"Via-fed patch {PATCH_W} x {PATCH_L} mm on F.Cu, feed {FEED_OFFSET} mm off centre (placeholder); In1.Cu cleared",
+    f"Via-fed patch {PATCH_W} x {PATCH_L} mm on F.Cu, feed {FEED_OFFSET} mm off centre (HFSS-tuned); In1.Cu cleared",
     b, attr="smd", extra=keep + '\t(net_tie_pad_groups "1,2")\n').replace(
     "(attr smd)", "(attr smd exclude_from_pos_files exclude_from_bom)")
 

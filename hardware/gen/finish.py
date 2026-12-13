@@ -138,15 +138,15 @@ def main(name):
             board.Add(t)
             obstacles.append((netname, "seg", (path[i], path[i + 1]), W / 2, {layer}))
 
-    def add_via(c, netname):
+    def add_via(c, netname, size=0.6, drill=0.3):
         v = pcbnew.PCB_VIA(board)
         v.SetPosition(pcbnew.VECTOR2I(mm(c[0]), mm(c[1])))
         v.SetViaType(pcbnew.VIATYPE_THROUGH)
-        v.SetDrill(mm(0.3))
-        v.SetWidth(pcbnew.F_Cu, mm(0.6))
+        v.SetDrill(mm(drill))
+        v.SetWidth(pcbnew.F_Cu, mm(size))
         v.SetNet(board.FindNet(netname))
         board.Add(v)
-        obstacles.append((netname, "seg", (c, c), 0.3, ALL))
+        obstacles.append((netname, "seg", (c, c), size / 2, ALL))
 
     def via_ok(c, netname):
         return clear(c, c, netname, None, pcbnew.B_Cu, 0.6) and clear(c, c, netname, None, pcbnew.In1_Cu, 0.6)
@@ -240,20 +240,26 @@ def main(name):
             if any(polys.Contains(pcbnew.VECTOR2I(int(x), int(y)), k) for x, y in gnd_vias):
                 continue
             bb = outline.BBox()
-            placed = False
-            for fy in [i / 8 for i in range(1, 8)]:
-                for fx in [i / 8 for i in range(1, 8)]:
-                    pt = pcbnew.VECTOR2I(int(bb.GetLeft() + fx * bb.GetWidth()), int(bb.GetTop() + fy * bb.GetHeight()))
-                    c = (pt.x / 1e6, pt.y / 1e6)
-                    inside = all(polys.Contains(pcbnew.VECTOR2I(pt.x + dx, pt.y + dy), k)
-                                 for dx, dy in ((0, 0), (450000, 0), (-450000, 0), (0, 450000), (0, -450000)))
-                    if inside and clear(c, c, "GND", None, pcbnew.B_Cu, 0.6) and clear(c, c, "GND", None, pcbnew.In1_Cu, 0.6):
-                        add_via(c, "GND")
-                        stitched += 1
-                        placed = True
-                        break
-                if placed:
+            # candidate via spots on a 0.25 mm grid over the island, nearest its middle first: narrow
+            # islands (between pads, around a chip) have room only in a few places
+            cx, cy = (bb.GetLeft() + bb.GetRight()) / 2, (bb.GetTop() + bb.GetBottom()) / 2
+            step = 250000
+            cands = [(bb.GetLeft() + i * step, bb.GetTop() + j * step)
+                     for i in range(int(bb.GetWidth() / step) + 1) for j in range(int(bb.GetHeight() / step) + 1)]
+            cands.sort(key=lambda q: (q[0] - cx) ** 2 + (q[1] - cy) ** 2)
+            # the smallest via the rules allow (0.45 mm, 0.25 mm hole), fully inside the pour
+            for x, y in cands:
+                pt = pcbnew.VECTOR2I(int(x), int(y))
+                c = (pt.x / 1e6, pt.y / 1e6)
+                inside = all(polys.Contains(pcbnew.VECTOR2I(pt.x + dx, pt.y + dy), k)
+                             for dx, dy in ((0, 0), (250000, 0), (-250000, 0), (0, 250000), (0, -250000),
+                                            (180000, 180000), (-180000, 180000), (180000, -180000), (-180000, -180000)))
+                if inside and clear(c, c, "GND", None, pcbnew.B_Cu, 0.45) and clear(c, c, "GND", None, pcbnew.In1_Cu, 0.45):
+                    add_via(c, "GND", 0.45, 0.25)
+                    stitched += 1
                     break
+            else:
+                print(f"  no room for a via in a GND island at ({cx / 1e6:.1f}, {cy / 1e6:.1f}) mm")
     if stitched:
         print(f"  stitched {stitched} pour islands")
     for fp in board.GetFootprints():              # only reference and value belong on the silkscreen

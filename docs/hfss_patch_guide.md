@@ -294,6 +294,18 @@ Do this once the basic patch is tuned.
 2. **Real copper:** select the boundaries `PerfE_metal` (and the new L2 one) in the tree under **Boundaries**. Re-assign `GND`, `Patch` and `L2` as **Assign Boundary > Finite Conductivity**, with material **copper**.
 3. **Re-run and retune:** analyze again and retune L if the resonance moved. Then repeat parts 9 and 10 with this model. These are the final numbers.
 
+## What the scripted runs found
+
+The model in this guide was tuned with the scripts in `sim/hfss/`. The results are in the README's "Patch simulation" section. Lessons that apply if you redo it by hand:
+
+- **Final dimensions:** W 36.7 mm, L 27.76 mm, fo 7.5 mm. This gives S11 −34 dB at 2.450 GHz with copper conductors, and a 65 MHz band at −10 dB. The closed-form starting feed offset (4.2 mm) was far too close to the centre: the probe-fed patch needed nearly twice that.
+- **The probe's inductance is real.** The 0.4 mm via through 1.28 mm of substrate adds about +j12–18 Ω. That puts the best match 10–15 MHz above the resonance peak, so tune on the S11 minimum, not on the peak of Re(Z).
+- **Student mesh limit:**
+  - Two dielectric boxes don't fit; one merged box (εr 4.57) does.
+  - Copper conductors push the mesh up again. Use at least 3 passes, 1 converged pass and 15 % refinement per pass once the patch is roughly matched.
+  - Keep the stricter minimums (5 passes, 2 converged) only for badly matched first runs, where S barely changes between passes and HFSS would otherwise stop too early.
+- **Realized gain** in HFSS's far-field reports is referenced to the port's own impedance (about 100 Ω for this coax), not the 50 Ω the S-parameters are renormalized to. Use gain and S11 at 50 Ω instead.
+
 ## What to send me
 
 - **Dimensions:** final `W`, `L`, `fo`.

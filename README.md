@@ -30,7 +30,7 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 
 ## Status
 
-Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch and divider dimensions in the layout are placeholders until the HFSS and ADS designs are done.
+Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm geometry is a placeholder until the ADS design is done.
 
 Firmware for both boards builds and has been checked on the host, but not yet on hardware; see `firmware/README.md`. The PC software in `pc/` runs the pattern cuts, beam tracking, REV calibration and coupon sweep, and is tested end to end against simulated boards; see `pc/README.md`.
 
@@ -157,6 +157,79 @@ The model: the 70 mm FR-4 board with the patch on top, the feed coax below the g
 
 **Next:** keep fo = 7.5 mm and shorten L to move the match from 2.395 to 2.45 GHz: L ≈ 28.4 × 2.395 / 2.45 ≈ 27.76 mm. `sim/hfss/tune_patch.py` iterates this.
 
+### Pass 3: tuned (W 36.7 mm, L 27.76 mm, fo 7.5 mm)
+
+`sim/hfss/tune_patch.py` started from fo = 7.5 mm and L = 27.76 mm and stopped after one solve: that point was already on target. `copper.py` then replaced the perfect conductors on the patch and ground with copper. The dimensions held, and that model is the final one.
+
+| S11 | Smith chart |
+|---|---|
+| ![Final S11](docs/hfss/final_s11.png) | ![Final Smith chart](docs/hfss/final_smith.png) |
+
+| Result | Perfect conductors | Copper (final) |
+|---|---|---|
+| S11 minimum | −28.6 dB at 2.450 GHz | −34.4 dB at 2.450 GHz |
+| Impedance there | 53.7 − j1.0 Ω | 51.8 − j0.8 Ω |
+| −10 dB band | 2.420–2.485 GHz (65 MHz) | 2.420–2.485 GHz (65 MHz) |
+
+**Convergence:** the copper solve took 11 adaptive passes, ending at a Delta S of 0.0066 with 54,689 elements (`sim/hfss/results/convergence.txt`). Copper makes HFSS refine harder, and with the earlier settings (at least 5 passes, 2 converged) it ran past the student mesh limit. The final settings are at least 3 passes, 1 converged and 15 % refinement per pass (`setup_lean.py`). They are safe here because the tuned patch converges on its own. The stricter settings only mattered for the badly matched first runs, where S barely changes between passes.
+
+### Far field (copper model, 2.45 GHz)
+
+![Gain cuts](docs/hfss/final_gain_cuts.png)
+
+`sim/hfss/far_field.py`, results in `sim/hfss/results/far_field.txt`:
+
+| Quantity | Value |
+|---|---|
+| Peak gain (broadside) | 3.35 dBi |
+| Peak directivity | 6.94 dBi |
+| Radiation efficiency | 43.7 % |
+| H-plane (φ = 0°, the array's scan plane) 3 dB beamwidth | about 82° |
+| E-plane (φ = 90°) 3 dB beamwidth | about 87° |
+| H-plane gain at ±45° | −3.4 dB relative to broadside |
+
+- **Efficiency:** the low efficiency is FR-4. A thin substrate stores a lot of energy relative to what it radiates, so loss takes more than half the power.
+  - **Total Q:** the 65 MHz bandwidth implies about 27.
+  - **Radiation Q:** at 43.7 % efficiency, about 61, which puts the combined loss Q near 47.
+  - **Where the loss is:** that's close to 1/tan δ = 50 for the dielectric alone, so the FR-4 accounts for most of it and the copper for little. The 0.02 loss tangent is an assumption, which makes it the main uncertainty in the efficiency.
+- **Realized gain:** HFSS reports 2.89 dBi, but that figure is referenced to the feed coax's own impedance (about 100 Ω) rather than 50 Ω. Field quantities ignore the port renormalization. Referenced to 50 Ω, where S11 is −34 dB, the realized gain equals the gain to within 0.01 dB.
+- **Scan loss:** a beam steered to ±45° loses about 3.4 dB of element gain, on top of the array factor's own scan loss. The measured patterns will show it.
+- **Feeds the PC model:** the H-plane cut is saved as `sim/hfss/results/patch_hplane.csv`. `pc/config.json` points the PC software's array model at it, so the "simulated" curve in the measured-versus-simulated plots uses the HFSS element pattern rather than cos θ. It's the isolated patch on a 70 mm ground. The embedded pattern inside the four-element array is still to do (see Open items).
+
+### FR-4 tolerance (copper model, tuned at εr 4.57)
+
+`sim/hfss/tolerance.py` solved the tuned patch at εr 4.2, 4.4, 4.57 and 4.7, at 0.9×, 1.0× and 1.1× the nominal thickness (results in `sim/hfss/results/tolerance.csv`).
+
+![S11 across the FR-4 corners](docs/hfss/tolerance_s11.png)
+
+Frequency of the S11 minimum (GHz). ✗ means the −10 dB band misses the 2.400–2.4835 GHz ISM band:
+
+| εr | 0.9× thickness | 1.0× | 1.1× |
+|---|---|---|---|
+| 4.2 | 2.550 ✗ | 2.545 ✗ | 2.540 ✗ |
+| 4.4 | 2.495 | 2.490 | 2.485 |
+| 4.57 (nominal) | 2.455 | 2.450 | 2.440 |
+| 4.7 | 2.420 | 2.415 | 2.410 |
+
+- **Match depth:** −27 dB or better at every corner, so the feed position is robust. Only the frequency moves.
+- **Permittivity:** the frequency shifts about −26 MHz per 0.1 of εr. Thickness matters far less, 5–10 MHz for ±10 %.
+- **Overlap with the band:** 9 of 12 corners keep part of the −10 dB band inside the ISM band. The synthesizer can be retuned anywhere in the band, so for those the measurement just moves to where the patch matches.
+- **The εr 4.2 corners miss.** This is the likeliest way the board could go wrong. FR-4's permittivity falls with frequency, and JLCPCB's 4.4/4.6 figures are probably specified below 2.45 GHz, so the real board is more likely to come out low-εr, with the match high, than the other way.
+
+**A lower design centre.** The synthesizer can run anywhere in the band, so the nominal design doesn't have to match at 2.45 GHz. Centring it lower spreads the corners across the band instead of off its top. `sim/hfss/check_corners.py` tried L = 28.22 mm (fo unchanged at 7.5 mm), with results in `sim/hfss/results/corners_L28.22.csv`:
+
+| L = 28.22 mm | S11 minimum | −10 dB band | Overlaps ISM band? |
+|---|---|---|---|
+| εr 4.57, nominal thickness | −35.6 dB at 2.410 GHz | 2.375–2.440 GHz | yes |
+| εr 4.2, 0.9× thickness (highest corner) | −45.7 dB at 2.515 GHz | 2.485–2.550 GHz | misses by 1.5 MHz |
+| εr 4.7, 1.1× thickness (lowest corner) | −31.8 dB at 2.370 GHz | 2.335–2.400 GHz | just touches |
+
+- **Spread vs window:** the corners span about 145 MHz, nearly the whole window that keeps a 65 MHz band overlapping the 83.5 MHz ISM band. No single centre covers every corner with margin.
+- **What recentring buys:** at L ≈ 28.2 mm, the worst case misses by 1.5 MHz instead of about 35 MHz. Every corner is then measurable near one band edge, with S11 around −9 dB.
+- **Effect on the patterns:** the four patches share one board, so they share its εr. A mismatch then costs all four the same power, which lowers the detector level a little but doesn't change the shape of the normalized patterns.
+- **Effect on the model:** the measurement frequency moves the electrical pitch slightly. At 2.41 GHz the pitch is 0.49 λ instead of 0.50 λ. The PC model takes the frequency from `pc/config.json`, so it follows.
+- **Status:** the boards currently use L = 27.76 mm, centred at 2.45 GHz. Changing to about 28.2 mm is one constant in each layout script and a regeneration. It's an open decision (see Open items).
+
 ## Loss budget
 
 From the synthesizer pin to one antenna port, without the attenuator:
@@ -175,7 +248,7 @@ From the synthesizer pin to one antenna port, without the attenuator:
 The target is −13 dBm into the four antennas together, which is −19 dBm per port. With the ADF4351 at its +5 dBm setting that leaves 6.4 dB for the attenuator. A **7 dB** pi pad (130 Ω shunt, 45.3 Ω series, 130 Ω shunt, in 0402) gives −13.6 dBm.
 
 - +5 dBm is the synthesizer's highest setting, so no firmware setting can raise radiated power above the design value.
-- The −13 dBm target assumes 12 dBi of gain. With FR-4 patch efficiency near 37% the realized gain is likely closer to 8 dBi, so the pad can come down once HFSS gives a gain figure.
+- The −13 dBm target assumed 12 dBi of array gain. HFSS gives 3.35 dBi per patch (43.7 % efficiency), so the array gives about 9.4 dBi at broadside. With the 7 dB pad that is −13.6 + 9.4 ≈ −4.2 dBm EIRP, 3.2 dB under the −1 dBm limit. The pad stays at 7 dB: the margin covers the ADF4351's ±1 dB output tolerance and the model's uncertainty, and the detector still has enough signal (next section).
 - The ADF4351 output is specified as ±1 dB, and whether the programmed level is per pin or differential is ambiguous in its datasheet. The pad resistors are the adjustment for both.
 
 **Harmonics.** The ADF4351's third harmonic is −13 dBc and its second −19 dBc. Part 15.249 limits harmonics to 500 µV/m at 3 m, which is −41 dBm EIRP, about 40 dB below the fundamental limit. The Johanson 2450LP14B100 low-pass filter (C3155792) rejects 35 dB at the second harmonic and 25 dB at the third. One filter leaves the third harmonic about 38 dB below the fundamental, short of the 40 dB needed, and there is no spectrum analyzer here to check it. The board therefore has two, one each side of the pad so the pad isolates them and their rejection adds: about 63 dB at the third harmonic and 89 dB at the second, on paper.
@@ -194,7 +267,7 @@ The gearbox holds position unpowered, so the coils are switched off for each rea
 
 ## Detector range
 
-The AD8318 holds ±1 dB down to −60 dBm. With about −47 dBm at the beam peak at 2.5 m, the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. A Sunlord SLFB18-2R450G-07TF band-pass filter (C96751, 1.8 dB) and a TI TRF37D73 gain block (C2151367, 19.5 dB, 3.3 V) ahead of the AD8318 raise that to about 30 dB. The microcontroller can power the LNA down to read the detector floor. The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V.
+The AD8318 holds ±1 dB down to −60 dBm. With about −49 dBm at the beam peak at 2.5 m (−4.2 dBm EIRP, 48.2 dB of free-space loss, 3.35 dBi receive patch), the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. A Sunlord SLFB18-2R450G-07TF band-pass filter (C96751, 1.8 dB) and a TI TRF37D73 gain block (C2151367, 19.5 dB, 3.3 V) ahead of the AD8318 raise that to about 30 dB. The microcontroller can power the LNA down to read the detector floor. The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V.
 
 The detector is broadband, so it also sees Wi-Fi and Bluetooth. Firmware should take the median of many samples per point, and the 2.4 GHz Wi-Fi at the test site should be off during a run.
 
@@ -265,7 +338,7 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 **RF path on the array board.** The RF path is drawn by the layout script, not the autorouter, so it comes out the same on every run:
 
 - Patches sit on a 61.2 mm pitch. Each has two vias:
-  - **Feed via:** carries the signal up from the phase shifter's microstrip on L4. The input resistance rises from zero at the patch centre to a few hundred ohms at the edge, so the feed sits off centre where it is about 50 Ω (4.2 mm, a placeholder until HFSS).
+  - **Feed via:** carries the signal up from the phase shifter's microstrip on L4. The input resistance rises from zero at the patch centre to a few hundred ohms at the edge, so the feed sits off centre where it is about 50 Ω: 7.5 mm, from the HFSS tuning.
   - **Shorting via:** ties the patch centre to the L3 ground. The PE44820 needs no DC-blocking capacitors only if its RF ports sit at 0 V; without a DC path the patch and the shifter's RF1 port would float and could collect static when the board is handled. The centre line is the voltage null of the TM10 mode, so the short carries almost no RF current and leaves the antenna unchanged. The HFSS model includes it to confirm that.
 - The divider is a two-stage corporate Wilkinson. Each of the four paths from the divider input to a patch is the mirror image of the others, so all four are the same length.
 - The arms are 0.17 mm, 70.7 Ω lines with the 100 Ω resistor across their ends; everything else is 0.36 mm, 50 Ω.
@@ -308,12 +381,9 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 
 Patches, net ties, test pads and mounting holes are copper or holes, not parts, so they have no model. `render.sh` writes 3D top and bottom views (`*_3d_top.png`, `*_3d_bottom.png`) next to the copper plots.
 
-**Placeholders.** These come from closed-form estimates, not from your simulations:
+**Patch dimensions** come from HFSS: 36.7 × 27.76 mm, with the feed 7.5 mm from centre (`gen_footprints.py`, and `PATCH_L` and `FEED` in `layout_array.py` and `layout_detector.py`).
 
-- Patch size (36.7 × 28.4 mm) and feed offset (4.2 mm), in `gen_footprints.py`
-- Wilkinson arm length (17.2 mm) and arm spacing, in `layout_array.py` and `layout_coupons.py`
-
-Change the constants and rerun.
+**Placeholder:** the Wilkinson arm length (17.2 mm) and arm spacing, in `layout_array.py` and `layout_coupons.py`, are closed-form estimates until the ADS design is done. Change the constants and rerun.
 
 **Part changes made for layout:**
 
@@ -323,10 +393,12 @@ Change the constants and rerun.
 ## Open items
 
 - Return loss of the PE44820 at 2.45 GHz, to be measured on the coupon
-- Patch design and tolerance sweep in HFSS; divider in ADS
+- Wilkinson divider design in ADS
+- Decide the patch design centre: keep L = 27.76 mm (match at 2.45 GHz at nominal εr; low-εr boards fall above the ISM band), or move to L ≈ 28.2 mm (match at 2.41 GHz; every FR-4 corner within reach of the band). See "FR-4 tolerance"
 - Loop filter values are calculated (50 kHz, 50°), not yet checked in ADIsimPLL
-- Patch dimensions, feed offset and divider arm geometry in the layout are placeholders until the HFSS and ADS designs are done
-- Hand review of the autorouted nets, especially the synthesizer's decoupling and reference, and a +3V3 track the router ran past patch 2's feed via (on B.Cu, shielded from the patch by In2.Cu, but closer to the feed than it should be)
+- Divider arm geometry in the layout is a placeholder until the ADS design is done
+- The embedded element pattern of a patch inside the four-element array (the student licence's mesh limit allows only the single patch so far)
+- Hand review of the autorouted nets, especially the synthesizer's decoupling and reference, and +3V3 tracks the router ran under patches 3 and 4 (on B.Cu, shielded from the patches by the solid In2.Cu ground, but tidier kept out from under them)
 - Silkscreen: reference text overlaps in dense areas
 - A 3D check of connector clearances against the motor mount and cables, and a JLCPCB quote
 

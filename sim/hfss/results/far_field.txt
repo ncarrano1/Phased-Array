@@ -1,0 +1,9 @@
+peak gain            3.35 dBi (theta 0 deg)
+peak directivity     6.94 dBi
+realized gain        2.89 dBi (includes the port mismatch)
+radiation efficiency  43.7 %
+H-plane 3 dB beamwidth about 82 deg; gain at +/-45 deg -3.4 / -3.5 dB
+E-plane 3 dB beamwidth about 87 deg; gain at +/-45 deg -3.1 / -3.2 dB
+image: \\Mac\Home\projects\Phased-Array\docs\hfss\final_gain_cuts.png
+image: \\Mac\Home\projects\Phased-Array\docs\hfss\final_s11.png
+image: \\Mac\Home\projects\Phased-Array\docs\hfss\final_smith.png

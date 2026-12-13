@@ -1,0 +1,29 @@
+DesignVariation : $er='4.5700000000000003' $er1='4.4000000000000004' $er2='4.6000000000000005' $tand='0.02' fo='7.5mm' G='70mm' h='1.2754000000000001mm' L='27.760000000000002mm' pad='25mm' rc='1.05mm' rv='0.20000000000000001mm' ts='1' W='36.700000000000003mm'
+Setup : Setup1
+
+==================
+Number of Passes
+Completed : 11
+Maximum   : 12
+Minimum   : 3
+==================
+Criterion : Max Mag. Delta S
+Target    : 0.02
+Current   : 0.0066287
+Target Consecutive Passes  : 2
+Current Consecutive Passes : 1
+Converged : Yes
+==================
+Pass Number|Solved Elements|Max Mag. Delta S|
+          1|          13355|             N/A|
+          2|          16037|         0.26821|
+          3|          19245|         0.22929|
+          4|          23095|         0.12652|
+          5|          25904|        0.061534|
+          6|          31088|        0.042841|
+          7|          33011|        0.024414|
+          8|          36580|        0.020372|
+          9|          43898|        0.016615|
+         10|          51941|             N/A|
+         11|          54689|       0.0066287|
+

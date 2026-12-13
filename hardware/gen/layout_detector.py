@@ -11,8 +11,8 @@ import sys
 from layout_common import Layout, W50, pcbnew
 
 W, H = 90.0, 80.0
-XP, YP, FEED = 45.0, 25.0, 4.2
-PATCH_W, PATCH_L = 36.7, 28.4
+XP, YP, FEED = 45.0, 25.0, 7.5
+PATCH_W, PATCH_L = 36.7, 28.22
 Y_RX = 50.0
 POWER = ["VBUS", "+5V", "+5V_A", "+3V3", "+3V3_LNA", "+3V3A"]
 L = Layout("detector_board", W, H, power_nets=POWER)

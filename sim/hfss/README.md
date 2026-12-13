@@ -25,6 +25,13 @@ sim/hfss/vm.sh sim/hfss/aedt_status.py
 | `aedt_tools.py` | Shared helpers: attach and detach, read S11 for any variation, tuning metrics, next fo and L |
 | `aedt_status.py` | Read-only: shows the project, design, variables and setups, and the S11 summary for the nominal design and each solved fo. Changes nothing |
 | `smith_report.py` | Rebuilds the "Smith vs fo" report (or any swept variable) and exports it to `docs/hfss/` as a PNG |
+| `aedt_messages.py` | Read-only: prints the latest AEDT messages for the design |
+| `convergence.py` | Read-only: exports Setup1's adaptive convergence to `results/convergence.txt` |
+| `copper.py` | Replaces the perfect conductors on the ground and patch with copper |
+| `setup_lean.py` | Relaxes Setup1's convergence guards so lossy solves fit under the student mesh limit |
+| `far_field.py` | Gain, directivity, efficiency, H- and E-plane cuts to CSV, and the final S11, Smith and gain plots to `docs/hfss/` |
+| `tolerance.py` | Solves the 12 FR-4 corners (εr × thickness) to `results/tolerance.csv` and `docs/hfss/tolerance_s11.png`, then restores the design |
+| `check_corners.py` | Solves a trial L at a few corners, then restores the design: for testing a design centre |
 | `tune_patch.py` | Tuning loop: solve, read S11, move fo so the resonance loop passes through 50 Ω, scale L so the minimum lands on 2.45 GHz, then repeat. It stops when the minimum is within 3 MHz and below −20 dB. `--dry-run` only reads and suggests; `--fo` and `--L` set the start |
 
 **How the loop works:**

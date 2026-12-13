@@ -12,8 +12,8 @@ Layer use (JLC04161H-7628):
   In2.Cu  solid ground: reference for the B.Cu microstrips and for the patches
   B.Cu    all parts, RF microstrips, routing, ground pour
 
-Patch size, feed offset and the divider arm length are placeholders until the HFSS and ADS designs
-are done (gen_footprints.py and the constants below).
+Patch size and feed offset are the HFSS design. The divider arm length is a placeholder until the ADS
+design is done (gen_footprints.py and the constants below).
 """
 import sys
 
@@ -22,8 +22,8 @@ from layout_common import Layout, W50, W70, xy, pcbnew
 BOARD_W, BOARD_H = 250.0, 110.0
 XC = [33.2, 94.4, 155.6, 216.8]          # patch centres, 61.2 mm pitch
 YP = 30.0                                # patch centre row
-FEED = 4.2                               # feed offset toward +y (must match gen_footprints.py)
-PATCH_W, PATCH_L = 36.7, 28.4
+FEED = 7.5                               # feed offset toward +y (must match gen_footprints.py)
+PATCH_W, PATCH_L = 36.7, 28.22
 ARM = 17.2                               # 70.7 ohm quarter wave (placeholder until ADS)
 ARM_GAP = 0.75                           # half spacing of a Wilkinson arm pair
 Y_RF = 54.0                              # height of the phase shifters' RF pins

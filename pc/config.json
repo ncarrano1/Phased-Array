@@ -8,7 +8,7 @@
   "lut_path": "cal/phase_table.csv",
   "element_cal_path": "cal/element_cal.json",
   "detector_cal_path": "cal/detector_cal.json",
-  "element_pattern_path": null,
+  "element_pattern_path": "../sim/hfss/results/patch_hplane.csv",
   "element_q": 1.0,
   "data_dir": "data"
 }

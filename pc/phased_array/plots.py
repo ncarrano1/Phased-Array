@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from typing import Optional, Tuple
 
 import numpy as np
@@ -34,7 +35,11 @@ def plot_cut(path: str, out: Optional[str] = None, element: Optional[ElementPatt
     meta, d = load(path)
     cfg = meta["config"]
     geom = Geometry(cfg["freq_mhz"] * 1e6, cfg["pitch_m"], 4)
-    element = element or ElementPattern(cfg.get("element_q", 1.0))
+    if element is None:
+        pp = cfg.get("element_pattern_path")
+        if pp:                                   # relative paths are relative to pc/, like config.json
+            pp = pp if os.path.isabs(pp) else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), pp)
+        element = ElementPattern.load(pp) if pp and os.path.exists(pp) else ElementPattern(cfg.get("element_q", 1.0))
     th = np.linspace(-90, 90, 721)
     w_model = np.array([complex(a, b) for a, b in meta["model_weights"]])
     w_ideal = weights(steering_phases(meta["steer_deg"], geom))

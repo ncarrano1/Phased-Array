@@ -120,3 +120,33 @@ def describe(m: dict) -> str:
     return (f"min {m['s_min_db']:6.2f} dB at {m['f_min']:.3f} GHz (Z {z.real:5.1f}{z.imag:+5.1f}j); "
             f"resonance {m['f_res']:.3f} GHz, R {m['r_peak']:5.1f}, X {m['x_res']:+5.1f}; "
             f"at target {m['s_target_db']:6.2f} dB{bw}")
+
+
+DOCS = os.path.normpath(os.path.join(HERE, "..", "..", "docs", "hfss"))
+
+
+def rebuild_report(app, name, category, plot_type, solution, context, families, components):
+    """Delete a report of this name if there is one and create it again (native CreateReport)."""
+    rep = app.post.oreportsetup
+    if name in list(rep.GetAllReportNames()):
+        rep.DeleteReports([name])
+    rep.CreateReport(name, category, plot_type, solution, context, families, components)
+
+
+def export_png(app, report: str, filename: str, width: int = 1600, height: int = 1000) -> str:
+    """Save a report as docs/hfss/<filename>.png."""
+    os.makedirs(DOCS, exist_ok=True)
+    app.post.export_report_to_jpg(DOCS, report, width=width, height=height, image_format="png")
+    produced = [f for f in os.listdir(DOCS) if f.startswith(report) and f.endswith(".png")]
+    if not produced:
+        raise RuntimeError(f"report {report!r} did not export")
+    dst = os.path.join(DOCS, filename + ".png")
+    if os.path.exists(dst):
+        os.remove(dst)
+    os.replace(os.path.join(DOCS, produced[0]), dst)
+    return dst
+
+
+def require_idle(app):
+    if simulation_running(app):
+        raise SystemExit("a simulation is running in AEDT: try again when it finishes")
