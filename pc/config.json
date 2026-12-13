@@ -1,0 +1,14 @@
+{
+  "freq_mhz": 2450,
+  "pitch_m": 0.0612,
+  "power_code": 3,
+  "angle_sign": 1,
+  "settle_s": 0.4,
+  "samples": 1024,
+  "lut_path": "cal/phase_table.csv",
+  "element_cal_path": "cal/element_cal.json",
+  "detector_cal_path": "cal/detector_cal.json",
+  "element_pattern_path": null,
+  "element_q": 1.0,
+  "data_dir": "data"
+}

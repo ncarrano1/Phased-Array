@@ -8,3 +8,5 @@ fp-info-cache
 *.lck
 ~*
 firmware/build/
+pc/sim_out/
+.pytest_cache/

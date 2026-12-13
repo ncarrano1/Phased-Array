@@ -32,7 +32,7 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 
 Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch and divider dimensions in the layout are placeholders until the HFSS and ADS designs are done.
 
-Firmware for both boards builds and has been checked on the host, but not yet on hardware; see `firmware/README.md`. The PC script that runs the measurements is next.
+Firmware for both boards builds and has been checked on the host, but not yet on hardware; see `firmware/README.md`. The PC software in `pc/` runs the pattern cuts, beam tracking, REV calibration and coupon sweep, and is tested end to end against simulated boards; see `pc/README.md`.
 
 ## Phase shifter: PE44820 at 2.45 GHz
 
@@ -278,6 +278,7 @@ Change the constants and rerun.
 - `hardware/` — KiCad projects, BOMs and the generator scripts in `hardware/gen/`
 - `hardware/lib/` — the project's symbols, footprints (`phased_array.pretty`) and 3D models (`phased_array.3dshapes`)
 - `firmware/` — STM32 firmware for both boards: build, programming and the USB command protocol are in `firmware/README.md`
+- `pc/` — Python measurement software: board control, pattern cuts, beam tracking, REV calibration, phase table, plots against the model (`pc/README.md`)
 - `docs/schematics/` — schematic PDFs
 - `docs/layout/` — copper plots and 3D renders of each board
 

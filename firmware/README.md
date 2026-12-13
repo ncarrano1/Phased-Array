@@ -1,6 +1,6 @@
 # Firmware
 
-Firmware for the array board and the detector board. Both use the same STM32F072C8T6 and show up on the PC as a USB serial port. No crystal is needed: the 48 MHz internal oscillator is trimmed to the host's USB frames.
+Firmware for the array board and the detector board. Both use the same STM32F072C8T6 and show up on the Mac as a USB serial port (`/dev/cu.usbmodem*`). No crystal is needed: the 48 MHz internal oscillator is trimmed to the host's USB frames.
 
 The code is self-contained: register definitions, startup, a small USB CDC driver and a command parser are all in `common/`. It needs only `arm-none-eabi-gcc`, with no ST HAL, CMSIS or C library.
 
@@ -118,7 +118,7 @@ The boards don't exist yet. The images build with no warnings. A host-side test 
 
 Still to confirm on the bench:
 
-- **USB:** enumeration on macOS and Windows.
+- **USB:** enumeration on macOS. The boards appear as `/dev/cu.usbmodem*`, with no driver needed.
 - **Synthesizer:** lock at 2450 MHz with the loop filter as built. Read `LOCK?`, and look at the spectrum through the coupon or test SMA with the VNA.
 - **Stepper:** motor direction and the home sensor polarity.
 - **Detector:** ADC readings against a known input level, which is the detector calibration.
