@@ -77,7 +77,7 @@ def main(argv=None):
     sp = sub.add_parser("lut-build", help="phase table from the coupon's state_NNN.s2p files")
     sp.add_argument("folder")
     sp.add_argument("-o", "--out", default=None)
-    sp.add_argument("--freq-mhz", type=float, default=2450)
+    sp.add_argument("--freq-mhz", type=float, default=None, help="default: freq_mhz in config.json")
     sp = sub.add_parser("detcal", help="fit the detector from readings at known input levels")
     sp.add_argument("--csv", default=None, help="CSV of dbm,mv pairs instead of measuring")
     sp = sub.add_parser("plot", help="plot a saved measurement")
@@ -103,7 +103,7 @@ def run(args):
             print(plots.plot_any(f))
         return
     if args.cmd == "lut-build":
-        t = build_from_touchstone(args.folder, args.freq_mhz * 1e6)
+        t = build_from_touchstone(args.folder, (args.freq_mhz or cfg.freq_mhz) * 1e6)
         out = args.out or cfg.path(cfg.lut_path)
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
         t.save(out)

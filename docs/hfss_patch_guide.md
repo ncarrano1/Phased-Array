@@ -298,7 +298,7 @@ Do this once the basic patch is tuned.
 
 The model in this guide was tuned with the scripts in `sim/hfss/`. The results are in the README's "Patch simulation" section. Lessons that apply if you redo it by hand:
 
-- **Final dimensions:** W 36.7 mm, L 27.76 mm, fo 7.5 mm. This gives S11 −34 dB at 2.450 GHz with copper conductors, and a 65 MHz band at −10 dB. The closed-form starting feed offset (4.2 mm) was far too close to the centre: the probe-fed patch needed nearly twice that.
+- **Final dimensions:** W 36.7 mm, L 28.22 mm, fo 7.5 mm. This gives S11 −40 dB at 2.410 GHz with copper conductors, and a 60 MHz band at −10 dB. L = 27.76 mm matches at 2.450 GHz, but the FR-4 tolerance sweep showed that centring lower keeps every permittivity corner within reach of the ISM band. The closed-form starting feed offset (4.2 mm) was far too close to the centre: the probe-fed patch needed nearly twice that.
 - **The probe's inductance is real.** The 0.4 mm via through 1.28 mm of substrate adds about +j12–18 Ω. That puts the best match 10–15 MHz above the resonance peak, so tune on the S11 minimum, not on the peak of Re(Z).
 - **Student mesh limit:**
   - Two dielectric boxes don't fit; one merged box (εr 4.57) does.

@@ -31,6 +31,7 @@ sim/hfss/vm.sh sim/hfss/aedt_status.py
 | `setup_lean.py` | Relaxes Setup1's convergence guards so lossy solves fit under the student mesh limit |
 | `far_field.py` | Gain, directivity, efficiency, H- and E-plane cuts to CSV, and the final S11, Smith and gain plots to `docs/hfss/` |
 | `tolerance.py` | Solves the 12 FR-4 corners (εr × thickness) to `results/tolerance.csv` and `docs/hfss/tolerance_s11.png`, then restores the design |
+| `set_design.py` | Sets L, fo and Setup1's solution frequency, then solves |
 | `check_corners.py` | Solves a trial L at a few corners, then restores the design: for testing a design centre |
 | `tune_patch.py` | Tuning loop: solve, read S11, move fo so the resonance loop passes through 50 Ω, scale L so the minimum lands on 2.45 GHz, then repeat. It stops when the minimum is within 3 MHz and below −20 dB. `--dry-run` only reads and suggests; `--fo` and `--L` set the start |
 

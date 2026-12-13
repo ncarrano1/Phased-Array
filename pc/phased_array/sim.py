@@ -62,7 +62,8 @@ class SimWorld:
         if not (self.rf and self.lna):
             return self.floor_dbm
         theta = self.angle_sign * self.rotation_deg()
-        e = abs(array_field(theta, self.weights(), self.geom, self.element)[0])
+        geom = Geometry(self.freq * 1e6, self.geom.pitch_m, self.geom.n)   # radiate at the programmed frequency
+        e = abs(array_field(theta, self.weights(), geom, self.element)[0])
         sig = self.peak_dbm + 20 * np.log10(max(e, 1e-9) / self.geom.n) + (self.power - 3) * 3.0
         return 10 * np.log10(10 ** (sig / 10) + 10 ** (self.floor_dbm / 10))
 

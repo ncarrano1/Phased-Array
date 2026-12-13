@@ -36,7 +36,8 @@ Each measurement writes `data/<time>_<kind>.csv` and a PNG next to it. The CSV's
 ## Order of work on the bench
 
 1. **`status`.** Both boards answer, and the synthesizer locks.
-2. **`coupon data/coupon_sweep`, then `lut-build data/coupon_sweep`.** This builds the phase table at 2.45 GHz from the coupon (AN45 method). Without it, an ideal 1.40625° table is used.
+   - **Frequency:** measure one patch's S11 with the VNA and set `freq_mhz` in `config.json` to its match. The HFSS design matches at 2410 MHz, the default; FR-4 variation can move a real board by tens of MHz.
+2. **`coupon data/coupon_sweep`, then `lut-build data/coupon_sweep`.** This builds the phase table at the measurement frequency, `freq_mhz` in `config.json`, from the coupon (AN45 method). Without it, an ideal 1.40625° table is used.
 3. **`detcal`.** This gives absolute dBm. Patterns are normalized, so they don't need it.
 4. **`home`, or `zero` with the array facing the detector.** Set the turntable reference.
 5. **`cut --steer 30`.** Check the sign: the peak should be near +30°. If it's near −30°, set `"angle_sign": -1` in `config.json`.
@@ -59,7 +60,7 @@ The ideal curve is drawn dashed for comparison. The element pattern is a cos θ 
   - **Classic fit:** the power follows P(d) = |E₀|² |1 − r + r e^{jd}|², where r is that element's share of the total field. A cosine fit gives r. Of the two roots, the one where the element is the smaller part of the total is taken.
   - **Loss correction:** the PE44820's loss changes by about 1.3 dB across states, so the stepped element's amplitude isn't constant. The fit therefore uses each step's gain from the phase table, refined by least squares. In simulation this cut the phase error from about 1° to below 0.1°.
 - **Phase table (AN45).**
-  - **Data:** S21 at 2.45 GHz for all 512 states, relative to state 0.
+  - **Data:** S21 at the measurement frequency for all 512 states, relative to state 0.
   - **Lookup:** for each wanted phase, the state with the closest measured phase is used.
 
 ## Tests
