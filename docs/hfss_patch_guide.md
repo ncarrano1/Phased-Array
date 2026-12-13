@@ -234,6 +234,8 @@ fo_new = (L/π) · asin( sqrt(50/R) · sin(π·fo/L) )
 
 Changing fo moves the resonance a little, so alternate L and fo two or three times.
 
+**Scripted:** `sim/hfss/sweep_fo.py` runs the fo sweep (6–9 mm in 0.5 mm steps; edit the range at the top), plots one curve per fo, exports them to `fo_sweep_s11.csv` beside the project, and writes the deepest S11 for each fo in the Message Manager, with the fo and L to use next. It changes no variables itself.
+
 **Doing it with a parametric sweep** (faster than editing by hand):
 1. Right-click **Optimetrics** in the tree and choose **Add > Parametric**.
 2. Click **Add**, choose variable `L`, then **Linear Step**: start 27.8 mm, stop 29.4 mm, step 0.4 mm. Click **Add >>**, then OK.

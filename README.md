@@ -101,7 +101,7 @@ Patch starting point for HFSS, with the patch on L1 and ground on L3:
 
 ## Patch simulation (HFSS)
 
-The model is built by `sim/hfss/build_patch.py`. `docs/hfss_patch_guide.md` walks through the same model by hand.
+The model is built by `sim/hfss/build_patch.py`. `docs/hfss_patch_guide.md` walks through the same model by hand. `sim/hfss/README.md` lists all the scripts, including the PyAEDT ones that run the tuning from the Mac.
 
 **Model:**
 - **Patch:** one patch on a 70 mm square board, with the board's vias: a 0.4 mm feed via 4.2 mm off centre, and a shorting via at the centre.
@@ -130,7 +130,32 @@ The model: the 70 mm FR-4 board with the patch on top, the feed coax below the g
 - **Undercoupled:** the resonance loop on the Smith chart is small, reaching only about 20–25 Ω, because the feed is too close to the patch centre. The input resistance of a probe-fed patch goes roughly as sin²(π·fo/L). Reaching 50 Ω, with some margin for the reactance below, needs fo of about 8 mm.
 - **Inductive offset:** the whole loop sits on the inductive side. That's the feed via's own reactance, a 0.4 mm probe through 1.28 mm of substrate: about +j18 Ω by the standard probe formula, close to what HFSS shows. The board has it too. The best match will therefore fall slightly above the resonance peak, where the patch turns capacitive and cancels it.
 
-**Next:** sweep fo from 6 to 9 mm, then set L from the new resonance, and repeat until S11 is at least 15 dB down at 2.45 GHz.
+**Next:** sweep fo from 6 to 9 mm (`sim/hfss/sweep_fo.py`), then set L from the new resonance, and repeat until S11 is at least 15 dB down at 2.45 GHz.
+
+### Pass 2: feed offset sweep (L 28.4 mm, fo 6.5–9 mm)
+
+`sim/hfss/sweep_fo.py` swept fo. `sim/hfss/aedt_status.py` read the results, and `sim/hfss/smith_report.py` drew the Smith chart.
+
+| S11 | Smith chart |
+|---|---|
+| ![S11 for each feed offset](docs/hfss/pass2_fo_sweep_s11.webp) | ![Smith chart for each feed offset](docs/hfss/pass2_fo_sweep_smith.png) |
+
+| fo | Deepest S11 | At | Impedance there | −10 dB band |
+|---|---|---|---|---|
+| 4.2 mm (pass 1) | −6.9 dB | 2.385 GHz | 20.3 + j12.4 Ω | — |
+| 6.5 mm | −20.4 dB | 2.395 GHz | 42.1 + j3.9 Ω | 50 MHz |
+| 7.0 mm | −29.3 dB | 2.395 GHz | 46.9 + j1.1 Ω | 60 MHz |
+| **7.5 mm** | **−32.9 dB** | **2.395 GHz** | **52.2 − j0.7 Ω** | **60 MHz** |
+| 8.0 mm | −22.9 dB | 2.400 GHz | 55.0 − j5.7 Ω | 65 MHz |
+| 8.5 mm | −18.9 dB | 2.400 GHz | 60.0 − j7.6 Ω | 60 MHz |
+| 9.0 mm | −16.3 dB | 2.400 GHz | 64.9 − j9.5 Ω | 65 MHz |
+
+**What it shows:**
+- **Coupling:** the resonance loop grows as the feed moves outward. It passes through 50 Ω at fo ≈ 7.5 mm, the critically coupled point. Below that the feed is undercoupled, and above it overcoupled.
+- **Match frequency:** the resonance (the peak of the resistance) stays at 2.385 GHz throughout. The best match sits 10 MHz above it, where the patch's capacitive reactance cancels the probe's +j12–15 Ω, as predicted.
+- **Bandwidth:** about 60 MHz (2.5 %) at −10 dB, in line with the closed-form estimate of 2.4 %.
+
+**Next:** keep fo = 7.5 mm and shorten L to move the match from 2.395 to 2.45 GHz: L ≈ 28.4 × 2.395 / 2.45 ≈ 27.76 mm. `sim/hfss/tune_patch.py` iterates this.
 
 ## Loss budget
 
