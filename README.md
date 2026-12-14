@@ -30,7 +30,7 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 
 ## Status
 
-Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm geometry is a placeholder until the ADS design is done.
+Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm length is the ADS Momentum design (below).
 
 Firmware for both boards builds and has been checked on the host, but not yet on hardware; see `firmware/README.md`. The PC software in `pc/` runs the pattern cuts, beam tracking, REV calibration and coupon sweep, and is tested end to end against simulated boards; see `pc/README.md`.
 
@@ -271,7 +271,32 @@ Larm tuned to put the S11 minimum at 2.41 GHz: **Larm = 18.02 mm**.
 
 S11 and S32 stay below −25 dB across the whole 2.2–2.6 GHz sweep, and S21 varies by only 0.04 dB over it, so the stage is far wider than the patch's 2.38–2.44 GHz band.
 
-This model ignores the coupling between the two arms (1.33 mm apart), the mitred corners and the resistor pads. Momentum, next, sets the layout's arm length; the circuit result predicts an arm height of about Lv = Larm − 0.5 ≈ 17.5 mm, against the board's placeholder of 16.45 mm.
+This model ignores the coupling between the two arms (1.33 mm apart), the mitred corners and the resistor pads. It predicts an arm height of about Lv = Larm − 0.52 ≈ 17.5 mm in the layout.
+
+### Momentum (EM) with the resistor co-simulated
+
+[`sim/ads/build_wilk_em.py`](sim/ads/build_wilk_em.py) draws the stage exactly as the board's copper: KiCad's round-ended tracks (0.36 mm input and outputs, 0.17 mm arms 1.5 mm apart with 45° mitres), and the two 0402 pads at the arm tops. It also builds the substrate (PEC ground, 0.2104 mm FR4_7628 at εr 4.4 and tan δ 0.02, 35 µm thick copper, open top) and the pins. Ports 1–3 are TML-calibrated edge ports; port 4 is a direct port from pad to pad (P5 as the reference of P4), and the co-simulation puts the 100 Ω resistor across it. Momentum Microwave, adaptive 2.2–2.6 GHz, edge mesh, 30 cells per wavelength. No solder mask.
+
+![Momentum layout and ports](docs/ads/em_layout.png)
+
+![Co-simulation schematic](docs/ads/em_cosim_schematic.png)
+
+The first run, at the circuit model's Lv = 17.50 mm, put the isolation dip at 2.50 GHz: the real arms are electrically about 3.5 % short of the circuit model's. Lengthening them by 17.5 × 0.09 / 2.41 ≈ 0.6 mm moved it onto 2.41 GHz. **Final: Lv = 18.10 mm** (arm centreline 18.62 mm, against 18.02 mm in the circuit model).
+
+![Co-simulation, Lv 18.10 mm](docs/ads/em_cosim_results_Lv18.10.webp)
+
+| | Lv 17.50 mm | **Lv 18.10 mm** | Target |
+|---|---|---|---|
+| S11 at 2.41 GHz (worst in 2.38–2.44) | −24.8 (−24.0) dB | **−26.4 (−25.8) dB** | below −20 dB |
+| S22 = S33 | −30.5 dB | **−30.2 dB** | below −20 dB |
+| Isolation S32 | −28.9 dB, dip at 2.50 GHz | **−30.2 dB, dip at 2.41 GHz** | below −20 dB |
+| S21, S31 | −3.318 dB, −3.317 dB | **−3.320 dB each** | equal within 0.1 dB |
+
+- **Symmetry check:** in the 4-port EM data before the resistor goes in, S41 is −95 dB. Driving the input puts no voltage across the resistor port, so the drawn copper and the pad-to-pad port are symmetric. ([4-port data, Lv 18.10](docs/ads/em_4port_Lv18.10.webp); [Lv 17.50](docs/ads/em_4port_Lv17.50.webp); [co-simulation, Lv 17.50](docs/ads/em_cosim_results_Lv17.50.png))
+- **Loss:** 0.31 dB per stage beyond the ideal 3.01 dB split, including the 11 mm of 50 Ω port line. The loss budget uses this.
+- **Balance:** the outputs match to 0.001 dB. By the symmetry above, the phase difference is zero to within the simulation's accuracy.
+- **On the board:** `ARM = Lv + ARM_GAP = 18.85` in `layout_array.py` and `layout_coupons.py`. Both stages and the coupon divider use it.
+- **Not modelled:** solder mask (it raises εeff slightly, which would lower the centre a little; `build_wilk_em.py mask` builds the substrate for that run), the 0402 resistor's own parasitics, and stage-to-stage interaction in the full 1:4.
 
 ## Loss budget
 
@@ -281,17 +306,16 @@ From the synthesizer pin to one antenna port, without the attenuator:
 |---|---|---|
 | Two harmonic low-pass filters | 1.0 dB | Datasheet maximum, 0.5 dB each |
 | 1:4 split | 6.0 dB | Exact |
-| Wilkinson arms, 2 × 17.2 mm of 70.7 Ω | 0.65 dB | Calculated |
-| Wilkinson junctions and resistors | 0.3 dB | Assumed |
+| Two Wilkinson stages: arms, junctions, resistor pads | 0.3 dB | ADS Momentum, 0.31 dB per stage beyond the ideal split, less the 11 mm of 50 Ω port line counted below |
 | PE44820, mean over states | 7.0 dB | AN45 Fig. 6 |
 | 50 Ω microstrip, 150 mm | 2.3 dB | Calculated, length assumed |
 | Feed via and patch mismatch | 0.3 dB | Assumed |
-| **Total** | **17.6 dB** | |
+| **Total** | **16.9 dB** | |
 
-The target is −13 dBm into the four antennas together, which is −19 dBm per port. With the ADF4351 at its +5 dBm setting that leaves 6.4 dB for the attenuator. A **7 dB** pi pad (130 Ω shunt, 45.3 Ω series, 130 Ω shunt, in 0402) gives −13.6 dBm.
+The target is −13 dBm into the four antennas together, which is −19 dBm per port. With the ADF4351 at its +5 dBm setting that leaves 7.1 dB for the attenuator. A **7 dB** pi pad (130 Ω shunt, 45.3 Ω series, 130 Ω shunt, in 0402) gives −12.9 dBm. (Before the divider was simulated, its loss was estimated at 0.95 dB, which gave −13.6 dBm with the same pad.)
 
 - +5 dBm is the synthesizer's highest setting, so no firmware setting can raise radiated power above the design value.
-- The −13 dBm target assumed 12 dBi of array gain. HFSS gives 3.27 dBi per patch (43.4 % efficiency), so the array gives about 9.3 dBi at broadside. With the 7 dB pad that is −13.6 + 9.3 ≈ −4.3 dBm EIRP, 3.3 dB under the −1 dBm limit. The pad stays at 7 dB: the margin covers the ADF4351's ±1 dB output tolerance and the model's uncertainty, and the detector still has enough signal (next section).
+- The −13 dBm target assumed 12 dBi of array gain. HFSS gives 3.27 dBi per patch (43.4 % efficiency), so the array gives about 9.3 dBi at broadside. With the 7 dB pad that is −12.9 + 9.3 ≈ −3.6 dBm EIRP, 2.6 dB under the −1 dBm limit. The pad stays at 7 dB: the margin covers the ADF4351's ±1 dB output tolerance and the model's uncertainty, and the detector still has enough signal (next section).
 - The ADF4351 output is specified as ±1 dB, and whether the programmed level is per pin or differential is ambiguous in its datasheet. The pad resistors are the adjustment for both.
 
 **Harmonics.** The ADF4351's third harmonic is −13 dBc and its second −19 dBc. Part 15.249 limits harmonics to 500 µV/m at 3 m, which is −41 dBm EIRP, about 40 dB below the fundamental limit. The Johanson 2450LP14B100 low-pass filter (C3155792) rejects 35 dB at the second harmonic and 25 dB at the third. One filter leaves the third harmonic about 38 dB below the fundamental, short of the 40 dB needed, and there is no spectrum analyzer here to check it. The board therefore has two, one each side of the pad so the pad isolates them and their rejection adds: about 63 dB at the third harmonic and 89 dB at the second, on paper.
@@ -310,7 +334,7 @@ The gearbox holds position unpowered, so the coils are switched off for each rea
 
 ## Detector range
 
-The AD8318 holds ±1 dB down to −60 dBm. With about −49 dBm at the beam peak at 2.5 m (−4.3 dBm EIRP, 48.0 dB of free-space loss at 2.41 GHz, 3.27 dBi receive patch), the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. A Sunlord SLFB18-2R450G-07TF band-pass filter (C96751, 1.8 dB) and a TI TRF37D73 gain block (C2151367, 19.5 dB, 3.3 V) ahead of the AD8318 raise that to about 30 dB. The microcontroller can power the LNA down to read the detector floor. The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V.
+The AD8318 holds ±1 dB down to −60 dBm. With about −48 dBm at the beam peak at 2.5 m (−3.6 dBm EIRP, 48.0 dB of free-space loss at 2.41 GHz, 3.27 dBi receive patch), the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. A Sunlord SLFB18-2R450G-07TF band-pass filter (C96751, 1.8 dB) and a TI TRF37D73 gain block (C2151367, 19.5 dB, 3.3 V) ahead of the AD8318 raise that to about 30 dB. The microcontroller can power the LNA down to read the detector floor. The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V.
 
 The detector is broadband, so it also sees Wi-Fi and Bluetooth. Firmware should take the median of many samples per point, and the 2.4 GHz Wi-Fi at the test site should be off during a run.
 
@@ -390,9 +414,9 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 
 **Everything else.**
 
-- **Routing:** every other net is autorouted by Freerouting on B.Cu and In1.Cu, with In2.Cu reserved as solid ground.
+- **Routing:** every other net is autorouted by Freerouting on B.Cu and In1.Cu, with In2.Cu reserved as solid ground. Two spots are fixed copper so the router can't trap a pin: the STM32's adjacent +3V3 pins 1 and 48 are tied around the corner, and the ADF4351's four control pins (0.5 mm pitch, facing away from the STM32) fan out to staggered vias.
 - **Ground:** every ground pad has a via beside it, per your preference, with one exception. On packages with an exposed pad (the PE44820, ADF4351, AD8318 and LNA), ground pins are tied straight into the exposed pad and use its via array. A via just outside those packages would block the neighbouring signal pins.
-- **Finishing pass:** `finish.py` closes any connection the autorouter leaves, with a straight or L-shaped track or an inner-layer detour, but only where a clearance check passes. It then refills the pours and runs DRC with the schematic check.
+- **Finishing pass:** `finish.py` closes any connection the autorouter leaves: first a straight or L-shaped track or an inner-layer detour, then, if those don't fit, a grid router (0.1 mm, B.Cu and In1.Cu with vias) between the two copper islands, holding the board clearance and the patch keepouts and tidied to 0/45/90° runs. It joins existing tracks at shared ends, never puts a via in a pad, removes duplicate tracks and dangling vias, then refills the pours and runs DRC with the schematic check. On the current array board it routed one line, PS_LE from the STM32 to the phase-shifter bus, mostly on In1.Cu.
 - **Pours:** they connect solidly, with no thermal reliefs, and are stitched on a 4 mm grid.
 - **Patches:** no via goes through a patch other than its own feed and short.
 
@@ -402,7 +426,7 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/gen/layout_array.py
 ```
 
-- `layout_detector.py` and `layout_coupons.py` regenerate the other two boards. Adding `--no-route` stops after placement and the fixed RF copper.
+- `layout_detector.py` and `layout_coupons.py` regenerate the other two boards. Adding `--no-route` stops after placement and the fixed RF copper. `layout_array.py --rounds 3` gives Freerouting an extra round from its own result.
 - Each script overwrites its board. To change the layout, edit the script, or finish the board by hand in KiCad and stop using the script.
 - Shared code is in `layout_common.py`. `gen_footprints.py` makes the patch, net-tie, filter and SMA footprints, and `gen_models.py` the three STEP models KiCad's library lacks.
 - After a layout run, `finish.py <board>` does the finishing pass and the pour refill. To refill and check by hand:
@@ -426,7 +450,7 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 
 **Patch dimensions** come from HFSS: 36.7 × 28.22 mm (matched at 2.410 GHz), with the feed 7.5 mm from centre (`gen_footprints.py`, and `PATCH_L` and `FEED` in `layout_array.py` and `layout_detector.py`).
 
-**Placeholder:** the Wilkinson arm length (17.2 mm) and arm spacing, in `layout_array.py` and `layout_coupons.py`, are closed-form estimates until the ADS design is done. Change the constants and rerun.
+**Wilkinson arms:** `ARM = 18.85` (arm tops 18.10 mm above each junction) and `ARM_GAP = 0.75` in `layout_array.py` and `layout_coupons.py` are the ADS Momentum design. Change both together and rerun.
 
 **Part changes made for layout:**
 
@@ -436,9 +460,7 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 ## Open items
 
 - Return loss of the PE44820 at 2.45 GHz, to be measured on the coupon
-- Wilkinson stage in ADS Momentum (circuit model done: Larm 18.02 mm)
 - Loop filter values are calculated (50 kHz, 50°), not yet checked in ADIsimPLL
-- Divider arm geometry in the layout is a placeholder until the ADS design is done
 - The embedded element pattern of a patch inside the four-element array (the student licence's mesh limit allows only the single patch so far)
 - Hand review of the autorouted nets, especially the synthesizer's decoupling and reference, and +3V3 tracks the router ran under patches 2, 3 and 4 (on B.Cu, shielded from the patches by the solid In2.Cu ground, but tidier kept out from under them)
 - Silkscreen: reference text overlaps in dense areas
@@ -459,5 +481,6 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 - `docs/ads_wilkinson_guide.md` — step-by-step ADS guide for the Wilkinson stage: LineCalc, circuit model, Momentum, targets
 - `docs/ads/` — ADS screenshots and native Data Display plots
 - `sim/ads/build_wilk_circuit.py` — builds the Wilkinson circuit model in the ADS Python console
+- `sim/ads/build_wilk_em.py` — builds the Momentum layout, substrate and pins of one stage, and the co-simulation schematic
 
 Run either from the repo root, for example `python3 scripts/rf_budget.py`.

@@ -103,8 +103,9 @@ def main():
     budget = [
         ("Two harmonic low-pass filters, 0.5 dB maximum each", 1.0),
         ("1:4 split", 10 * math.log10(4)),
-        (f"Wilkinson arms, 2 x {qw70:.1f} mm of 70.7 ohm", 2 * qw70 * a70),
-        ("Wilkinson junctions and resistors (assumed)", 0.3),
+        # ADS Momentum co-simulation of one stage (Lv 18.10 mm): S21 = -3.320 dB at 2.41 GHz, 0.31 dB
+        # beyond the ideal split, of which 11 mm of 50 ohm port line is counted in the routing below.
+        ("Two Wilkinson stages: arms, junctions, pads (ADS Momentum)", 2 * (3.320 - 10 * math.log10(2) - 11.0 * a50)),
         ("PE44820 at 2.45 GHz, mean of states (AN45 Fig. 6)", 7.0),
         (f"50 ohm microstrip, {trace_mm:.0f} mm (assumed length)", trace_mm * a50),
         ("Feed via and patch mismatch (assumed)", 0.3),

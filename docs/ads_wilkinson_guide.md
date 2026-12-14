@@ -36,7 +36,7 @@ One stage as it is on the board now, viewed from the copper side, with the junct
 | Right output | 0.36 | (0.75, Lv) → (6, Lv) |
 | Resistor pads (0402) | 0.54 × 0.64 rectangles | centred at (±0.51, Lv) |
 
-- **Lv** is the height of the arm tops above the junction, the one number you're designing. It's 16.45 mm now, from a closed-form quarter wave at 2.45 GHz. At 2.41 GHz it will come out a little longer.
+- **Lv** is the height of the arm tops above the junction, the one number you're designing. It was 16.45 mm on the board before this guide was worked through, from a closed-form quarter wave at 2.45 GHz. **Result:** the circuit model gave 17.5 mm and Momentum 18.10 mm, which is now on the board (README, "Wilkinson divider (ADS)").
 - **Arm length:** each arm's centreline is Lv + 0.52 mm long, counting the short horizontal piece and the mitre.
 - **Line widths:** 0.17 mm and 0.36 mm are closed-form estimates. Part 2 checks them.
 - **Outputs:** on the board the outputs run sideways about 22 mm to the phase shifters. 6 mm is enough for the simulation.
@@ -130,6 +130,17 @@ Expect Larm near 18 mm. Write it down, then convert it to the layout's arm heigh
 ## Part 5: Momentum layout of the real copper
 
 Now draw the stage exactly as the board has it, so the EM simulation sees the mitres, the pads and the coupling between the arms.
+
+**Scripted route:** [`sim/ads/build_wilk_em.py`](../sim/ads/build_wilk_em.py) does Part 5 and the substrate and pins of Part 6. From **Tools > Python Console**:
+
+| Command (prefix `%run "\\Mac\Home\projects\Phased-Array\sim\ads\build_wilk_em.py"`) | Does |
+|---|---|
+| *(no argument)* | Layout `wilk_em` at Lv = 17.50 mm (the circuit model's 18.02 mm arm), substrate `jlc_L4`, pins P1–P5 |
+| `17.3` | Redraws the copper at that Lv, keeping the EM setup and port settings |
+| `mask` | Also builds `jlc_L4_mask` for the solder-mask run |
+| `cosim` | Builds the Part 7 co-simulation schematic `wilk_cosim`, once the EM model and symbol exist |
+
+The copper is drawn as KiCad has it: each track segment with round ends. By hand, then, only these are left: Part 6's **Port Editor** (make P5 the reference of P4, calibration None) and **EM setup** (choose substrate `jlc_L4`), and Part 7, step 1 (Create EM Model and Symbol). The ADS 2027 Python API can read an EM setup but not create one.
 
 1. **File > New > Layout.** Name the cell `wilk_em`.
 2. **Draw with paths.** **Insert > Path.** In the options bar set the **width**, then type each point's coordinates into the coordinate entry field (the x/y boxes in the toolbar, or **Insert > Coordinate Entry**). Press Enter after each point, and double-click or press Esc to end a path. Use the table in "What you're designing" with **Lv = 16.45** to start.

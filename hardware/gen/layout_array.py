@@ -1,7 +1,8 @@
 """Array board layout. Run with KiCad's Python:
 
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \\
-      hardware/gen/layout_array.py            (add --no-route to stop after placement and RF copper)
+      hardware/gen/layout_array.py            (--no-route: stop after placement and RF copper;
+                                               --rounds N: more Freerouting rounds, default 2)
 
 Builds hardware/array_board/array_board.kicad_pcb from the schematic netlist. The RF path is drawn
 here and is the same on every run; every other net is routed by Freerouting on B.Cu and In1.Cu.
@@ -12,8 +13,8 @@ Layer use (JLC04161H-7628):
   In2.Cu  solid ground: reference for the B.Cu microstrips and for the patches
   B.Cu    all parts, RF microstrips, routing, ground pour
 
-Patch size and feed offset are the HFSS design. The divider arm length is a placeholder until the ADS
-design is done (gen_footprints.py and the constants below).
+Patch size and feed offset are the HFSS design. The divider arm length is the ADS Momentum design:
+arm tops Lv = ARM - ARM_GAP = 18.10 mm above each junction (sim/ads/build_wilk_em.py).
 """
 import sys
 
@@ -24,7 +25,7 @@ XC = [33.2, 94.4, 155.6, 216.8]          # patch centres, 61.2 mm pitch
 YP = 30.0                                # patch centre row
 FEED = 7.5                               # feed offset toward +y (must match gen_footprints.py)
 PATCH_W, PATCH_L = 36.7, 28.22
-ARM = 17.2                               # 70.7 ohm quarter wave (placeholder until ADS)
+ARM = 18.85                              # Lv 18.10 + ARM_GAP: ADS Momentum, centred at 2.41 GHz
 ARM_GAP = 0.75                           # half spacing of a Wilkinson arm pair
 Y_RF = 54.0                              # height of the phase shifters' RF pins
 Y_J2 = Y_RF + ARM - ARM_GAP              # second-stage junctions
@@ -219,7 +220,40 @@ def wilkinson(x0, yj, y_top, jn, tl_l, tl_r, net_l, net_r):
         L.seg(arm_net, L.pads_of(tl, arm_net)[0], (x0 + side * ARM_GAP, y_top), W70)
 
 
+def once_seg(net, a, b, w):
+    """A locked track, unless the router handed an identical one back (so redraws never double it)."""
+    same = lambda p, q: abs(p[0] - q[0]) < 1e-3 and abs(p[1] - q[1]) < 1e-3
+    if not any(n == net and ((same(s, a) and same(e, b)) or (same(s, b) and same(e, a))) for n, s, e, _ in L.tracks):
+        L.seg(net, a, b, w)
+
+
+def once_via(net, x, y):
+    if not any(n == net and abs(vx - x) < 1e-3 and abs(vy - y) < 1e-3 for n, vx, vy, _ in L.vias):
+        L.via(net, x, y, d=0.6, drill=0.3)
+
+
 def rf_copper():
+    # STM32 corner: pins 1 and 48 are both +3V3. Tie them around the outside of the corner so the
+    # autorouter can't pass another net between them and leave +3V3 in two pieces.
+    p1, p48 = L.pad("U4", 1), L.pad("U4", 48)
+    v3 = L.pins[("U4", "1")]
+    corner = (p1[0], p48[1]) if abs(p1[0] - 70) > abs(p1[1] - 86) else (p48[0], p1[1])
+    once_seg(v3, p1, corner, 0.2)
+    once_seg(v3, corner, p48, 0.2)
+    # ADF4351 control pins 1-4: 0.5 mm pitch, on the side facing away from the STM32. A fixed fan-out
+    # to staggered vias (the geometry of the first routed board, offsets from each pad) so the
+    # autorouter can't box one of them in; it routes on from the vias.
+    fan = {1: [(0.70, 0), (0.70, -0.58), (0.24, -1.04)],
+           2: [(0.84, 0), (1.16, -0.32), (1.16, -1.55)],
+           3: [(1.35, 0)],
+           4: [(0.70, 0), (0.92, 0.22)]}
+    for n, offs in fan.items():
+        p = L.pad("U5", n)
+        net = L.pins[("U5", str(n))]
+        pts = [p] + [(p[0] + dx, p[1] + dy) for dx, dy in offs]
+        for a, b in zip(pts, pts[1:]):
+            once_seg(net, a, b, 0.2)
+        once_via(net, *pts[-1])
     # divider tree and the shifters
     wilkinson(X_J1, Y_J1, Y_S1, N["RF_DIV_IN"], "TL1", "TL2", N["DIV_A"], N["DIV_B"])
     for k, (side, name) in enumerate(((-1, "DIV_A"), (1, "DIV_B"))):
@@ -272,6 +306,9 @@ print(f"ground vias: {len(L.vias)}; ground pads left to the pour: {len(skipped)}
 if "--no-route" in sys.argv:
     L.save()
     raise SystemExit("placed only: " + L.pcb)
-L.route_all(rf_copper, passes=25)
+# Freerouting is deterministic for a given board. If it leaves a connection, more rounds from its own
+# result usually finish it: --rounds 3.
+ROUNDS = int(sys.argv[sys.argv.index("--rounds") + 1]) if "--rounds" in sys.argv else 2
+L.route_all(rf_copper, passes=25, rounds=ROUNDS)
 print("stitching vias:", L.pour_and_stitch())
 print("saved", L.pcb)

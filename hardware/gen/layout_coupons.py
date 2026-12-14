@@ -15,7 +15,7 @@ from layout_common import Layout, W50, W70, V, mm, pcbnew
 
 W, H = 80.0, 120.0
 CUT1, CUT2 = 20.0, 49.0                   # V-cut heights
-ARM, ARM_GAP = 17.2, 0.75                 # must match layout_array.py
+ARM, ARM_GAP = 18.85, 0.75                # must match layout_array.py (ADS Momentum, Lv 18.10)
 L = Layout("coupons", W, H, power_nets=["+3V3"])
 PIN = {"THRU": ("J1", "1"), "PS_IN": ("J3", "1"), "PS_OUT": ("J4", "1"), "DIV_IN": ("J6", "1"),
        "DIV_A": ("TL1", "2"), "DIV_B": ("TL2", "2"), "OUT1": ("J7", "1"), "OUT2": ("J8", "1"),
