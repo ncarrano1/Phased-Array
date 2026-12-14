@@ -104,11 +104,14 @@ def main(name):
                                                       (t.GetEnd().x / 1e6, t.GetEnd().y / 1e6)), t.GetWidth() / 2e6,
                               {t.GetLayer()}))
     rule_areas = list(board.Zones()) + [z for f in board.GetFootprints() for z in f.Zones()]
-    for z in rule_areas:                          # keepouts (patch areas) forbid In1 tracks and vias there
-        if z.GetIsRuleArea():
+    for z in rule_areas:                          # keepouts (patch areas) forbid tracks and vias there
+        if z.GetIsRuleArea() and z.GetDoNotAllowTracks():
+            lay = {L for L in ALL if z.GetLayerSet().Contains(L)}
+            if not lay:
+                continue
             bb = z.GetBoundingBox()
             obstacles.append(("", "box", (bb.GetLeft() / 1e6, bb.GetTop() / 1e6, bb.GetRight() / 1e6,
-                                          bb.GetBottom() / 1e6), 0, {pcbnew.In1_Cu}))
+                                          bb.GetBottom() / 1e6), 0, lay))
 
     def clear(a, b, netname, ends, layer=pcbnew.B_Cu, w=W):
         for n, kind, g, hw, layers in obstacles:
@@ -638,6 +641,9 @@ def main(name):
             if fld.GetName() not in ("Reference", "Value"):
                 fld.SetVisible(False)
     labels(board, name)
+    import silk                                   # reference designators: readable and DRC-clean
+    moved, shrunk, hidden = silk.tidy(board)
+    print(f"  silkscreen: moved {moved} references, shrank {shrunk}, hid {len(hidden)} {sorted(hidden)}")
     pcbnew.SaveBoard(pcb, board)
     final = drc(pcb, refill=True)
     viol = [v for v in final["violations"] if not v["type"].startswith("silk")]

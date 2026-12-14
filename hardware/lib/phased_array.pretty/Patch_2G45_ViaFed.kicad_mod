@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "phased_array_gen")
 	(layer "F.Cu")
-	(descr "Via-fed patch 36.7 x 28.22 mm on F.Cu, feed 7.5 mm off centre (HFSS-tuned); In1.Cu cleared")
+	(descr "Via-fed patch 36.7 x 28.22 mm on F.Cu, feed 7.5 mm off centre (HFSS-tuned); In1.Cu cleared; no B.Cu tracks under it but the feed")
 	(property "Reference" "REF**"
 		(at 0 -16.11 0)
 		(layer "F.SilkS")
@@ -156,6 +156,38 @@
 		(polygon
 			(pts
 				(xy -23.35 -26.61) (xy 23.35 -26.61) (xy 23.35 11.61) (xy -23.35 11.61)
+			)
+		)
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "B.Cu")
+		(uuid "00000000-0000-0000-0000-00000000aa02")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -19.35 -22.61) (xy 19.35 -22.61) (xy 19.35 7.61) (xy 0.3 7.61) (xy 0.3 -0.5) (xy -0.3 -0.5) (xy -0.3 7.61) (xy -19.35 7.61)
 			)
 		)
 	)

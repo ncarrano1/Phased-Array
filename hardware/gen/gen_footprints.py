@@ -87,7 +87,9 @@ b += tht("1", 0, 0, 2.0, 1.4)
 for x, y in ((-2.54, -2.54), (2.54, -2.54), (-2.54, 2.54), (2.54, 2.54)):
     b += tht("2", x, y, 2.2, 1.4)
 b += rect(-3.25, -3.25, 3.25, 3.25, "F.Fab", 0.1) + rect(-3.6, -3.6, 3.6, 3.6, "F.CrtYd", 0.05)
-b += rect(-3.4, -3.4, 3.4, 3.4, "F.SilkS")
+# outline as four side bars that stop short of the corner ground pins (no silk on exposed copper)
+for k in (-3.4, 3.4):
+    b += line(k, -1.45, k, 1.45, "F.SilkS") + line(-1.45, k, 1.45, k, "F.SilkS")
 fps["SMA_BAT_BWSMA-KE-Z001_Vertical"] = footprint("SMA_BAT_BWSMA-KE-Z001_Vertical",
                                                   "BAT Wireless BWSMA-KE-Z001 vertical SMA jack, holes per datasheet",
                                                   b, attr="through_hole")
@@ -125,9 +127,25 @@ keep = (f'\t(zone\n\t\t(net 0)\n\t\t(net_name "")\n\t\t(layer "In1.Cu")\n\t\t(uu
         f'\t\t\t\t(xy {n(-hw - m)} {n(-hl - FEED_OFFSET - m)}) (xy {n(hw + m)} {n(-hl - FEED_OFFSET - m)}) '
         f'(xy {n(hw + m)} {n(hl - FEED_OFFSET + m)}) (xy {n(-hw - m)} {n(hl - FEED_OFFSET + m)})\n'
         f'\t\t\t)\n\t\t)\n\t)\n')
+# B.Cu under the patch: no tracks, except the feed line, which comes in along +y through a slot only
+# wide enough for it (0.36 mm line, 0.6 mm slot). B.Cu is behind the In2.Cu ground, so this is about
+# keeping supply and logic away from the RF feed, not about the patch fields.
+mb, sw = 1.0, 0.30
+top, bot = -hl - FEED_OFFSET - mb, hl - FEED_OFFSET + mb
+keep += (f'\t(zone\n\t\t(net 0)\n\t\t(net_name "")\n\t\t(layer "B.Cu")\n\t\t(uuid "00000000-0000-0000-0000-00000000aa02")\n'
+         f'\t\t(hatch edge 0.5)\n\t\t(connect_pads\n\t\t\t(clearance 0)\n\t\t)\n\t\t(min_thickness 0.25)\n'
+         f'\t\t(filled_areas_thickness no)\n\t\t(keepout\n\t\t\t(tracks not_allowed)\n\t\t\t(vias allowed)\n'
+         f'\t\t\t(pads allowed)\n\t\t\t(copperpour allowed)\n\t\t\t(footprints allowed)\n\t\t)\n'
+         f'\t\t(placement\n\t\t\t(enabled no)\n\t\t\t(sheetname "")\n\t\t)\n\t\t(fill\n\t\t\t(thermal_gap 0.5)\n'
+         f'\t\t\t(thermal_bridge_width 0.5)\n\t\t)\n\t\t(polygon\n\t\t\t(pts\n'
+         f'\t\t\t\t(xy {n(-hw - mb)} {n(top)}) (xy {n(hw + mb)} {n(top)}) (xy {n(hw + mb)} {n(bot)}) '
+         f'(xy {n(sw)} {n(bot)}) (xy {n(sw)} {n(-0.5)}) (xy {n(-sw)} {n(-0.5)}) (xy {n(-sw)} {n(bot)}) '
+         f'(xy {n(-hw - mb)} {n(bot)})\n'
+         f'\t\t\t)\n\t\t)\n\t)\n')
 fps["Patch_2G45_ViaFed"] = footprint(
     "Patch_2G45_ViaFed",
-    f"Via-fed patch {PATCH_W} x {PATCH_L} mm on F.Cu, feed {FEED_OFFSET} mm off centre (HFSS-tuned); In1.Cu cleared",
+    f"Via-fed patch {PATCH_W} x {PATCH_L} mm on F.Cu, feed {FEED_OFFSET} mm off centre (HFSS-tuned); "
+    "In1.Cu cleared; no B.Cu tracks under it but the feed",
     b, attr="smd", extra=keep + '\t(net_tie_pad_groups "1,2")\n').replace(
     "(attr smd)", "(attr smd exclude_from_pos_files exclude_from_bom)")
 

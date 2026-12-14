@@ -30,7 +30,7 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 
 ## Status
 
-Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets (silkscreen overlaps aside), and match their schematics. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm length is the ADS Momentum design (below).
+Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets, and match their schematics. The only DRC flags left are the USB-C connector's library outline at the board edge, where the connector overhangs by design. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm length is the ADS Momentum design (below).
 
 Firmware for both boards builds and has been checked on the host, but not yet on hardware; see `firmware/README.md`. The PC software in `pc/` runs the pattern cuts, beam tracking, REV calibration and coupon sweep, and is tested end to end against simulated boards; see `pc/README.md`.
 
@@ -442,7 +442,8 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 - **Ground:** every ground pad has a via beside it, per your preference, with one exception. On packages with an exposed pad (the PE44820, ADF4351, AD8318 and LNA), ground pins are tied straight into the exposed pad and use its via array. A via just outside those packages would block the neighbouring signal pins.
 - **Finishing pass:** `finish.py` closes any connection the autorouter leaves: first a straight or L-shaped track or an inner-layer detour, then, if those don't fit, a grid router (0.1 mm, B.Cu and In1.Cu with vias) between the two copper islands, holding the board clearance and the patch keepouts and tidied to 0/45/90° runs. It joins existing tracks at shared ends, never puts a via in a pad, removes duplicate tracks and dangling vias, then refills the pours and runs DRC with the schematic check. On the current array board it routed one line, PS_LE from the STM32 to the phase-shifter bus, mostly on In1.Cu.
 - **Pours:** they connect solidly, with no thermal reliefs, and are stitched on a 4 mm grid.
-- **Patches:** no via goes through a patch other than its own feed and short.
+- **Patches:** no via goes through a patch other than its own feed and short. The patch footprint keeps In1.Cu clear 5 mm around the patch, and B.Cu clear of tracks 1 mm around it, except for a 0.6 mm slot that admits only the feed line. B.Cu is behind the In2.Cu ground, so this keeps supply and logic away from the RF feed rather than out of the patch's fields.
+- **Silkscreen:** `silk.py`, run by `finish.py`, places every reference designator beside its part where it clears pads, other silkscreen and the board edge. It places the most constrained references first, at 1 mm text, or 0.8 mm as a fallback. One reference on the detector board, C25, has no room and is hidden. The SMA footprint's outline stops short of its ground pins.
 
 **Regenerating.** Each board has a script, run with KiCad's own Python:
 
@@ -485,8 +486,8 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 
 - Return loss of the PE44820 at 2.45 GHz, to be measured on the coupon
 - The embedded element pattern of a patch inside the four-element array (the student licence's mesh limit allows only the single patch so far)
-- Hand review of the autorouted nets, especially the synthesizer's decoupling and reference, and +3V3 tracks the router ran under patches 2, 3 and 4 (on B.Cu, shielded from the patches by the solid In2.Cu ground, but tidier kept out from under them)
-- Silkscreen: reference text overlaps in dense areas
+- Decoupling placement: capacitors sit in rows rather than at each supply pin, so the router joins several pins to their nearest capacitor through 10–50 mm of track. This matters most for the ADF4351's supply pins, the AD8318's supply pins and the detector STM32's VDDA (the ADC supply).
+- The ADF4351 reference input (REFIN) runs within 0.5 mm of +3V3_RF and MUXOUT for a few millimetres
 - A 3D check of connector clearances against the motor mount and cables, and a JLCPCB quote
 
 ## Repo layout
