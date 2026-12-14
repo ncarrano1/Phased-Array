@@ -343,10 +343,6 @@
       },
       {
         "netclass": "Power",
-        "pattern": "+5V_RF"
-      },
-      {
-        "netclass": "Power",
         "pattern": "+5V_MOT"
       },
       {
@@ -363,7 +359,23 @@
       },
       {
         "netclass": "Power",
-        "pattern": "*STEP_OUT*"
+        "pattern": "Net-(U2-EN)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(J5-Pin_1)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(J5-Pin_2)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(J5-Pin_3)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(J5-Pin_4)"
       },
       {
         "netclass": "RF",

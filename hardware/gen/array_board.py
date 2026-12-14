@@ -100,7 +100,7 @@ s.hbus(YA, [s.pin("F1", 2), c1[0], c2[0], s.pin("FB1", 1)], extra=[106.68, 116.8
 s.power("+5V", 106.68, YA)
 s.flag("+5V", 116.84, YA)
 gnd_rail([c1[1], c2[1]], YA + 10.16)
-c3 = hang("C3", "1u", 144.78, YA, "+5V_RF!")
+c3 = hang("C3", "4.7u", 144.78, YA, "+5V_RF!", C0603)
 s.part("U2", LDO, "LP5907MFX-3.3", 170.18, YA + 2.54,
        {1: "+5V_RF!", 3: "+5V_RF!", 5: "+3V3_RF!", 2: "GND!"}, fields={"LCSC": "C80670"})
 ex, ey = s.pin("U2", 3)
@@ -108,7 +108,7 @@ s.wire((ex, ey), (ex - 2.54, ey), (ex - 2.54, YA))
 s.hbus(YA, [s.pin("FB1", 2), c3[0], s.pin("U2", 1)], extra=[149.86, ex - 2.54])
 s.flag("+5V_RF", 149.86, YA)
 c4 = hang("C4", "1u", 185.42, YA, "+3V3_RF!")
-c5 = hang("C5", "10u", 195.58, YA, "+3V3_RF!", C0805)
+c5 = hang("C5", "1u", 195.58, YA, "+3V3_RF!")
 s.hbus(YA, [s.pin("U2", 5), c4[0], c5[0]], extra=[203.2])
 s.power("+3V3_RF", 203.2, YA)
 gnd_rail([c3[1], s.pin("U2", 2), c4[1], c5[1]], YA + 12.7)
@@ -121,7 +121,7 @@ ex, ey = s.pin("U3", 3)
 s.wire((ex, ey), (ex - 2.54, ey), (ex - 2.54, YB))
 s.hbus(YB, [c6[0], s.pin("U3", 1)], extra=[DROP, ex - 2.54])
 c7 = hang("C7", "1u", 167.64, YB, "+3V3!")
-c8 = hang("C8", "10u", 177.8, YB, "+3V3!", C0805)
+c8 = hang("C8", "1u", 177.8, YB, "+3V3!")
 R("R3", "1k", 187.96, YB + 3.81, "+3V3!", "LED_PWR!")
 s.part("D1", "Device:LED", "RED", 187.96, YB + 11.43, {2: "LED_PWR!", 1: "GND"}, 90, "LED_SMD:LED_0603_1608Metric")
 s.hbus(YB, [s.pin("U3", 5), c7[0], c8[0], s.pin("R3", 1)], extra=[198.12])
@@ -129,7 +129,7 @@ s.power("+3V3", 198.12, YB)
 gnd_rail([c6[1], s.pin("U3", 2), c7[1], c8[1]], YB + 12.7)
 # Row C: +5V -> FB2 -> +5V_MOT (stepper only, filtered apart from the synthesizer)
 YC = YB + 25.4
-s.part("FB2", "Device:FerriteBead", "600R@100MHz", 132.08, YC, {1: "+5V!", 2: "+5V_MOT!"}, 90, L0603)
+s.part("FB2", "Device:FerriteBead", "120R@100MHz 2A", 132.08, YC, {1: "+5V!", 2: "+5V_MOT!"}, 90, L0603)
 s.wire((DROP, YA), (DROP, YB))
 s.wire((DROP, YB), (DROP, YC), s.pin("FB2", 1))
 s.junction(DROP, YB)
@@ -141,8 +141,9 @@ s.power("+5V_MOT", 172.72, YC)
 s.flag("+5V_MOT", 147.32, YC)
 gnd_rail([c9[1], c10[1], c11[1]], YC + 10.16, at=172.72, extra=[167.64])
 s.flag("GND", 167.64, YC + 10.16)
-s.text("+3V3_RF: synthesizer and reference.  +3V3: logic and phase shifters.  +5V_MOT: stepper only.",
-       30.48, 121.92)
+s.text("+3V3_RF: synthesizer and reference.  +3V3: logic and phase shifters.  +5V_MOT: stepper only.\n"
+       "Each LP5907 output carries under 10 uF in total, its data sheet maximum. FB2 is a 2 A bead.",
+       30.48, 119.38)
 
 # ================================================================ microcontroller
 section("Microcontroller", 25.4, 134.62, 195.58, 335.28)
@@ -153,7 +154,7 @@ s.part("U4", "MCU_ST_STM32F0:STM32F072C8Tx", "STM32F072C8T6", UX, UY, {
     18: "SYN_LD", 19: "SYN_CE", 20: "SYN_PDBRF",                         # synthesizer control
     39: "STEP_IN1", 40: "STEP_IN2", 41: "STEP_IN3", 42: "STEP_IN4",      # stepper
     43: NC, 45: NC, 46: NC, 21: NC, 22: NC,
-    25: "PS_LE!", 26: "PS_CLK!", 27: NC, 28: "PS_SI!",                  # SPI2 to the phase shifters
+    25: "PS_LE", 26: "PS_CLK", 27: NC, 28: "PS_SI!",                    # SPI2 to the phase shifters
     10: "HOME", 11: NC, 12: NC, 13: NC,
     14: "SYN_LE", 15: "SYN_CLK", 16: NC, 17: "SYN_DATA",                 # SPI1 to the synthesizer
     29: "LED_STAT", 30: NC, 31: NC, 32: "USB_DM", 33: "USB_DP",
@@ -200,15 +201,13 @@ s.wire((cx, cy), (UX + 66.04, cy), (UX + 66.04, s.pin("J2", 2)[1]), s.pin("J2", 
 s.label("SWCLK", UX + 22.86, cy)
 # Phase shifter bus out to the coupon header (J6) and, by label, to the phase shifters
 s.part("J6", "Connector_Generic:Conn_01x05", "Coupon control", UX - 40.64, UY + 30.48,
-       {1: "PS_LE!", 2: "PS_CLK!", 3: "PS_SI!", 4: "GND", 5: "+3V3"}, mirror=True,
+       {1: "+3V3", 2: "GND", 3: "PS_SI!", 4: "PS_CLK", 5: "PS_LE"}, mirror=True,
        footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical", fields={"LCSC": "C492404"})
-s.wire(s.pin("J6", 1), s.pin("U4", 25))
-s.wire(s.pin("J6", 2), s.pin("U4", 26))
 jx, jy = s.pin("J6", 3)
 s.wire((jx, jy), (UX - 25.4, jy), (UX - 25.4, s.pin("U4", 28)[1]), s.pin("U4", 28))
-for name, pin in (("PS_LE", 1), ("PS_CLK", 2), ("PS_SI", 3)):
-    s.label(name, s.pin("J6", pin)[0] + 2.54, s.pin("J6", pin)[1])
-s.text("J6 drives the phase shifter coupon\n(address 4) from the same bus.", UX - 66.04, UY + 45.72)
+s.label("PS_SI", jx + 2.54, jy)
+s.text("J6 drives the phase shifter coupon (address 4)\nfrom the same bus. Same pin order as the\n"
+       "coupon's header J5, so the cable is straight:\n1 +3V3, 2 GND, 3 SI, 4 CLK, 5 LE.", UX - 66.04, UY + 48.26)
 # Home sensor input
 hy = 299.72
 s.part("J3", "Connector_Generic:Conn_01x03", "HOME sensor", 40.64, hy, {1: "+3V3", 2: "HOME_IN!", 3: "GND"},
@@ -220,7 +219,7 @@ s.hbus(hy, [s.pin("J3", 2), s.pin("R10", 2), s.pin("R11", 1)])
 s.hbus(hy, [s.pin("R11", 2), s.pin("C20", 1)], extra=[88.9])
 s.label("HOME", 88.9, hy)
 # Status LED
-R("R5", "330", 116.84, 299.72, "LED_STAT", "LED_STAT_A!")
+R("R5", "100", 116.84, 299.72, "LED_STAT", "LED_STAT_A!")
 s.part("D2", "Device:LED", "WHITE", 116.84, 307.34, {2: "LED_STAT_A!", 1: "GND"}, 90, "LED_SMD:LED_0603_1608Metric")
 s.text("SPI1 (PA4-PA7) drives the synthesizer and SPI2 (PB12-PB15) the phase shifters,\n"
        "so the synthesizer bus is quiet while the beam is steered.\n"
@@ -267,7 +266,7 @@ YD = Y5 - 58.42
 rf_caps = [hang(f"C{24 + i}", v, 226.06 + 7.62 * i, YD, "+3V3_RF!")
            for i, v in enumerate(["100n", "10p"] * 4)]
 s.part("FB3", "Device:FerriteBead", "600R@100MHz", 294.64, YD, {1: "+3V3_RF!", 2: "+3V3_VCO!"}, 90, L0603)
-vco_caps = [hang("C21", "10u", 304.8, YD, "+3V3_VCO!", C0805), hang("C22", "100n", 312.42, YD, "+3V3_VCO!"),
+vco_caps = [hang("C21", "4.7u", 304.8, YD, "+3V3_VCO!", C0603), hang("C22", "100n", 312.42, YD, "+3V3_VCO!"),
             hang("C23", "10p", 320.04, YD, "+3V3_VCO!")]
 s.hbus(YD, [c[0] for c in rf_caps] + [s.pin("FB3", 1)], extra=[220.98])
 s.power("+3V3_RF", 220.98, YD)
@@ -275,7 +274,8 @@ s.hbus(YD, [s.pin("FB3", 2)] + [c[0] for c in vco_caps], extra=[327.66, 335.28])
 s.flag("+3V3_VCO", 327.66, YD)
 s.power("+3V3_VCO", 335.28, YD)
 gnd_rail([c[1] for c in rf_caps + vco_caps], YD + 10.16, at=220.98)
-s.text("C21-C23 at VVCO, C24/C25 at AVDD, C26/C27 at DVDD, C28/C29 at SDVDD, C30/C31 at VP.", 220.98, YD - 7.62)
+s.text("C21-C23 at VVCO, C24/C25 at AVDD, C26/C27 at DVDD, C28/C29 at SDVDD, C30/C31 at VP.\n"
+       "Each pair sits at its pin on the board; the layout script draws those connections.", 220.98, YD - 10.16)
 # Reference: 25 MHz oscillator, series resistor and DC block into REFIN
 ry = s.pin("U5", 29)[1]
 YX = 226.06
@@ -332,6 +332,10 @@ s.wire((nx, ny), (X5 + 25.4, ny), (X5 + 25.4, ly))
 s.hbus(ly, [s.pin("R19", 2), s.pin("C41", 1)], extra=[X5 + 25.4])
 s.wire(s.pin("C41", 2), s.pin("R20", 1))
 s.label("RFOUT_N", X5 + 33.02, ly)
+# RF ground for the two pull-ups: their supply ends share one bypassed node beside the resistors
+C("C50", "10p", X5 + 60.96, py - 12.7, "+3V3_VCO", "GND")
+C("C51", "100n", X5 + 71.12, py - 12.7, "+3V3_VCO", "GND")
+s.text("C50, C51: at the supply ends\nof R18 and R19.", X5 + 55.88, py - 26.67)
 # Loop filter: 50 kHz bandwidth, 50 degrees phase margin, ICP 2.5 mA, KVCO 40 MHz/V
 vy = s.pin("U5", 20)[1]
 R("R16", "1.3k", X5 + 35.56, vy + 3.81, "VTUNE!", "CP_OUT!")

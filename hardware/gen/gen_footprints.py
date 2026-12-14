@@ -69,15 +69,17 @@ def footprint(name, descr, body, attr="smd", extra=""):
 fps = {}
 
 # Johanson 2450LP14B100: 0603 LTCC low-pass filter, 6 terminals. Signal crosses the narrow width:
-# pin 2 (top middle) and pin 5 (bottom middle). Lands from the datasheet mounting drawing:
-# 0.25 x 0.15 mm, 0.5 mm pitch, 0.25 mm between rows.
-b = text("Reference", "REF**", 0, -1.2, "F.SilkS") + text("Value", "2450LP14B100", 0, 1.3, "F.Fab")
+# pin 2 (top middle) and pin 5 (bottom middle). Lands from the datasheet's Mounting Considerations
+# drawing: 0.25 mm wide (along the part), 0.55 mm long (across it), 0.5 mm pitch, 0.25 mm between the
+# two rows. The part's own terminals reach only 0.15 mm in from each long edge (dimension c), so
+# they sit 0.25 to 0.40 mm from the centre line; the lands run from 0.125 to 0.675 mm.
+b = text("Reference", "REF**", 0, -1.5, "F.SilkS") + text("Value", "2450LP14B100", 0, 1.6, "F.Fab")
 for i, (num, x) in enumerate((("3", -0.5), ("2", 0), ("1", 0.5))):
-    b += smd(num, x, -0.2, 0.25, 0.15, "rect")
+    b += smd(num, x, -0.4, 0.25, 0.55, "rect")
 for num, x in (("4", -0.5), ("5", 0), ("6", 0.5)):
-    b += smd(num, x, 0.2, 0.25, 0.15, "rect")
-b += rect(-0.8, -0.4, 0.8, 0.4, "F.Fab", 0.1) + rect(-1.0, -0.6, 1.0, 0.6, "F.CrtYd", 0.05)
-b += line(-1.0, -0.55, -0.85, -0.55, "F.SilkS")
+    b += smd(num, x, 0.4, 0.25, 0.55, "rect")
+b += rect(-0.8, -0.4, 0.8, 0.4, "F.Fab", 0.1) + rect(-1.0, -0.9, 1.0, 0.9, "F.CrtYd", 0.05)
+b += line(-1.0, -0.85, -0.85, -0.85, "F.SilkS")
 fps["Johanson_2450LP14B100"] = footprint("Johanson_2450LP14B100",
                                          "Johanson 2450LP14B100 0603 low-pass filter, land pattern per datasheet", b)
 

@@ -26,8 +26,9 @@ GAP, W = 0.13, 0.13                 # the board rules: 0.13 mm clearance, 0.127 
 # Bump REV for each board change sent to fabrication.
 REV = "A"
 LABELS = {
-    "array_board": [(f"2.45 GHz PHASED ARRAY\nARRAY BOARD  REV {REV}", 125, 9, 2.0)],
-    "detector_board": [(f"2.45 GHz PHASED ARRAY\nDETECTOR BOARD  REV {REV}", 45, 9, 1.5)],
+    "array_board": [(f"2.4 GHz PHASED ARRAY\nARRAY BOARD  REV {REV}", 125, 9, 2.0)],
+    "detector_board": [(f"2.4 GHz PHASED ARRAY\nDETECTOR BOARD  REV {REV}", 45, 9, 1.5),
+                       ("J3 IN: -10 dBm MAX", 61.0, 67.0, 1.0)],   # the LNA can overdrive the AD8318
     "coupons": [(f"THROUGH LINE  REV {REV}", 40, 16.5, 1.0),
                 (f"PE44820 COUPON  REV {REV}", 40, 45.5, 1.0),
                 (f"PHASED ARRAY COUPONS\nWILKINSON 1:4  REV {REV}", 18, 100, 1.2)],
@@ -36,7 +37,7 @@ LABELS = {
 
 def labels(board, name):
     for d in list(board.GetDrawings()):
-        if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.B_SilkS and d.GetText().split("\n")[-1].find("REV") >= 0:
+        if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.B_SilkS:      # board-level text is all ours
             board.Remove(d)
     for text, x, y, h in LABELS.get(name, []):
         t = pcbnew.PCB_TEXT(board)
@@ -600,6 +601,12 @@ def main(name):
             if any(math.hypot(c[0] - d[0], c[1] - d[1]) < 1e-3 for d in dangling):
                 board.Remove(t)
                 removed += 1
+    # A track the router left with one end connected to nothing: remove it (DRC names it by its id)
+    stubs = {i["uuid"] for v in report["violations"] if v["type"] == "track_dangling" for i in v["items"]}
+    for t in all_tracks:
+        if t.Type() != pcbnew.PCB_VIA_T and not t.IsLocked() and t.m_Uuid.AsString() in stubs:
+            board.Remove(t)
+            removed += 1
     # A pour island with no via of its own reaches the inner ground only through whatever pads it
     # touches; give each such island a stitching via.
     stitched = 0
@@ -646,6 +653,17 @@ def main(name):
     print(f"  silkscreen: moved {moved} references, shrank {shrunk}, hid {len(hidden)} {sorted(hidden)}")
     pcbnew.SaveBoard(pcb, board)
     final = drc(pcb, refill=True)
+    for _ in range(12):                           # router stubs made of several short pieces: peel them off
+        stubs = {i["uuid"] for v in final["violations"] if v["type"] == "track_dangling" for i in v["items"]}
+        gone = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T and not t.IsLocked()
+                and t.m_Uuid.AsString() in stubs]
+        if not gone:
+            break
+        for t in gone:
+            board.Remove(t)
+        removed += len(gone)
+        pcbnew.SaveBoard(pcb, board)
+        final = drc(pcb, refill=True)
     viol = [v for v in final["violations"] if not v["type"].startswith("silk")]
     print(f"{name}: closed {added}, removed {removed} duplicate tracks and dangling vias; now {len(viol)} non-silk violations, "
           f"{len(final['unconnected_items'])} unconnected, {len(final.get('schematic_parity', []))} parity issues")

@@ -30,7 +30,7 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 
 ## Status
 
-Schematics, BOM and a first layout of all three boards are done. All three pass DRC with no violations and no unconnected nets, and match their schematics. The only DRC flags left are the USB-C connector's library outline at the board edge, where the connector overhangs by design. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm length is the ADS Momentum design (below).
+Schematics, BOM and layout of all three boards are done and have been through a design review (see Design review below). All three pass DRC with no violations and match their schematics. The array and detector boards have no unconnected nets. On the coupon panel KiCad lists two unconnected ground items: the grounds of its three strips, which are pulled back from the V-cuts and become separate boards when snapped apart. The only DRC flags left are the USB-C connector's library outline at the board edge, where the connector overhangs by design. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm length is the ADS Momentum design (below).
 
 Firmware for both boards builds and has been checked on the host, but not yet on hardware; see `firmware/README.md`. The PC software in `pc/` runs the pattern cuts, beam tracking, REV calibration and coupon sweep, and is tested end to end against simulated boards; see `pc/README.md`.
 
@@ -334,7 +334,20 @@ The gearbox holds position unpowered, so the coils are switched off for each rea
 
 ## Detector range
 
-The AD8318 holds ±1 dB down to −60 dBm. With about −48 dBm at the beam peak at 2.5 m (−3.6 dBm EIRP, 48.0 dB of free-space loss at 2.41 GHz, 3.27 dBi receive patch), the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. A Sunlord SLFB18-2R450G-07TF band-pass filter (C96751, 1.8 dB) and a TI TRF37D73 gain block (C2151367, 19.5 dB, 3.3 V) ahead of the AD8318 raise that to about 30 dB. The microcontroller can power the LNA down to read the detector floor. The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V.
+The AD8318 holds ±1 dB down to −60 dBm. With about −48 dBm at the beam peak at 2.5 m (−3.6 dBm EIRP, 48.0 dB of free-space loss at 2.41 GHz, 3.27 dBi receive patch), the detector alone would measure only about 13 dB of the pattern, which barely reaches the first sidelobe. The receive chain ahead of the AD8318 raises that to about 28 dB:
+
+| Stage | Part | Gain | Level at the beam peak |
+|---|---|---|---|
+| Patch | | | −48 dBm |
+| Band-pass filter FL1 | Sunlord SLFB18-2R450G-07TF (C96751) | −1.8 dB | −49.8 dBm |
+| LNA | TI TRF37D73 (C2151367), 3.3 V | +19.5 dB | −30.3 dBm |
+| Band-pass filter FL2 | the same part | −1.8 dB | −32.1 dBm at the AD8318 |
+
+- **Why a second filter.** The LNA has gain from 1 MHz to 6 GHz (22 dB at 0.4 GHz, 10 dB at 6 GHz, noise figure 3.25 dB) and the AD8318 detects from 1 MHz to 8 GHz. Without FL2 the detector would see all of the LNA's output noise: kT + 3.25 dB + the gain integrated over 0.4–6 GHz (115 dB-Hz) ≈ −56 dBm, which is above the −60 dBm the range figure assumes and would cost about 4 dB of it. FL2 passes only the in-band part, about −66 dBm for an assumed 500 MHz noise bandwidth. These are calculated from data sheet figures, not measured.
+- **Check on the first board:** with the array silent, read the detector with the LNA on and off. The two readings should differ by less than about 1 dB (25 mV).
+- **Input limit at J3.** The LNA can put out +16.5 dBm (its 1 dB compression point) and the AD8318's absolute maximum is +12 dBm, so a strong signal cabled into J3 can damage the detector. Keep it at −10 dBm or less; the board's silkscreen says so. A VNA port at its default level is usually above that, so set the VNA's power down or add an attenuator.
+- The microcontroller can power the LNA down to read the detector floor.
+- The AD8318 needs 4.5–5.5 V at 68 mA, so it runs from filtered USB 5 V. The fuse and bead drop up to 0.15 V, so a sagging USB port (below about 4.65 V) takes it out of specification. Use a short cable on a powered port.
 
 The detector is broadband, so it also sees Wi-Fi and Bluetooth. Firmware should take the median of many samples per point, and the 2.4 GHz Wi-Fi at the test site should be off during a run.
 
@@ -388,7 +401,10 @@ Design points worth knowing:
 - The synthesizer's MUXOUT pin goes to a test pad (TP1) for probing the PLL, not to the microcontroller. The ADF4351 has no register readback, and lock-detect reaches the microcontroller on its own LD pin.
 - A 0 Ω link selects between the synthesizer and an SMA at the divider input, so the array can also be driven from the VNA.
 - Both boards have a BOOT button for the STM32F072's built-in USB bootloader, as well as the SWD header.
-- The phase shifter coupon is at address 4 and plugs into header J6 on the array board, which shares the phase shifter bus.
+- The phase shifter coupon is at address 4 and plugs into header J6 on the array board, which shares the phase shifter bus. J6 and the coupon's J5 have the same pin order (1 +3V3, 2 GND, 3 SI, 4 CLK, 5 LE), so the cable between them is straight, pin 1 to pin 1.
+- The supply ends of the two 49.9 Ω pull-ups on the ADF4351's outputs (R18, R19) are the RF ground of its output stage. They share one node with its own 10 pF and 100 nF (C50, C51) beside the resistors.
+- Each LP5907 regulator has under 10 µF in total on its output, the data sheet's maximum.
+- The stepper's supply bead (FB2) is a 2 A part (BLM18PG121SN1D). The other beads are 200 mA parts and carry at most 145 mA.
 - The Wilkinson coupon is the full 1:4 divider with five SMAs.
 
 **Cost.** For two array boards, two detector boards and two coupon sets, from the JLCPCB database snapshot of 2026-11-24 (PE44820 from jlcpcb.com on 2026-12-12):
@@ -413,7 +429,7 @@ All three have 3 mm corner radii. The mounting holes sit 4 mm in from each edge.
 
 Each board carries its name and revision (REV A) on the back silkscreen, the component side. The coupon panel labels each strip, so the coupons stay identifiable after they're snapped apart. The text and the revision letter are set in `finish.py` (`REV`, `LABELS`). Bump `REV` for each board change sent to fabrication, then rerun `finish.py`.
 
-The coupon panel is a separate JLCPCB order. Its single phase shifter is measured on the VNA in all 512 states to build the PE44820 lookup table at 2.45 GHz, and gives the chip's return loss there.
+The coupon panel is a separate JLCPCB order. Its single phase shifter is measured on the VNA in all 512 states to build the PE44820 lookup table at 2.45 GHz, and gives the chip's return loss there. Copper on every layer stops 0.5 mm short of each V-cut line (JLCPCB asks for 0.4 mm), so each strip has its own ground and the blade cuts only laminate.
 
 Layer use is the same on all three:
 
@@ -438,12 +454,12 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 
 **Everything else.**
 
-- **Routing:** every other net is autorouted by Freerouting on B.Cu and In1.Cu, with In2.Cu reserved as solid ground. Two spots are fixed copper so the router can't trap a pin: the STM32's adjacent +3V3 pins 1 and 48 are tied around the corner, and the ADF4351's four control pins (0.5 mm pitch, facing away from the STM32) fan out to staggered vias.
-- **Ground:** every ground pad has a via beside it, per your preference, with one exception. On packages with an exposed pad (the PE44820, ADF4351, AD8318 and LNA), ground pins are tied straight into the exposed pad and use its via array. A via just outside those packages would block the neighbouring signal pins.
-- **Finishing pass:** `finish.py` closes any connection the autorouter leaves: first a straight or L-shaped track or an inner-layer detour, then, if those don't fit, a grid router (0.1 mm, B.Cu and In1.Cu with vias) between the two copper islands, holding the board clearance and the patch keepouts and tidied to 0/45/90° runs. It joins existing tracks at shared ends, never puts a via in a pad, removes duplicate tracks and dangling vias, then refills the pours and runs DRC with the schematic check. On the current array board it routed one line, PS_LE from the STM32 to the phase-shifter bus, mostly on In1.Cu.
+- **Routing:** the layout scripts draw the copper where position matters, and Freerouting routes the rest on B.Cu and In1.Cu, with In2.Cu reserved as solid ground. Fixed copper, the same on every run: the RF path; the loop filter; a capacitor standing at every supply pin, with its track and ground via (`Layout.pin_cap`); the regulators' input and output capacitors; everything within about 10 mm of the ADF4351 (below); the +3V3 bus to the four phase shifters and the +5 V run to the RF regulator, both on In1.Cu; and the stepper's supply from its capacitors to J5. Signal tracks are 0.2 mm and power tracks 0.5 mm, narrowing only for the last millimetre into a pin.
+- **Ground:** every ground pad has a via beside it, per your preference, with two exceptions. On packages with an exposed pad (the PE44820, ADF4351, AD8318 and LNA), ground pins are tied straight into the exposed pad and use its via array. On the STM32s, ground pins drop to a via under the body, which leaves the outside of the pin row free for the decoupling capacitors.
+- **Finishing pass:** `finish.py` closes any connection the autorouter leaves: first a straight or L-shaped track or an inner-layer detour, then, if those don't fit, a grid router (0.1 mm, B.Cu and In1.Cu with vias) between the two copper islands, holding the board clearance and the patch keepouts and tidied to 0/45/90° runs. It joins existing tracks at shared ends, never puts a via in a pad, removes duplicate tracks and dangling vias, then refills the pours and runs DRC with the schematic check. It also removes stubs the router leaves hanging. On the current boards the router closed every connection itself, so this pass only tidied up.
 - **Pours:** they connect solidly, with no thermal reliefs, and are stitched on a 4 mm grid.
 - **Patches:** no via goes through a patch other than its own feed and short. The patch footprint keeps In1.Cu clear 5 mm around the patch, and B.Cu clear of tracks 1 mm around it, except for a 0.6 mm slot that admits only the feed line. B.Cu is behind the In2.Cu ground, so this keeps supply and logic away from the RF feed rather than out of the patch's fields.
-- **Silkscreen:** `silk.py`, run by `finish.py`, places every reference designator beside its part where it clears pads, other silkscreen and the board edge. It places the most constrained references first, at 1 mm text, or 0.8 mm as a fallback. One reference on the detector board, C25, has no room and is hidden. The SMA footprint's outline stops short of its ground pins.
+- **Silkscreen:** `silk.py`, run by `finish.py`, places every reference designator beside its part where it clears pads, other silkscreen and the board edge. It places the most constrained references first, at 1 mm text, or 0.8 mm as a fallback (one reference on the array board; JLCPCB's stated minimum for legible text is 1 mm). Two references on the array board, C26 and C29 beside the ADF4351, have no room and are hidden. `finish.py` also puts the input limit beside the detector board's J3. The SMA footprint's outline stops short of its ground pins.
 
 **Regenerating.** Each board has a script, run with KiCad's own Python:
 
@@ -451,7 +467,7 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/gen/layout_array.py
 ```
 
-- `layout_detector.py` and `layout_coupons.py` regenerate the other two boards. Adding `--no-route` stops after placement and the fixed RF copper. `layout_array.py --rounds 3` gives Freerouting an extra round from its own result.
+- `layout_detector.py` and `layout_coupons.py` regenerate the other two boards. Adding `--no-route` stops after placement and the fixed RF copper. `layout_array.py` gives Freerouting three rounds, each starting from the last one's result (`--rounds N` changes that); the current array board is the result of three.
 - Each script overwrites its board. To change the layout, edit the script, or finish the board by hand in KiCad and stop using the script.
 - Shared code is in `layout_common.py`. `gen_footprints.py` makes the patch, net-tie, filter and SMA footprints, and `gen_models.py` the three STEP models KiCad's library lacks.
 - After a layout run, `finish.py <board>` does the finishing pass and the pour refill. To refill and check by hand:
@@ -460,7 +476,14 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb drc --refill-zones --save-board --schematic-parity hardware/array_board/array_board.kicad_pcb
 ```
 
-**Hand-placed synthesizer parts.** The loop filter is fixed copper as well. After the flip to the back, CPout and VTUNE end up on opposite sides of the ADF4351, so the charge-pump net crosses under the chip on In1.Cu, shielded by In2.Cu. The bias parts fan out beside their own pins.
+**Hand-placed synthesizer parts.** The autorouter cannot get a capacitor to a 0.5 mm pitch pin without shutting in the pins beside it, so `layout_array.py` places and wires everything around the ADF4351 pin by pin:
+
+- **Supply pins:** VP, AVDD, DVDD, SDVDD and the two VVCO pins each have a capacitor about 1 mm away: 100 nF first at the charge-pump and digital pins, 10 pF first at the analog and VCO pins, with the other capacitor of the pair beside or behind it.
+- **Reference:** REFIN runs straight up from its pin to the DC block, then the series resistor and the oscillator, away from the other pins' tracks.
+- **Control pins:** the four SPI pins run straight out to staggered 0.5 mm vias; LD, PDBRF and MUXOUT each step aside to a via. All continue on In1.Cu.
+- **Bias pins:** VREF, VCOM, RSET and TEMP fan out to their parts on a 1 mm pitch.
+- **Loop filter:** after the flip to the back, CPout and VTUNE are on opposite sides of the chip, so the charge-pump net crosses under it on In1.Cu, between the two rows of exposed-pad vias and shielded by In2.Cu.
+- **Outputs:** A+ drops to the filter chain. A− is terminated beside the chip. The pull-ups' supply ends meet at one bypassed node, fed across the A− line by a short link on In1.Cu.
 
 **3D models.** Every component has a STEP model, so KiCad's 3D viewer and a STEP export show the assembled board. KiCad's library has most of them. Where it lacks the exact one:
 
@@ -482,12 +505,58 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 - **SMAs:** the vertical through-hole BAT Wireless BWSMA-KE-Z001 (C496549, $0.40, 139k in stock). JLCPCB's edge-launch SMAs cost $7–9.
 - **Detector band-pass filter:** the Sunlord SLFB18-2R450G-07TF, because Murata's datasheet for its part has no package drawing.
 
+## Design review (2026-12-14)
+
+A pin-by-pin check of the three schematics against the data sheets, and a check of the layouts against JLCPCB's published limits, found the following. All of it is fixed in the files here unless it says otherwise.
+
+| Found | Effect | Fix |
+|---|---|---|
+| The Johanson low-pass filter's lands were 0.15 mm long. The data sheet's mounting drawing gives 0.55 mm; 0.15 mm is how far the part's own terminals reach in from its edge. | The terminals (0.25–0.40 mm from the centre line) overlapped the lands (0.125–0.275 mm) by 0.025 mm. Both filters are in the only RF path, so an open joint means no RF. | Lands are now 0.25 × 0.55 mm at ±0.40 mm (`gen_footprints.py`) |
+| Decoupling capacitors sat in rows, not at the pins | 4–35 mm of routed track from a supply pin to its nearest capacitor | Every supply pin has its capacitor 1.1–1.7 mm away on fixed copper (table below) |
+| The autorouter never received the net class widths | Power nets were routed at 0.2 mm instead of the Power class's 0.5 mm | The export to the router now runs in a fresh process, which reads the classes; power nets are 0.5 mm |
+| Array J6 and coupon J5 had opposite pin orders, and the note said they matched | A straight cable would have put the bus clock on ground and +3V3 on LE | J6 now has the coupon's order |
+| No bypass at the supply end of the ADF4351 output pull-ups | The output's RF return ran 35 mm to the nearest capacitor, along the VCO supply | C50 (10 pF) and C51 (100 nF) added at R18 and R19 |
+| The LNA's wideband noise reached the detector | About 4 dB less measurement range than stated | Second band-pass filter FL2 (see Detector range) |
+| The LNA can overdrive the AD8318 from J3 | Possible damage above about −7 dBm at J3 | Silkscreen limit of −10 dBm at J3 |
+| FB2 (stepper supply) was a 200 mA bead carrying about 180 mA | A bead near its rated current loses most of its impedance | 2 A bead |
+| Each LP5907 had 11–17 µF on its output; the data sheet's maximum is 10 µF | Outside what TI characterises | C5 and C8 (array) and C7 (detector) are 1 µF, C21 is 4.7 µF; C3 at the RF regulator's input is 4.7 µF |
+| White status LED with 330 Ω from 3.3 V | 0.6–2 mA: dim on a high-Vf part | R5 is 100 Ω on both boards |
+| The stepper's capacitors were 35 mm from its connector | | Bead and capacitors sit beside J5 on a fixed track |
+| Ground pours crossed the coupon panel's V-cut lines | JLCPCB wants copper 0.4 mm back from a V-cut | Keepouts 0.5 mm either side of each line |
+| Detector's exposed pads had one via (AD8318) or none (LNA) | Ground inductance at 2.4 GHz | 2 × 2 vias under the AD8318, two under the LNA |
+| A ground link between two pads of the SWD header could cross a routed track | A short, caught by DRC | Ground links now check routed tracks |
+
+**Routed copper from each supply pin to its nearest capacitor:**
+
+| Pin | Before | After |
+|---|---|---|
+| ADF4351 VVCO (pins 16, 17) | 35 mm | 1.1 and 2.4 mm to the 10 pF, 2.1 and 3.4 mm to the 100 nF |
+| ADF4351 AVDD, VP, SDVDD | 24–30 mm | 1.1–1.2 mm |
+| ADF4351 DVDD | 7 mm | 1.2 mm |
+| STM32 VDD and VBAT pins, both boards | 8–18 mm | 1.5 mm |
+| Detector STM32 VDDA (the ADC reference) | 33.5 mm | 1.5 mm, on its own track from the bead |
+| AD8318 VPSI, VPSO | 4–8 mm | 1.3–1.4 mm |
+| TRF37D73 bias pin and choke | 5.9 mm | 1.7 mm and 1.0 mm |
+| PE44820 VDD | 1.8–6.4 mm | 1.4 mm |
+| LP5907 input and output | about 6 mm | 1.4 mm |
+
+The ADF4351's reference input is now 1.7 mm long (it was 8.5 mm), straight from the pin to its DC block, with the series resistor and the oscillator in line behind it.
+
+**Checked and found correct:** every pin of the ADF4351, PE44820, AD8318, TRF37D73 and both STM32s against its data sheet; the ADF4351 register values in the firmware; the PE44820 word format and addresses; the pi pad (7.06 dB); the SLFB18 and SMA land patterns; the oscillator's pad order; every JLCPCB part number against its value and package.
+
+**Checked against JLCPCB's capabilities page (2026-12-14):** smallest via 0.45 mm with a 0.25 mm hole (limit 0.25/0.15 mm); narrowest track 0.15 mm and clearance 0.13 mm (limit 0.09 mm); silkscreen text 1.0 mm high with 0.15 mm lines (their minimum for legible text). Vias are tented.
+
 ## Open items
 
 - Return loss of the PE44820 at 2.45 GHz, to be measured on the coupon
 - The embedded element pattern of a patch inside the four-element array (the student licence's mesh limit allows only the single patch so far)
-- Decoupling placement: capacitors sit in rows rather than at each supply pin, so the router joins several pins to their nearest capacitor through 10–50 mm of track. This matters most for the ADF4351's supply pins, the AD8318's supply pins and the detector STM32's VDDA (the ADC supply).
-- The ADF4351 reference input (REFIN) runs within 0.5 mm of +3V3_RF and MUXOUT for a few millimetres
+- From the design review, not changed:
+  - **Stepper plug.** J5's pin order (1 blue, 2 pink, 3 yellow, 4 orange, 5 red) is the motor's wiring order, but whether the motor's keyed plug puts red on pin 5 of the JST XH footprint has not been checked against a real 28BYJ-48. If it is reversed the motor will not step, and no firmware change fixes that. Check one motor against the footprint before ordering.
+  - **USB bootloader pins.** PA10 and PA15 float on both boards. They are the receive pins of two serial ports the STM32F072's bootloader also listens on, and ST's AN2606 recommends holding unused ones at a known level so noise is not taken for a serial connection. If entering the bootloader with the BOOT button proves unreliable, that is the first thing to suspect; SWD is unaffected. A 10 kΩ pull-up on each would settle it. (The AN2606 wording was read second-hand, so this is not verified.)
+  - **PE44820 exposed pad.** The footprint uses KiCad's 3.6 mm pad for a 5 × 5 mm QFN-32. The data sheet's package drawing was not available as text, so the pad size is not checked against it.
+  - **ADF4351 output level.** Whether the programmed +5 dBm is per pin or across the differential pair is ambiguous in the data sheet (see Loss budget). If it is differential, everything downstream is 3 dB lower. Measure at J4 on the first board.
+  - **Board flatness.** The front copper is only the patches while the back is a full pour, so the 250 mm array board may bow slightly. Adding front copper around the patches would change the antenna, so it is left alone.
+  - **USB inrush.** About 32 µF (array) and 21 µF (detector) sit on VBUS; the USB 2.0 limit is 10 µF. Hosts rarely enforce it.
 - A 3D check of connector clearances against the motor mount and cables, and a JLCPCB quote
 
 ## Repo layout

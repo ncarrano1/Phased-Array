@@ -81,7 +81,7 @@ s.wire((gx, gy), (gx, gy + 2.54))
 s.power("GND", gx, gy + 2.54)
 s.flag("GND", gx, gy)
 s.text("Address 4, so it can share the array board's bus through J6 there.\n"
-       "Same pin order as that header: 1 +3V3, 2 GND, 3 SI, 4 CLK, 5 LE.\n"
+       "Same pin order as that header (a straight cable): 1 +3V3, 2 GND, 3 SI, 4 CLK, 5 LE.\n"
        "Used to build the 512-state lookup table at 2.45 GHz.", 30.48, 193.04)
 
 # ---------------------------------------------------------------- 1:4 Wilkinson

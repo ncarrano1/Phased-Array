@@ -9,6 +9,7 @@ import math
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
@@ -80,6 +81,9 @@ class Layout:
         self.keep_nets = set()              # drawn here and kept from the router, but not RF class
         self.power_nets = list(power_nets)
         self.no_via = []                    # rectangles (x1, y1, x2, y2) where no via may go (patches)
+        self.fixed = []                     # hand-drawn copper, replayed by draw_fixed() after every routing round
+        self.grounded = set()               # (ref, pad) of ground pads that fixed copper already takes to a via
+        self.inner = set()                  # (start, end) of the tracks that are not on B.Cu
         self.comps, self.pins = self._netlist()
         self._new_board()
 
@@ -241,6 +245,132 @@ class Layout:
                 return rot
         raise RuntimeError(f"{ref}: no rotation satisfies the test")
 
+    def at(self, ref, netname, x, y, toward):
+        """Two-pad part with its pad on netname exactly at (x, y) and its other pad toward N, S, E or W."""
+        dx, dy = {"N": (0, -1), "S": (0, 1), "E": (1, 0), "W": (-1, 0)}[toward]
+        for rot in ((0, 180) if dx else (90, 270)):
+            self.place(ref, x, y, rot)
+            a = self.pads_of(ref, netname)[0]
+            b = self._others(ref, netname)[0]
+            if (b[0] - a[0]) * dx + (b[1] - a[1]) * dy > 0:
+                self.place(ref, x + (x - a[0]), y + (y - a[1]), rot)
+                return self.pads_of(ref, netname)[0], self._others(ref, netname)[0]
+        raise RuntimeError(f"{ref}: cannot orient")
+
+    def pad_len(self, ref):
+        """Length of a chip part's pad along the part (0402 0.56, 0603 0.9, 0805 1.0 mm)."""
+        fp = self.comps[ref]["footprint"]
+        return 0.9 if "0603" in fp else (1.0 if "0805" in fp else (0.54 if "R_0402" in fp else 0.56))
+
+    def side(self, ref, num):
+        """Pad centre, the point where it ends on the outside of its package, and the outward direction."""
+        f = self.fp[ref]
+        fx, fy = xy(f.GetPosition())
+        for p in f.Pads():
+            if p.GetNumber() == str(num):
+                px, py = xy(p.GetPosition())
+                bb = p.GetBoundingBox()
+                if abs(px - fx) > abs(py - fy):
+                    o = (1 if px > fx else -1, 0)
+                    end = ((bb.GetRight() if o[0] > 0 else bb.GetLeft()) / 1e6, py)
+                    inner = ((bb.GetLeft() if o[0] > 0 else bb.GetRight()) / 1e6, py)
+                else:
+                    o = (0, 1 if py > fy else -1)
+                    end = (px, (bb.GetBottom() if o[1] > 0 else bb.GetTop()) / 1e6)
+                    inner = (px, (bb.GetTop() if o[1] > 0 else bb.GetBottom()) / 1e6)
+                return (px, py), end, inner, o
+        raise KeyError(f"{ref} pad {num}")
+
+    def pin_cap(self, ref, num, cap, shift=0.0, gap=None, w=0.25):
+        """Decoupling capacitor standing straight out from a supply pin, joined to it by fixed copper.
+
+        Its supply pad sits gap beyond the end of the pin's pad (0.45 mm keeps the two courtyards
+        apart), moved sideways by shift (along +x for
+        pins on the top and bottom rows, +y for pins on the left and right) so a neighbouring pin keeps
+        its way out. Returns the capacitor's (supply pad, ground pad) centres."""
+        c, end, _inner, o = self.side(ref, num)
+        net = self.pins[(ref, str(num))]
+        t = (abs(o[1]), abs(o[0]))
+        pad_len = self.pad_len(cap)
+        if gap is None:
+            gap = 0.45 if pad_len < 0.6 else 0.6
+        x = end[0] + o[0] * (gap + pad_len / 2) + t[0] * shift
+        y = end[1] + o[1] * (gap + pad_len / 2) + t[1] * shift
+        a, b = self.at(cap, net, x, y, {(1, 0): "E", (-1, 0): "W", (0, 1): "S", (0, -1): "N"}[o])
+        self.fix(net, [c, (end[0] - o[0] * 0.05, end[1] - o[1] * 0.05), a], w)
+        return a, b
+
+    def pin_via(self, ref, num, depth=0.6, lateral=0.0, w=0.2, d=0.5, drill=0.25):
+        """Via under the body just inside a pin (packages with no exposed pad), with its track."""
+        c, _end, inner, o = self.side(ref, num)
+        net = self.pins[(ref, str(num))]
+        t = (abs(o[1]), abs(o[0]))
+        v = (inner[0] - o[0] * depth + t[0] * lateral, inner[1] - o[1] * depth + t[1] * lateral)
+        self.fix(net, [c, inner, v], w)
+        self.fix_via(net, v[0], v[1], d, drill)
+        if net == "GND":
+            self.grounded.add((ref, str(num)))
+        return v
+
+    def ldo(self, ref, x, y, rot, cin, couts, pitch=1.0):
+        """SOT-23-5 regulator: input capacitor at pin 1, output capacitors at pin 5, EN tied to IN, all fixed
+        copper. couts[0] stands at pin 5; the rest line up beside it toward pin 4 (not connected)."""
+        self.place(ref, x, y, rot)
+        vin, vout = self.pins[(ref, "1")], self.pins[(ref, "5")]
+        a, _ = self.pin_cap(ref, 1, cin, w=0.3)
+        p3 = self.pad(ref, 3)
+        self.fix(vin, [a, (a[0], p3[1]), p3], 0.3)            # EN to IN, around the end of the ground pin
+        self.pin_via(ref, 2, depth=0.475)                     # ground pin: via under the body
+        p5, p4 = self.pad(ref, 5), self.pad(ref, 4)
+        s = 1 if p4[1] > p5[1] else -1
+        o = self.side(ref, 5)[3]
+        b, _ = self.pin_cap(ref, 5, couts[0], w=0.3)
+        last, y_next = b, b[1]
+        for c in couts[1:]:
+            big = "0603" in self.comps[c]["footprint"] or "0805" in self.comps[c]["footprint"]
+            y_next += s * (pitch + (0.35 if big else 0.0))
+            n, _ = self.at(c, vout, b[0] + o[0] * (self.pad_len(c) - self.pad_len(couts[0])) / 2, y_next,
+                           "E" if o[0] > 0 else "W")
+            self.fix(vout, [last, (last[0], n[1]), n], 0.3)
+            last = n
+            if big:
+                y_next += s * 0.35
+
+    def fix(self, netname, pts, w=0.25, layer=pcbnew.B_Cu):
+        """Hand-drawn track through pts. Drawn by draw_fixed(); the router keeps it and routes on from it."""
+        pts = [tuple(p) for p in pts]
+        for a, b in zip(pts, pts[1:]):
+            self.fixed.append(("seg", netname, a, b, w, layer))
+
+    def fix_via(self, netname, x, y, d=VIA_D, drill=VIA_DRILL):
+        self.fixed.append(("via", netname, x, y, d, drill))
+
+    def gnd_via(self, ref, x, y, d=VIA_D, drill=VIA_DRILL, w=0.3):
+        """Ground via at (x, y) for the ground pad of ref, with its track; ground_vias() then skips that pad."""
+        f = self.fp[ref]
+        for p in f.Pads():
+            if p.GetNetname() == "GND":
+                self.fix("GND", [xy(p.GetPosition()), (x, y)], min(w, p.GetSize().x / 1e6, p.GetSize().y / 1e6))
+                self.grounded.add((ref, p.GetNumber()))
+        self.fix_via("GND", x, y, d, drill)
+
+    def draw_fixed(self):
+        """Draw the fixed copper. Ground and RF nets are redrawn each round; on nets the router also
+        routes, a track or via it handed back unchanged is not drawn twice."""
+        same = lambda p, q: abs(p[0] - q[0]) < 1e-3 and abs(p[1] - q[1]) < 1e-3
+        for item in self.fixed:
+            if item[0] == "seg":
+                _, net, a, b, w, layer = item
+                if any(n == net and ((same(s, a) and same(e, b)) or (same(s, b) and same(e, a)))
+                       for n, s, e, _w in self.tracks):
+                    continue
+                self.seg(net, a, b, w, layer)
+            else:
+                _, net, x, y, d, drill = item
+                if any(n == net and abs(vx - x) < 1e-3 and abs(vy - y) < 1e-3 for n, vx, vy, _d in self.vias):
+                    continue
+                self.via(net, x, y, d, drill)
+
     def neck(self, netname, pad_xy, toward, length=1.0, w=0.25):
         """Narrow lead-in from a fine-pitch pad; returns the point where the full-width line starts."""
         end = (pad_xy[0] + toward[0] * length, pad_xy[1] + toward[1] * length)
@@ -265,6 +395,8 @@ class Layout:
         t.SetLocked(True)
         self.board.Add(t)
         self.tracks.append((netname, tuple(a), tuple(b), w))
+        if layer != pcbnew.B_Cu:
+            self.inner.add((tuple(a), tuple(b)))
 
     def arc(self, netname, a, m, b, w, layer=pcbnew.B_Cu):
         t = pcbnew.PCB_ARC(self.board)
@@ -368,6 +500,21 @@ class Layout:
                     return False
         return True
 
+    def seg_clear(self, a, b, w):
+        """True if a ground stub on B.Cu from a to b keeps 0.15 mm from every B.Cu track of another net."""
+        steps = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.05))
+        pts = [(a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps) for k in range(steps + 1)]
+        for n, s, e, tw in self.tracks:
+            if n != "GND" and (s, e) not in self.inner and any(seg_dist(x, y, s, e) < w / 2 + tw / 2 + 0.15 for x, y in pts):
+                return False
+        return True
+
+    @staticmethod
+    def _is_ep(f, p):
+        """True for an exposed ground pad under a package: over 1.6 mm square, or an IC's 0.8 x 1.5 mm slab."""
+        a, b = sorted((p.GetSize().x / 1e6, p.GetSize().y / 1e6))
+        return a > 1.6 or (f.GetReference().startswith("U") and a >= 0.8 and b >= 1.5)
+
     def ground_vias(self):
         """A via beside every bottom-side ground pad (via arrays in exposed pads)."""
         self.padlist = self._pads()
@@ -378,6 +525,9 @@ class Layout:
             for p in f.Pads():
                 if p.GetNetname() != "GND":
                     continue
+                if (f.GetReference(), p.GetNumber()) in self.grounded:
+                    grounded.add(pkey(p))                 # fixed copper already takes it to a via
+                    continue
                 if p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
                     grounded.add(pkey(p))                 # through-hole pads reach every ground layer
                     continue
@@ -385,15 +535,17 @@ class Layout:
                 sx, sy = p.GetSize().x / 1e6, p.GetSize().y / 1e6
                 if p.GetOrientation().AsDegrees() % 180 > 45:
                     sx, sy = sy, sx
-                if min(sx, sy) > 1.6:
-                    nx, ny = max(1, int(sx // 1.2)), max(1, int(sy // 1.2))
+                if self._is_ep(f, p):
+                    # exposed pad: vias inside it, 1.2 mm apart on the large pads, closer on the small ones
+                    pitch = 1.2 if min(sx, sy) >= 2.4 else (1.0 if min(sx, sy) > 1.6 else 0.8)
+                    nx, ny = max(1, int(sx // pitch)), max(1, int(sy // pitch))
                     for i in range(nx):
                         for j in range(ny):
-                            self.via("GND", cx + (i - (nx - 1) / 2) * 1.2, cy + (j - (ny - 1) / 2) * 1.2, 0.5, 0.25)
+                            self.via("GND", cx + (i - (nx - 1) / 2) * pitch, cy + (j - (ny - 1) / 2) * pitch, 0.5, 0.25)
                     grounded.add(pkey(p))
                     continue
                 fx, fy = xy(f.GetPosition())
-                ep = [q for q in f.Pads() if q.GetNetname() == "GND" and min(q.GetSize().x, q.GetSize().y) > mm(1.6)]
+                ep = [q for q in f.Pads() if q.GetNetname() == "GND" and self._is_ep(f, q)]
                 if ep:                                  # pin of a package with an exposed ground pad:
                     skipped.append((f, p))              # tie it inward to the pad, keep the outside free
                     continue
@@ -404,7 +556,8 @@ class Layout:
                     for d in dirs:
                         ext = (sx if d[0] else sy) / 2 + dist
                         vx, vy = cx + d[0] * ext, cy + d[1] * ext
-                        if self.free(vx, vy, VIA_D / 2, ignore_pad=p) and self.stub_free((cx, cy), (vx, vy), 0.3, p):
+                        if (self.free(vx, vy, VIA_D / 2, ignore_pad=p) and self.stub_free((cx, cy), (vx, vy), 0.3, p)
+                                and self.seg_clear((cx, cy), (vx, vy), 0.3)):
                             self.via("GND", vx, vy)
                             self.seg("GND", (cx, cy), (vx, vy), min(0.3, min(sx, sy)))
                             grounded.add(pkey(p))
@@ -434,7 +587,7 @@ class Layout:
                     w = min(0.2, p.GetSize().x / 1e6, p.GetSize().y / 1e6)
                     saved = self.padlist
                     self.padlist = [e for e in saved if pkey(e[5]) != pkey(q)]
-                    ok = self.stub_free(c0, c1, w, p)
+                    ok = self.stub_free(c0, c1, w, p) and self.seg_clear(c0, c1, w)
                     self.padlist = saved
                     if ok:
                         self.seg("GND", c0, c1, w)
@@ -457,7 +610,8 @@ class Layout:
             for dist, d in ((dist, d) for dist in (0.55, 0.8, 1.1) for d in dirs):
                 ext = (sx if d[0] else sy) / 2 + dist
                 vx, vy = cx + d[0] * ext, cy + d[1] * ext
-                if self.free(vx, vy, VIA_D / 2, ignore_pad=p) and self.stub_free((cx, cy), (vx, vy), 0.3, p):
+                if (self.free(vx, vy, VIA_D / 2, ignore_pad=p) and self.stub_free((cx, cy), (vx, vy), 0.3, p)
+                        and self.seg_clear((cx, cy), (vx, vy), 0.3)):
                     self.via("GND", vx, vy)
                     self.seg("GND", (cx, cy), (vx, vy), min(0.3, min(sx, sy)))
                     break
@@ -508,8 +662,13 @@ class Layout:
         ses_keep = os.path.join(self.proj, self.name + ".ses")
         with tempfile.TemporaryDirectory() as tmp:
             dsn, ses = os.path.join(tmp, "a.dsn"), os.path.join(tmp, "a.ses")
-            b = pcbnew.LoadBoard(self.pcb)
-            pcbnew.ExportSpecctraDSN(b, dsn)
+            # Export in a fresh process: this one still holds the project as it was before
+            # configure_project() wrote the net classes, and would hand the router every net at the
+            # default width.
+            subprocess.run([sys.executable, "-c",
+                            "import sys, wx; a = wx.App(False); import pcbnew; "
+                            "pcbnew.ExportSpecctraDSN(pcbnew.LoadBoard(sys.argv[1]), sys.argv[2])", self.pcb, dsn],
+                           check=True, capture_output=True)
             txt = open(dsn).read()
             for layer in ("F.Cu", "In2.Cu"):
                 txt = re.sub(r"\(layer %s\s*\(type signal\)" % re.escape(layer), "(layer %s (type power)" % layer, txt)
@@ -541,12 +700,14 @@ class Layout:
             if t.Type() != pcbnew.PCB_VIA_T and t.GetWidth() < mm(0.15):
                 t.SetWidth(mm(0.15))                # the router necks below the minimum at some pads
             kept.append(t)
-        self.tracks, self.vias = [], []
+        self.tracks, self.vias, self.inner = [], [], set()
         for t in kept:
             if t.Type() == pcbnew.PCB_VIA_T:
                 self.vias.append((t.GetNetname(), *xy(t.GetPosition()), t.GetWidth(pcbnew.F_Cu) / 1e6))
             else:
                 self.tracks.append((t.GetNetname(), xy(t.GetStart()), xy(t.GetEnd()), t.GetWidth() / 1e6))
+                if t.GetLayer() != pcbnew.B_Cu:
+                    self.inner.add((xy(t.GetStart()), xy(t.GetEnd())))
         redraw()
         return self.ground_vias()
 

@@ -105,6 +105,25 @@ for y in (CUT1, CUT2):                     # V-cut lines across the whole panel
     t.SetLayer(pcbnew.User_1)
     L.board.Add(t)
     L.no_via.append((0, y - 1.2, W, y + 1.2))
+    # JLCPCB wants copper 0.4 mm back from a V-cut: keep pours, tracks and vias 0.5 mm off the line on
+    # every copper layer, so each strip keeps its own ground and the blade cuts only laminate
+    k = pcbnew.ZONE(L.board)
+    k.SetIsRuleArea(True)
+    k.SetDoNotAllowZoneFills(True)
+    k.SetDoNotAllowTracks(True)
+    k.SetDoNotAllowVias(True)
+    k.SetDoNotAllowPads(False)
+    k.SetDoNotAllowFootprints(False)
+    ls = pcbnew.LSET()
+    for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+        ls.AddLayer(layer)
+    k.SetLayerSet(ls)
+    k.SetZoneName(f"V-cut at y = {y:g} mm")
+    ol = k.Outline()
+    ol.NewOutline()
+    for kx, ky in ((-1, y - 0.5), (W + 1, y - 0.5), (W + 1, y + 0.5), (-1, y + 0.5)):
+        ol.Append(mm(kx), mm(ky))
+    L.board.Add(k)
 print("ground pads left to the pour:", L.ground_vias())
 if "--no-route" in sys.argv:
     L.save()

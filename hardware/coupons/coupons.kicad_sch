@@ -2207,7 +2207,7 @@
 		)
 		(uuid "1f9c9243-bac0-59fa-bf06-eed2f261f700")
 	)
-	(text "Address 4, so it can share the array board's bus through J6 there.\nSame pin order as that header: 1 +3V3, 2 GND, 3 SI, 4 CLK, 5 LE.\nUsed to build the 512-state lookup table at 2.45 GHz."
+	(text "Address 4, so it can share the array board's bus through J6 there.\nSame pin order as that header (a straight cable): 1 +3V3, 2 GND, 3 SI, 4 CLK, 5 LE.\nUsed to build the 512-state lookup table at 2.45 GHz."
 		(exclude_from_sim no)
 		(at 30.48 193.04 0)
 		(effects
@@ -2216,7 +2216,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9b17e465-7035-5cb8-951f-652bb8d1dddd")
+		(uuid "02ccede2-78ef-51df-99a7-b50766eb67b7")
 	)
 	(rectangle
 		(start 157.48 25.4)

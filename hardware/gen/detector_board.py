@@ -112,7 +112,7 @@ s.wire((ex, ey), (ex - 2.54, ey), (ex - 2.54, YB))
 s.hbus(YB, [c5[0], s.pin("U2", 1)], extra=[DROP, ex - 2.54])
 s.wire((DROP, YA), (DROP, YB))
 c6 = hang("C6", "1u", 167.64, YB, "+3V3!")
-c7 = hang("C7", "10u", 177.8, YB, "+3V3!", C0805)
+c7 = hang("C7", "1u", 177.8, YB, "+3V3!")
 DROP2 = 185.42
 R("R3", "1k", 195.58, YB + 3.81, "+3V3!", "LED_PWR!")
 s.part("D1", "Device:LED", "RED", 195.58, YB + 11.43, {2: "LED_PWR!", 1: "GND"}, 90, "LED_SMD:LED_0603_1608Metric")
@@ -184,13 +184,13 @@ s.label("SWDIO", UX + 22.86, dy)
 cx, cy = s.pin("U3", 37)
 s.wire((cx, cy), (UX + 66.04, cy), (UX + 66.04, s.pin("J2", 2)[1]), s.pin("J2", 2))
 s.label("SWCLK", UX + 22.86, cy)
-R("R5", "330", 116.84, 312.42, "LED_STAT", "LED_STAT_A!")
+R("R5", "100", 116.84, 312.42, "LED_STAT", "LED_STAT_A!")
 s.part("D2", "Device:LED", "WHITE", 116.84, 320.04, {2: "LED_STAT_A!", 1: "GND"}, 90, "LED_SMD:LED_0603_1608Metric")
 s.text("PA1 (ADC_IN1) reads detector power and PA2 (ADC_IN2) the AD8318 temperature output.\n"
        "PA3 high powers the LNA down, for reading the detector floor.", 30.48, 330.2)
 
 # ================================================================ receive chain
-section("Receive chain: patch, band-pass filter, LNA, AD8318 log detector", 241.3, 25.4, 487.68, 162.56)
+section("Receive chain: patch, band-pass filter, LNA, band-pass filter, AD8318 log detector", 241.3, 25.4, 502.92, 165.1)
 y0 = 101.6
 s.part("AE1", "phased_array:PATCH", "RX patch", 251.46, y0 - 5.08, {1: "ANT!", 2: "GND"}, mirror=True,
        fields_at=(252.73, y0 - 12.7))
@@ -204,10 +204,12 @@ C("C18", "100p", 304.8, y0, "BPF_OUT!", "LNA_IN!", 90)
 s.part("U4", "phased_array:TRF37D73", "TRF37D73", 322.58, y0 + 2.54,
        {2: "LNA_IN!", 7: "LNA_OUT!", 5: "LNA_PD!", 1: "+3V3_LNA", 9: "GND"}, fields={"LCSC": "C2151367"})
 s.part("L1", "Device:L", "18n", 337.82, y0 - 3.81, {1: "+3V3_LNA", 2: "LNA_OUT!"}, 0, "Inductor_SMD:L_0402_1005Metric")
-C("C19", "100p", 345.44, y0, "LNA_OUT!", "DET_IN!", 90)
-R("R8", "52.3", 355.6, y0 + 3.81, "DET_IN!", "GND")
-C("C20", "1n", 363.22, y0, "DET_IN!", "DET_INHI!", 90)
-DX, DY = 391.16, y0 + 5.08
+C("C19", "100p", 345.44, y0, "LNA_OUT!", "BPF2_IN!", 90)
+s.part("FL2", "phased_array:SLFB18_2G45", "SLFB18-2R450G-07TF", 358.14, y0, {4: "BPF2_IN!", 2: "DET_IN!", 1: "GND"},
+       fields={"LCSC": "C96751"}, fields_at=(355.6, y0 - 7.62))
+R("R8", "52.3", 370.84, y0 + 3.81, "DET_IN!", "GND")
+C("C20", "1n", 378.46, y0, "DET_IN!", "DET_INHI!", 90)
+DX, DY = 406.4, y0 + 5.08
 s.part("U5", "phased_array:AD8318", "AD8318ACPZ", DX, DY, {
     14: "DET_INHI!", 15: "DET_INLO!", 6: "DET_VOUT!", 7: "DET_VOUT!", 13: "DET_TEMP_RAW!", 5: "DET_CLPF!",
     10: "DET_TADJ!", 3: "+5V_A!", 16: "+5V_A!", 9: "+5V_A!", 1: "GND!", 8: "GND!"},
@@ -219,7 +221,8 @@ s.wire(s.pin("R7", 1), (271.78, y0 - 20.32), s.pin("J3", 1))
 s.wire(s.pin("FL1", 2), s.pin("C18", 1))
 s.wire(s.pin("C18", 2), s.pin("U4", 2))
 s.hbus(y0, [s.pin("U4", 7), s.pin("L1", 2), s.pin("C19", 1)])
-s.hbus(y0, [s.pin("C19", 2), s.pin("R8", 1), s.pin("C20", 1)])
+s.wire(s.pin("C19", 2), s.pin("FL2", 4))
+s.hbus(y0, [s.pin("FL2", 2), s.pin("R8", 1), s.pin("C20", 1)])
 s.wire(s.pin("C20", 2), s.pin("U5", 14))
 s.label("ANT", 252.73, y0)
 s.label("RF_EXT", 271.78, y0 - 17.78, 90)
@@ -256,11 +259,13 @@ C("C26", "100n", ox + 60.96, oy + 3.81, "DET_ADC!", "GND")
 s.wire((ox, oy), s.pin("R9", 1))
 s.hbus(oy, [s.pin("R9", 2), s.pin("C26", 1)], extra=[ox + 66.04])
 s.label("DET_ADC", ox + 66.04, oy)
-s.text("R6 fitted: the patch feeds the chain. Move it to R7 to inject a known signal at J3.\n"
+s.text("R6 fitted: the patch feeds the chain. Move it to R7 to inject a known signal at J3: -10 dBm at most,\n"
+       "because the LNA can drive the AD8318 past its +12 dBm rating.\n"
+       "FL2 keeps the LNA's wideband noise (1 MHz to 6 GHz) out of the detector, which is just as wide.\n"
        "C22/C23 at VPSI, C24/C25 at VPSO. VOUT tied to VSET: measurement mode, about -24.4 mV/dB.\n"
        "R11 = 499 ohm is the temperature compensation value the datasheet gives for 2.2 GHz.\n"
-       "Line-up at the beam peak: about -47 dBm at the patch, -2 dB filter, +19.5 dB LNA,\n"
-       "about -30 dBm at the AD8318.", 246.38, 157.48)
+       "Line-up at the beam peak: about -48 dBm at the patch, -1.8 dB filter, +19.5 dB LNA, -1.8 dB filter,\n"
+       "about -32 dBm at the AD8318.", 246.38, 152.4)
 
 if __name__ == "__main__":
     print("wrote", os.path.normpath(s.write(OUT)), len(s.parts), "parts")
