@@ -390,6 +390,7 @@ Within each section, parts are joined by wires, and power and ground use power s
 - `python3 hardware/gen/array_board.py` (or `detector_board.py`, `coupons.py`) regenerates a schematic
 - `python3 hardware/gen/check.py array_board` exports the netlist with `kicad-cli` and checks that every net in the board file is exactly one KiCad net, with nothing else joined to it
 - `python3 hardware/gen/bom.py` writes the BOMs and prints the cost summary
+- `python3 hardware/gen/fab.py` writes the files JLCPCB needs and checks today's stock (see Ordering files)
 - `python3 hardware/gen/gen_symbols.py` rebuilds `hardware/lib/phased_array.kicad_sym` (PE44820, AD8318, TRF37D73, the two filters, the printed line)
 
 All three schematics pass the netlist comparison with no mismatches and KiCad's ERC with no violations.
@@ -407,15 +408,15 @@ Design points worth knowing:
 - The stepper's supply bead (FB2) is a 2 A part (BLM18PG121SN1D). The other beads are 200 mA parts and carry at most 145 mA.
 - The Wilkinson coupon is the full 1:4 divider with five SMAs.
 
-**Cost.** For two array boards, two detector boards and two coupon sets, from the JLCPCB database snapshot of 2026-11-24 (PE44820 from jlcpcb.com on 2026-12-12):
+**Cost.** For two array boards, two detector boards and two coupon sets, at JLCPCB's prices on 2026-12-14 (`fab.py`, below):
 
 | Item | Cost |
 |---|---|
-| Parts | $287 |
+| Parts | $303 |
 | Extended-part fees, $3 per part type per order | $84 as one order, $117 as three |
 | PCBs, assembly setup, through-hole soldering, shipping | not quoted |
 
-Ten PE44820s are $194 of the parts total. With fabrication and shipping the order is likely $500 to $600, well above the earlier $350 estimate. This is not a quote.
+Ten PE44820s are $214 of the parts total (the part went from $19.40 to $21.37 in two days). JLCPCB also charges for a minimum quantity of some small parts, which this total leaves out. With fabrication and shipping the order is likely $500 to $650, well above the earlier $350 estimate. This is not a quote. `bom.py`'s own summary uses the older database snapshot for everything but the PE44820, and comes to $307.
 
 ## Layout
 
@@ -505,6 +506,40 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 - **SMAs:** the vertical through-hole BAT Wireless BWSMA-KE-Z001 (C496549, $0.40, 139k in stock). JLCPCB's edge-launch SMAs cost $7–9.
 - **Detector band-pass filter:** the Sunlord SLFB18-2R450G-07TF, because Murata's datasheet for its part has no package drawing.
 
+## Ordering files
+
+`python3 hardware/gen/fab.py` prepares an order. For each board it runs KiCad's DRC with the schematic comparison and stops if the board isn't clean. It then writes three files into `hardware/fab/<board>/`:
+
+| File | Contents |
+|---|---|
+| `<board>_gerbers.zip` | Gerbers for the four copper layers, both masks, pastes and silkscreens, and the outline, plus Excellon drill files for plated and unplated holes. The settings are the ones in JLCPCB's KiCad guide: Protel file extensions, solder mask subtracted from the silkscreen, zones checked, drills in millimetres with decimal format and an absolute origin. |
+| `<board>_bom.csv` | Comment, Designator, Footprint, LCSC Part #. Parts marked do-not-fit (R25, R7) are left out. |
+| `<board>_cpl.csv` | Designator, Mid X, Mid Y, Layer, Rotation for every fitted part. |
+
+It checks its own output: the Gerber set is complete, the number of drill hits equals the board's vias plus pad holes, and the BOM and the placement file list exactly the same parts.
+
+**Stock.** It then looks up every part number in JLCPCB's parts search and writes `hardware/fab/stock.csv`: stock, library type and price against the quantity needed (two of each board by default; `--qty N` changes it). On 2026-12-14 every part was in stock at three times the need or more. The tightest are the AD8318 (179 in stock for 2), the Johanson filter (183 for 4), the ADF4351 (199 for 2) and the PE44820 (298 for 10). Run it again on the day of the order: `python3 hardware/gen/fab.py --stock-only`.
+
+**Two things to check on JLCPCB's site before confirming an order:**
+
+- **Gerber viewer:** the outline is closed, the patches are on the top layer and everything else on the bottom, and, on the coupon panel, the two V-cut lines show in the outline layer.
+- **Parts placement preview:** pin 1 of every chip, and the direction of the LEDs, the USB protection chip, the regulators, the oscillator and the USB-C connector. JLCPCB's library holds some packages at a different zero rotation from KiCad's footprints. The placement file corrects for that with the table from the Fabrication Toolkit plugin that JLCPCB's KiCad guide recommends (`ROTATION` in `fab.py`: LQFP, TSSOP, SOT-23, QFN and the push button). That table is community-maintained, every part here is on the bottom side, and nothing has been uploaded to test it, so treat the rotations as a starting point. If one is wrong in the preview, fix it there and add it to `ROTATION`.
+
+**Order settings these boards assume:**
+
+| Setting | Value |
+|---|---|
+| Layers, thickness | 4, 1.6 mm |
+| Impedance control, stackup | Yes, JLC04161H-7628 |
+| Copper | 1 oz outer, 0.5 oz inner |
+| Smallest via | 0.25 mm hole, 0.45 mm pad. Check that the "min via hole size" option on the order form covers it; a smaller hole can cost more. |
+| Via covering | Tented |
+| Assembly side | Bottom (every part is on the back) |
+| Confirm parts placement | Yes |
+| Coupon panel | "Panel by customer", V-cut; the cut lines are the two horizontal lines across the outline layer at 20 and 49 mm from the top edge |
+
+Not decided here: surface finish (ENIG is flatter for the 0.5 mm pitch chips, HASL is cheaper), board colour, quantities, and whether JLCPCB hand-solders the through-hole parts (SMAs, JST headers, pin headers) or you do. The script does not upload or order anything.
+
 ## Design review (2026-12-14)
 
 A pin-by-pin check of the three schematics against the data sheets, and a check of the layouts against JLCPCB's published limits, found the following. All of it is fixed in the files here unless it says otherwise.
@@ -557,7 +592,8 @@ The ADF4351's reference input is now 1.7 mm long (it was 8.5 mm), straight from 
   - **ADF4351 output level.** Whether the programmed +5 dBm is per pin or across the differential pair is ambiguous in the data sheet (see Loss budget). If it is differential, everything downstream is 3 dB lower. Measure at J4 on the first board.
   - **Board flatness.** The front copper is only the patches while the back is a full pour, so the 250 mm array board may bow slightly. Adding front copper around the patches would change the antenna, so it is left alone.
   - **USB inrush.** About 32 µF (array) and 21 µF (detector) sit on VBUS; the USB 2.0 limit is 10 µF. Hosts rarely enforce it.
-- A 3D check of connector clearances against the motor mount and cables, and a JLCPCB quote
+- A 3D check of connector clearances against the motor mount and cables
+- A JLCPCB quote. The order files are in `hardware/fab/`; the placement rotations need checking in JLCPCB's preview (see Ordering files)
 
 ## Repo layout
 
@@ -567,6 +603,8 @@ The ADF4351's reference input is now 1.7 mm long (it was 8.5 mm), straight from 
 - `scripts/pll_loop.py` — ADF4351 loop filter check: crossover, phase margin, settling, spurs; writes `docs/pll/loop_filter.png`
 - `sim/ltspice/adf4351_loop_filter.cir` — LTspice AC check of the loop filter impedance
 - `hardware/` — KiCad projects, BOMs and the generator scripts in `hardware/gen/`
+- `hardware/gen/fab.py` — writes the JLCPCB order files and checks live stock
+- `hardware/fab/` — the order files for each board (Gerber zip, BOM, placement file) and the dated stock check
 - `hardware/lib/` — the project's symbols, footprints (`phased_array.pretty`) and 3D models (`phased_array.3dshapes`)
 - `firmware/` — STM32 firmware for both boards: build, programming and the USB command protocol are in `firmware/README.md`
 - `pc/` — Python measurement software: board control, pattern cuts, beam tracking, REV calibration, phase table, plots against the model (`pc/README.md`)

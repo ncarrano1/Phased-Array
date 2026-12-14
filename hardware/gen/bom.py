@@ -40,7 +40,7 @@ GENERIC = {
     ("Power_Protection:USBLC6-2SC6", "USBLC6-2SC6"): "C7519",
 }
 # Parts confirmed on jlcpcb.com but missing from the local snapshot: (mfr part, price, stock, date checked)
-LIVE = {"C6250847": ("PE44820B-X", 19.3993, 98, "2026-12-12")}
+LIVE = {"C6250847": ("PE44820B-X", 21.371, 298, "2026-12-14")}
 
 
 def lookup(db, lcsc):
