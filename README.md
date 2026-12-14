@@ -81,14 +81,17 @@ JLCPCB **JLC04161H-7628**, 1.6 mm, 1 oz outer and 0.5 oz inner copper. It is als
 
 The 3313 and 1080 stackups were rejected because their thinner prepreg makes a 70.7 Ω line narrower than JLCPCB's 0.09 mm minimum trace.
 
-Line widths on L4 over L3, from `scripts/rf_budget.py` (closed-form, no solder mask):
+Line widths on L4 over L3, checked three ways:
 
-| Line | Width | εeff | Quarter wave | Loss |
+| Line | Closed-form (`scripts/rf_budget.py`) | ADS LineCalc, 2.41 GHz | JLCPCB calculator | Board |
 |---|---|---|---|---|
-| 50 Ω | 0.36 mm | 3.33 | 16.8 mm | 1.5 dB per 100 mm |
-| 70.7 Ω | 0.17 mm | 3.17 | 17.2 mm | 1.9 dB per 100 mm |
+| 50 Ω | 0.36 mm | 0.372 mm, εeff 3.19, λ/4 17.41 mm | 0.3586 mm | 0.36 mm |
+| 70.7 Ω | 0.17 mm | 0.182 mm, εeff 2.97, λ/4 18.05 mm | 0.1638 mm | 0.17 mm |
 
-Solder mask lowers the impedance by 1 to 2 Ω. Confirm the final widths in ADS LineCalc and JLCPCB's impedance calculator.
+- **Closed-form:** thin copper, no solder mask. Loss is about 1.5 dB per 100 mm at 50 Ω and 1.9 dB per 100 mm at 70.7 Ω.
+- **LineCalc:** includes the 35 µm copper thickness but not the mask ([50 Ω](docs/ads/linecalc_50ohm.png), [70.7 Ω](docs/ads/linecalc_70ohm.png)). Thick copper on a 0.21 mm dielectric lowers εeff, so the quarter waves are longer than the closed-form 16.8 and 17.2 mm (those were at 2.45 GHz).
+- **JLCPCB:** JLC04161H-7628, L4 referenced to L3, single-ended non-coplanar, with solder mask ([screenshot](docs/ads/jlcpcb_impedance_7628.webp)). JLCPCB builds to this calculator.
+- **Board:** all three agree within 0.02 mm, which is inside etch tolerance, so the board keeps 0.36 and 0.17 mm. The arm length comes from the Momentum simulation of the divider.
 
 Patch starting point for HFSS, with the patch on L1 and ground on L3:
 
@@ -427,5 +430,6 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 - `docs/schematics/` — schematic PDFs
 - `docs/layout/` — copper plots and 3D renders of each board
 - `docs/hfss_patch_guide.md` — step-by-step HFSS guide for the patch: model, tuning, tolerance sweep, pattern export
+- `docs/ads_wilkinson_guide.md` — step-by-step ADS guide for the Wilkinson stage: LineCalc, circuit model, Momentum, targets
 
 Run either from the repo root, for example `python3 scripts/rf_budget.py`.
