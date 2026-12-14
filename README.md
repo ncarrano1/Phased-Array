@@ -247,6 +247,32 @@ Frequency of the S11 minimum (GHz). ✗ means the −10 dB band misses the 2.400
 **Measurement frequency:** 2.410 GHz at nominal FR-4. The real board will differ. The first bench step is to measure one patch's S11 with the VNA (a detector-board patch through its SMA is easiest) and set `freq_mhz` in `pc/config.json` to the match. The coupon's phase table is built at that same frequency.
 
 
+## Wilkinson divider (ADS)
+
+One stage of the divider, in Keysight ADS 2027 on the L4-over-L3 microstrip (0.2104 mm 7628 prepreg, εr 4.4, tan δ 0.02, 35 µm copper). The steps are in [docs/ads_wilkinson_guide.md](docs/ads_wilkinson_guide.md).
+
+### Circuit model
+
+`MTEE_ADS` junction, two `MLIN` 70.7 Ω arms (0.17 mm) of length Larm, a 100 Ω resistor across the arm ends, 50 Ω (0.36 mm) lines to the three ports. [`sim/ads/build_wilk_circuit.py`](sim/ads/build_wilk_circuit.py) builds the schematic from the ADS Python console and checks every connection.
+
+![Circuit model schematic](docs/ads/circuit_schematic.webp)
+
+Larm tuned to put the S11 minimum at 2.41 GHz: **Larm = 18.02 mm**.
+
+![Circuit model results](docs/ads/circuit_results.webp)
+
+| At 2.41 GHz | Result | Target |
+|---|---|---|
+| S11 | −34.9 dB | below −20 dB |
+| S22 (= S33 by symmetry) | −39.6 dB | below −20 dB |
+| Isolation S32 | −32.3 dB | below −20 dB |
+| S21, S31 | −3.318 dB each, 0.32 dB below an ideal split | equal within 0.1 dB |
+| Output phase difference | 0° | within 1° |
+
+S11 and S32 stay below −25 dB across the whole 2.2–2.6 GHz sweep, and S21 varies by only 0.04 dB over it, so the stage is far wider than the patch's 2.38–2.44 GHz band.
+
+This model ignores the coupling between the two arms (1.33 mm apart), the mitred corners and the resistor pads. Momentum, next, sets the layout's arm length; the circuit result predicts an arm height of about Lv = Larm − 0.5 ≈ 17.5 mm, against the board's placeholder of 16.45 mm.
+
 ## Loss budget
 
 From the synthesizer pin to one antenna port, without the attenuator:
@@ -410,7 +436,7 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 ## Open items
 
 - Return loss of the PE44820 at 2.45 GHz, to be measured on the coupon
-- Wilkinson divider design in ADS
+- Wilkinson stage in ADS Momentum (circuit model done: Larm 18.02 mm)
 - Loop filter values are calculated (50 kHz, 50°), not yet checked in ADIsimPLL
 - Divider arm geometry in the layout is a placeholder until the ADS design is done
 - The embedded element pattern of a patch inside the four-element array (the student licence's mesh limit allows only the single patch so far)
@@ -431,5 +457,7 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 - `docs/layout/` — copper plots and 3D renders of each board
 - `docs/hfss_patch_guide.md` — step-by-step HFSS guide for the patch: model, tuning, tolerance sweep, pattern export
 - `docs/ads_wilkinson_guide.md` — step-by-step ADS guide for the Wilkinson stage: LineCalc, circuit model, Momentum, targets
+- `docs/ads/` — ADS screenshots and native Data Display plots
+- `sim/ads/build_wilk_circuit.py` — builds the Wilkinson circuit model in the ADS Python console
 
 Run either from the repo root, for example `python3 scripts/rf_budget.py`.

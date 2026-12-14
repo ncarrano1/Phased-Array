@@ -55,8 +55,8 @@ One stage as it is on the board now, viewed from the copper side, with the junct
 
 ## Part 1: workspace
 
-1. Start ADS. In the main window, **File > New > Workspace**. Name it `wilkinson_2g41_wrk` and keep it in the repo, for example `sim/ads/`, through the Parallels shared folder. Click **Next**.
-2. Keep the default library. On the technology page choose **Standard ADS Layers** with **millimeter** units and a resolution of **0.0001 mm**. Click **Finish**.
+1. Start ADS. In the main window, **File > New > Workspace**. Name it `wilkinson_2g41` (ADS adds `_wrk`). Put it on the VM's own disk, for example `C:\Users\<you>\ADS\`, not in the repo through the Parallels shared folder: ADS's OpenAccess database locks files and can fail on a network share, which showed up as a "duplicate reference … ads_standard_layers" error when choosing the technology. Copy the results and plots into the repo afterwards. Click **Next**.
+2. Keep the default library. On the technology page choose **Standard ADS Layers, 0.0001 millimeter layout resolution**. Click **Finish**. If ADS doesn't ask here, it asks the first time you place an MSUB or open a layout; choose the same thing there, once.
 3. The main window now shows the workspace tree. Everything below goes into this workspace.
 
 ## Part 2: line widths in LineCalc
@@ -88,6 +88,8 @@ One stage as it is on the board now, viewed from the copper side, with the junct
 
 This is a fast schematic model to find roughly the right arm length before the EM simulation.
 
+**Shortcut:** [`sim/ads/build_wilk_circuit.py`](../sim/ads/build_wilk_circuit.py) builds this whole schematic as cell `wilk_circuit_py`, with every wire placed by ADS's own DesignBuilder, and prints OK or FAIL for each connection. In ADS open **Tools > Python Console** and run `%run "\\Mac\Home\projects\Phased-Array\sim\ads\build_wilk_circuit.py"`. Then enable tuning on Larm (step 6) and go to Part 4. The steps below build the same thing by hand.
+
 1. **File > New > Schematic.** Name the cell `wilk_circuit`.
 2. **Variables:** from the **Data Items** palette (the drop-down above the palette on the left), place a **VAR** block. Double-click it and add:
 
@@ -118,7 +120,8 @@ This model ignores the mitred corners and the resistor pads. It gets Larm close;
 2. **Plot the targets.** In the Data Display, choose **Rectangular Plot** from the palette, click in the page, and add traces. Type each equation with **Advanced...** if it isn't in the list:
    - `dB(S(1,1))`, `dB(S(2,2))`, `dB(S(3,2))` on one plot: match and isolation.
    - `dB(S(2,1))`, `dB(S(3,1))` on a second plot: split.
-   - `phase(S(2,1)) - phase(S(3,1))` on a third: phase balance. By symmetry this is 0 in the circuit model; it matters in Momentum.
+   - `phase(S(2,1)/S(3,1))` on a third: phase balance in degrees. Use the ratio rather than subtracting two phases, which can wrap by 360°. By symmetry this is 0 in the circuit model; it matters in Momentum.
+   - **Sanity check before tuning:** S21 and S31 should both be near −3.1 dB. If one output is far below −3 dB, that arm isn't connected: an unconnected arm acts as an open quarter-wave stub, shorting its output, and the result is S11 ≈ −6 dB, S21 ≈ −3.5 dB and the other output near −45 dB.
 3. **Markers:** **Marker > New**, then click a trace. Drag the marker to 2.41 GHz, or double-click it and type the frequency.
 4. **Tune:** **Simulate > Tuning**. A slider appears for Larm. Move it until the S11 and isolation dips centre on 2.41 GHz. Click **Update Schematic** to keep the value.
 
