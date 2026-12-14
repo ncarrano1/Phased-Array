@@ -119,6 +119,6 @@ The boards don't exist yet. The images build with no warnings. A host-side test 
 Still to confirm on the bench:
 
 - **USB:** enumeration on macOS. The boards appear as `/dev/cu.usbmodem*`, with no driver needed.
-- **Synthesizer:** lock at 2450 MHz with the loop filter as built. Read `LOCK?`, and look at the spectrum through the coupon or test SMA with the VNA.
+- **Synthesizer:** lock at 2410 MHz, the measurement frequency, which is fractional-N (N = 96.4), and at 2450 MHz, which is integer-N. The loop filter is checked for both in `scripts/pll_loop.py`. Read `LOCK?`, and look at the spectrum through the coupon or test SMA with the VNA.
 - **Stepper:** motor direction and the home sensor polarity.
 - **Detector:** ADC readings against a known input level, which is the detector calibration.

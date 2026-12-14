@@ -338,6 +338,30 @@ The AD8318 holds ±1 dB down to −60 dBm. With about −48 dBm at the beam peak
 
 The detector is broadband, so it also sees Wi-Fi and Bluetooth. Firmware should take the median of many samples per point, and the 2.4 GHz Wi-Fi at the test site should be off during a run.
 
+## Synthesizer loop filter
+
+The ADF4351's loop filter is the data sheet's third-order passive filter: C35 1.8 nF at the charge pump, R15 330 Ω with C36 27 nF to ground, then R16 1.3 kΩ into C37 390 pF at VTUNE. The capacitors are C0G (±5 %) and the resistors ±1 %. It was designed for 50 kHz and 50° at a charge-pump current of 2.5 mA, KV = 40 MHz/V and a 25 MHz phase detector.
+
+[`scripts/pll_loop.py`](scripts/pll_loop.py) checks it. An LTspice AC run of the filter ([`sim/ltspice/adf4351_loop_filter.cir`](sim/ltspice/adf4351_loop_filter.cir)) agrees with the script's filter impedance to within 0.003 dB and 0.01° from 1 kHz to 25 MHz.
+
+![ADF4351 loop analysis](docs/pll/loop_filter.png)
+
+| | 2410 MHz (fractional-N, N = 96.4) | 2450 MHz (integer-N, N = 98) |
+|---|---|---|
+| Crossover | 51.2 kHz | 50.5 kHz |
+| Phase margin | 49.6° | 49.6° |
+| Closed-loop −3 dB bandwidth | 90 kHz | 89 kHz |
+| Closed-loop peaking | 2.6 dB | 2.6 dB |
+| Settling after a frequency step, to 0.1 % / 0.01 % | 33 / 38 µs | 32 / 42 µs |
+
+- **Verified from the data sheet (Rev. A):** KV 40 MHz/V typical; 2.50 mA for charge-pump code 0111 with RSET = 5.1 kΩ (Figure 26); for fractional-N, a 6 ns antibacklash pulse, charge cancellation off and 40-cycle lock detect. The firmware already programs those settings at 2410 MHz (INT 96, FRAC 10, MOD 25).
+- **KV is the main unknown:** the data sheet gives only a typical value. From half to 1.5 times it, the crossover moves from 29 to 72 kHz and the phase margin stays between 46° and 50°. Component tolerances (C0G 5 %, resistors 1 %, charge pump 5 %) move it 48.6–53.9 kHz and 47.9–51.3° (5000 trials).
+- **Stability:** the closed-loop poles are at −505 kHz, −74 kHz and −44 ± j15 kHz, all in the left half-plane.
+- **Spurs:** at 2410 MHz the fractional part is 10/25 = 2/5, so fractional spurs fall at multiples of 5 MHz, the integer-boundary spur at 10 MHz (from 2400 MHz) and the reference spur at 25 MHz. The loop attenuates disturbances at those offsets by 89, 107 and 131 dB relative to in-band.
+- **Phase noise:** about −104 dBc/Hz at 10 kHz offset in-band, from the data sheet's normalized floor (−220 dBc/Hz) and 1/f figure (−116 dBc/Hz). One synthesizer feeds all four channels and the detector measures power, so neither phase noise nor these spurs enter the measurement.
+- **Lock:** after each frequency change the ADF4351 spends 80 µs selecting its VCO band (10 × the band select divider of 200, at 25 MHz), then the loop settles in about 40 µs. The PC sets the frequency once per run.
+- **Result:** the filter values stand. Nothing on the board changes.
+
 ## Schematics and BOM
 
 | Board | Schematic | PDF | BOM |
@@ -460,7 +484,6 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 ## Open items
 
 - Return loss of the PE44820 at 2.45 GHz, to be measured on the coupon
-- Loop filter values are calculated (50 kHz, 50°), not yet checked in ADIsimPLL
 - The embedded element pattern of a patch inside the four-element array (the student licence's mesh limit allows only the single patch so far)
 - Hand review of the autorouted nets, especially the synthesizer's decoupling and reference, and +3V3 tracks the router ran under patches 2, 3 and 4 (on B.Cu, shielded from the patches by the solid In2.Cu ground, but tidier kept out from under them)
 - Silkscreen: reference text overlaps in dense areas
@@ -471,6 +494,8 @@ Patches, net ties, test pads and mounting holes are copper or holes, not parts, 
 - `docs/` — diagrams
 - `scripts/block_diagram.py` — regenerates the block diagram
 - `scripts/rf_budget.py` — line widths, patch starting dimensions and the loss budget
+- `scripts/pll_loop.py` — ADF4351 loop filter check: crossover, phase margin, settling, spurs; writes `docs/pll/loop_filter.png`
+- `sim/ltspice/adf4351_loop_filter.cir` — LTspice AC check of the loop filter impedance
 - `hardware/` — KiCad projects, BOMs and the generator scripts in `hardware/gen/`
 - `hardware/lib/` — the project's symbols, footprints (`phased_array.pretty`) and 3D models (`phased_array.3dshapes`)
 - `firmware/` — STM32 firmware for both boards: build, programming and the USB command protocol are in `firmware/README.md`

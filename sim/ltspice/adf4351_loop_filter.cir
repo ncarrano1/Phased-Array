@@ -1,0 +1,13 @@
+* ADF4351 loop filter on the array board: VTUNE per amp of AC charge-pump current, Z(f).
+* C35 = C1, R15 + C36 = R2 + C2, R16 + C37 = R3 + C3 (hardware/gen/array_board.py).
+* scripts/pll_loop.py uses the same Z(f); this run checks it (within 0.003 dB and 0.01 deg, 1 kHz-25 MHz).
+* Rdc gives the all-capacitor network a DC path for the operating point; it is negligible above 1 Hz.
+I1 0 cp AC 1
+Rdc cp 0 1T
+C1 cp 0 1.8n
+R2 cp lf 330
+C2 lf 0 27n
+R3 cp vt 1.3k
+C3 vt 0 390p
+.ac dec 100 1k 100Meg
+.end

@@ -11370,7 +11370,7 @@
 		)
 		(uuid "4c34b967-8afc-5d87-bef7-0bba4345e8d5")
 	)
-	(text "25 MHz PFD, integer N = 98.\nR13 and R14 hold the synthesizer off and its\noutput muted until firmware enables them."
+	(text "25 MHz PFD: N = 96.4 at 2410 MHz (fractional-N),\n98 at 2450 MHz (integer-N). Checked in scripts/pll_loop.py.\nR13 and R14 hold the synthesizer off and its\noutput muted until firmware enables them."
 		(exclude_from_sim no)
 		(at 205.74 269.24 0)
 		(effects
@@ -11379,7 +11379,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4f8f21fd-9564-52d5-93a5-7a62e9d38fb5")
+		(uuid "6b0ed1aa-11a3-55fb-a75f-719b4b561acc")
 	)
 	(rectangle
 		(start 223.52 25.4)

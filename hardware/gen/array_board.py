@@ -347,8 +347,8 @@ s.wire((cx, cy), (X5 + 25.4, cy), (X5 + 25.4, fy))
 s.hbus(fy, [s.pin("C35", 1), s.pin("R16", 2), s.pin("R15", 1)], extra=[X5 + 25.4])
 s.label("CP_OUT", X5 + 26.67, fy)
 s.text("Loop filter: 50 kHz, 50 deg, ICP 2.5 mA.\nC35-C37 are C0G.", X5 + 50.8, fy + 10.16)
-s.text("25 MHz PFD, integer N = 98.\nR13 and R14 hold the synthesizer off and its\n"
-       "output muted until firmware enables them.", 205.74, 269.24)
+s.text("25 MHz PFD: N = 96.4 at 2410 MHz (fractional-N),\n98 at 2450 MHz (integer-N). Checked in scripts/pll_loop.py.\n"
+       "R13 and R14 hold the synthesizer off and its\noutput muted until firmware enables them.", 205.74, 269.24)
 
 # ================================================================ RF chain to the divider
 section("Harmonic filters, 7 dB pad, test port", 223.52, 25.4, 403.86, 124.46)
