@@ -203,7 +203,7 @@ XR, XL, YT, YB = 178.8, 173.2, 85.2, 90.8     # where the pads end on each side
 for k, n in enumerate((1, 2, 3, 4)):
     vx = XR + 0.45 + 0.55 * k
     L.fix(NET(n), [U(n), (vx, U(n)[1])], 0.2)
-    L.fix_via(NET(n), vx, U(n)[1], 0.5, 0.25)
+    L.fix_via(NET(n), vx, U(n)[1], 0.5, 0.3)
 # VP (pin 6, charge pump supply): 100 nF at the pin, 10 pF behind it. The supply reaches the pin along
 # a narrow track below the two capacitors, since pin 4's track and CPout shut the pin in.
 a30, g30 = L.pin_cap("U5", 6, "C30", shift=-0.15)
@@ -250,9 +250,9 @@ FB3_IN = L.pads_of("FB3", RFV)[0]              # the bead's supply side: joined 
 p26, p25 = U(26), U(25)
 L.fix(NET(26), [p26, (p26[0], YT - 0.15), (p26[0] - 0.25, YT - 0.4), (p26[0] - 0.25, YT - 1.2),
                 (p26[0] - 0.65, YT - 1.6)], 0.2)
-L.fix_via(NET(26), p26[0] - 0.65, YT - 1.6, 0.5, 0.25)
+L.fix_via(NET(26), p26[0] - 0.65, YT - 1.6, 0.5, 0.3)
 L.fix(NET(25), [p25, (p25[0], YT - 0.15), (p25[0] - 0.7, YT - 0.85)], 0.2)
-L.fix_via(NET(25), p25[0] - 0.7, YT - 0.85, 0.5, 0.25)
+L.fix_via(NET(25), p25[0] - 0.7, YT - 0.85, 0.5, 0.3)
 # DVDD (pin 28): 100 nF at the pin, its via, then 10 pF; the supply runs up the left of the pair.
 a26, g26 = L.pin_cap("U5", 28, "C26", shift=-0.35, w=0.2)
 L.gnd_via("C26", g26[0], g26[1] - 0.83)
@@ -287,7 +287,7 @@ L.fix(RFV, [(xv, FB3_IN[1]), (xv, a27[1] - 2.45), (xl, a27[1] - 2.45)], 0.5, lay
 # MUXOUT (pin 30): out between the reference parts and the SDVDD capacitors to a via; test pad beyond
 p30 = U(30)
 L.fix(NET(30), [p30, (p30[0], YT - 0.25), (p30[0] + 0.45, YT - 0.7), (p30[0] + 0.45, YT - 1.5)], 0.2)
-L.fix_via(NET(30), p30[0] + 0.45, YT - 1.5, 0.5, 0.25)
+L.fix_via(NET(30), p30[0] + 0.45, YT - 1.5, 0.5, 0.3)
 P("TP1", 181.5, 83.6, 0)
 # SDVDD (pin 32): 100 nF at the pin and 10 pF beside it, toward the corner
 a28, _ = L.pin_cap("U5", 32, "C28", shift=0.3, w=0.2)
@@ -359,8 +359,8 @@ a51, _ = L.at("C51", VCO, r19[0] - 1.0, r18[1] - 1.0, "W")
 L.fix(VCO, [a51, (r19[0], a51[1])], 0.3)
 # That node is fed from the VVCO track above, across the A- line, by a short link on In1.Cu
 j1, j2 = (a21[0] - 0.78, YF), (r19[0] + 0.6, a51[1] + 0.12)
-L.fix_via(VCO, j1[0], j1[1], 0.5, 0.25)
-L.fix_via(VCO, j2[0], j2[1], 0.5, 0.25)
+L.fix_via(VCO, j1[0], j1[1], 0.5, 0.3)
+L.fix_via(VCO, j2[0], j2[1], 0.5, 0.3)
 L.fix(VCO, [(r19[0], j2[1]), j2], 0.3)
 L.fix(VCO, [j1, (r19[0] - 0.25, YF), (j2[0], YF + 0.85), j2], 0.3, layer=pcbnew.In1_Cu)
 L.check_placed()

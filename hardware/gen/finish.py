@@ -628,15 +628,15 @@ def main(name):
             cands = [(bb.GetLeft() + i * step, bb.GetTop() + j * step)
                      for i in range(int(bb.GetWidth() / step) + 1) for j in range(int(bb.GetHeight() / step) + 1)]
             cands.sort(key=lambda q: (q[0] - cx) ** 2 + (q[1] - cy) ** 2)
-            # the smallest via the rules allow (0.45 mm, 0.25 mm hole), fully inside the pour
+            # the smallest via the rules allow (0.5 mm, 0.3 mm hole), fully inside the pour
             for x, y in cands:
                 pt = pcbnew.VECTOR2I(int(x), int(y))
                 c = (pt.x / 1e6, pt.y / 1e6)
                 inside = all(polys.Contains(pcbnew.VECTOR2I(pt.x + dx, pt.y + dy), k)
-                             for dx, dy in ((0, 0), (250000, 0), (-250000, 0), (0, 250000), (0, -250000),
-                                            (180000, 180000), (-180000, 180000), (180000, -180000), (-180000, -180000)))
-                if inside and clear(c, c, "GND", None, pcbnew.B_Cu, 0.45) and clear(c, c, "GND", None, pcbnew.In1_Cu, 0.45):
-                    add_via(c, "GND", 0.45, 0.25)
+                             for dx, dy in ((0, 0), (280000, 0), (-280000, 0), (0, 280000), (0, -280000),
+                                            (200000, 200000), (-200000, 200000), (200000, -200000), (-200000, -200000)))
+                if inside and clear(c, c, "GND", None, pcbnew.B_Cu, 0.5) and clear(c, c, "GND", None, pcbnew.In1_Cu, 0.5):
+                    add_via(c, "GND", 0.5, 0.3)
                     stitched += 1
                     break
             else:

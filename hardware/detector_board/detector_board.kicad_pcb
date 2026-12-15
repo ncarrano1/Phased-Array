@@ -12481,7 +12481,7 @@
 	(gr_text "J3 IN: -10 dBm MAX"
 		(at 61 67 0)
 		(layer "B.SilkS")
-		(uuid "e6d9a438-fe53-4c26-812d-1da66a731ba0")
+		(uuid "ad942f2e-c3e2-451e-a723-3dda0c5269a0")
 		(effects
 			(font
 				(size 1 1)
@@ -12493,7 +12493,7 @@
 	(gr_text "2.4 GHz PHASED ARRAY\nDETECTOR BOARD  REV A"
 		(at 45 9 0)
 		(layer "B.SilkS")
-		(uuid "58492c28-964c-4a1a-9735-051a1ba4dbe9")
+		(uuid "82b730c4-87b3-45de-99b9-238b17fac1ba")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -12703,7 +12703,7 @@
 	(via
 		(at 81.5 55.5)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -12747,8 +12747,8 @@
 	)
 	(via
 		(at 29.1755 58.492734)
-		(size 0.45)
-		(drill 0.25)
+		(size 0.5)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "11e8ed22-3d65-4efa-8919-08fb5b516bba")
@@ -13026,7 +13026,7 @@
 	(via
 		(at 35.75 60.825)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -13278,7 +13278,7 @@
 	(via
 		(at 81.5 56.5)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -13575,7 +13575,7 @@
 	(via
 		(at 80.5 55.5)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -13589,14 +13589,6 @@
 		(locked yes)
 		(net "GND")
 		(uuid "5666e8cb-3cad-44db-9a59-ddf85c426a96")
-	)
-	(via
-		(at 43.841997 56.045931)
-		(size 0.45)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "57564039-1cb1-4a65-ab44-de14a7ebf301")
 	)
 	(via
 		(at 47.5 64.225)
@@ -13889,7 +13881,7 @@
 	(via
 		(at 80.5 56.5)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -13925,7 +13917,7 @@
 	(via
 		(at 40.825 60.25)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -13966,6 +13958,14 @@
 		(locked yes)
 		(net "GND")
 		(uuid "72f31c7c-4376-46b3-b766-485470e4b4c5")
+	)
+	(via
+		(at 43.841997 55.795931)
+		(size 0.5)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "732ccc02-f7ac-452b-b61b-67d8e08c2593")
 	)
 	(via
 		(at 86.5 58.5)
@@ -14699,7 +14699,7 @@
 	(via
 		(at 30 68)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -14771,7 +14771,7 @@
 	(via
 		(at 35.175 57.25)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -14834,7 +14834,7 @@
 	(via
 		(at 61.8 49.35)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -14852,7 +14852,7 @@
 	(via
 		(at 40.25 55.175)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -15104,7 +15104,7 @@
 	(via
 		(at 61.8 50.15)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")

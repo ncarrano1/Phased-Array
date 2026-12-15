@@ -6123,7 +6123,7 @@
 	(via
 		(at 41.2 30.55)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -6600,7 +6600,7 @@
 	(via
 		(at 40 32.95)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -6798,7 +6798,7 @@
 	(via
 		(at 40 30.55)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -7284,7 +7284,7 @@
 	(via
 		(at 41.2 32.95)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -7626,7 +7626,7 @@
 	(via
 		(at 40 31.75)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -9624,7 +9624,7 @@
 	(via
 		(at 38.8 31.75)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -10335,7 +10335,7 @@
 	(via
 		(at 38.8 32.95)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -12486,7 +12486,7 @@
 	(via
 		(at 41.2 31.75)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")
@@ -12720,7 +12720,7 @@
 	(via
 		(at 38.8 30.55)
 		(size 0.5)
-		(drill 0.25)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(locked yes)
 		(net "GND")

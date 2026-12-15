@@ -17,8 +17,8 @@ and hardware/fab/stock.csv: today's JLCPCB stock, library type and price of ever
 quantity the order needs.
 
 Nothing here uploads or orders anything. Check JLCPCB's Gerber viewer and its parts placement preview
-before confirming an order: the rotations in the placement file follow the community table below and
-are a starting point, not a guarantee.
+before confirming an order: the rotations in the placement file were checked there for the array board
+(see ROTATION), not yet for the detector board or the coupon panel.
 """
 import csv
 import datetime
@@ -46,15 +46,27 @@ VCUT_LAYER = "User.1"          # V-cut lines are drawn here; JLCPCB wants them i
 # DRC flags that are known and accepted: the USB-C connector's library outline overhangs the board edge
 ACCEPTED = {"silk_edge_clearance"}
 
-# JLCPCB's part library does not always hold a part at the same zero rotation as KiCad's footprint.
-# These corrections are the ones in the Fabrication Toolkit plugin that JLCPCB's KiCad guide recommends
-# (bennymeg/Fabrication-Toolkit, transformations.csv), for the footprints used here. First match wins.
+# JLCPCB's part library does not always hold a part at the same zero rotation as KiCad's footprint, and
+# the offset belongs to the library part, not to the package: two JST XH headers here differ by half a
+# turn. The table started from the Fabrication Toolkit plugin that JLCPCB's KiCad guide recommends
+# (bennymeg/Fabrication-Toolkit, transformations.csv) and was then corrected against JLCPCB's own
+# placement preview for the array board on 2026-12-15, part by part. An entry marked "preview" was seen
+# correct there with the part number given; the others are still the toolkit's value. First match wins.
 ROTATION = [
+    (r"^LQFP-48", 270),                              # preview, C80488 STM32F072C8T6
     (r"^LQFP-", 270),
+    (r"^TSSOP-16", 270),                             # preview, C141782 ULN2003AIPWR
     (r"^TSSOP-", 270),
+    (r"^SOT-23-6", 270),                             # preview, C7519 USBLC6-2SC6 (the toolkit's 180 is a quarter turn out)
+    (r"^SOT-23-5", 180),                             # preview, C80670 LP5907MFX-3.3
     (r"^SOT-23", 180),
+    (r"^QFN-32", 270),                               # preview, PE44820 (the toolkit's 90 is half a turn out)
+    (r"^LFCSP-32", 270),                             # preview, C654681 ADF4351BCPZ
     (r"^QFN-", 90),
-    (r"^SW_SPST_B3", 90),
+    (r"^SW_SPST_B3", 90),                            # preview, C231329 B3U-1000P
+    (r"^PinHeader_2x05_P1\.27mm_Vertical_SMD", 90),  # preview, C2935458
+    (r"^PinHeader_1x05_P2\.54mm_Vertical", 90),      # preview, C492404
+    (r"^JST_XH_B5B-XH-A", 180),                      # preview, C157991 (C144394, the 3-pin one, needs none)
 ]
 
 
@@ -126,10 +138,15 @@ def bom_rows(board):
         lcsc = r["lcsc"] or bom.GENERIC.get((r["lib_id"], r["value"]), "")
         if not lcsc:
             raise SystemExit(f"{board} {r['ref']} ({r['value']}): no JLCPCB part number")
-        groups.setdefault((r["value"], r["footprint"].split(":")[-1], lcsc), []).append(r["ref"])
+        # One line per part number: JLCPCB will not take the same part on two lines (the RESET and
+        # BOOT buttons are one part with two schematic values)
+        g = groups.setdefault((lcsc, r["footprint"].split(":")[-1]), {"values": [], "refs": []})
+        g["refs"].append(r["ref"])
+        if r["value"] not in g["values"]:
+            g["values"].append(r["value"])
     key = lambda ref: (re.sub(r"\d+", "", ref), int(re.sub(r"\D", "", ref) or 0))
-    return sorted(((v, fp, lcsc, sorted(refs, key=key)) for (v, fp, lcsc), refs in groups.items()),
-                  key=lambda g: key(g[3][0]))
+    return sorted(((" / ".join(g["values"]), fp, lcsc, sorted(g["refs"], key=key)) for (lcsc, fp), g in groups.items()),
+                  key=lambda row: key(row[3][0]))
 
 
 def rotation(part):

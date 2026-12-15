@@ -24,7 +24,7 @@ KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 STD = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"
 LOCAL = os.path.join(ROOT, "hardware", "lib", "phased_array.pretty")
 FREEROUTING = os.path.expanduser("~/.kicad-mcp/freerouting.jar")
-VIA_D, VIA_DRILL = 0.6, 0.3
+VIA_D, VIA_DRILL = 0.6, 0.3       # no via hole is under 0.3 mm: JLCPCB charges extra below that
 W50, W70 = 0.36, 0.17
 
 
@@ -300,7 +300,7 @@ class Layout:
         self.fix(net, [c, (end[0] - o[0] * 0.05, end[1] - o[1] * 0.05), a], w)
         return a, b
 
-    def pin_via(self, ref, num, depth=0.6, lateral=0.0, w=0.2, d=0.5, drill=0.25):
+    def pin_via(self, ref, num, depth=0.6, lateral=0.0, w=0.2, d=0.5, drill=0.3):
         """Via under the body just inside a pin (packages with no exposed pad), with its track."""
         c, _end, inner, o = self.side(ref, num)
         net = self.pins[(ref, str(num))]
@@ -541,7 +541,7 @@ class Layout:
                     nx, ny = max(1, int(sx // pitch)), max(1, int(sy // pitch))
                     for i in range(nx):
                         for j in range(ny):
-                            self.via("GND", cx + (i - (nx - 1) / 2) * pitch, cy + (j - (ny - 1) / 2) * pitch, 0.5, 0.25)
+                            self.via("GND", cx + (i - (nx - 1) / 2) * pitch, cy + (j - (ny - 1) / 2) * pitch, 0.5, 0.3)
                     grounded.add(pkey(p))
                     continue
                 fx, fy = xy(f.GetPosition())
@@ -634,8 +634,8 @@ class Layout:
             [{"netclass": "Power", "pattern": n} for n in self.power_nets] +
             [{"netclass": "RF", "pattern": n} for n in sorted(self.rf_nets)])
         rules = pro["board"]["design_settings"]["rules"]
-        rules.update(min_track_width=0.127, min_clearance=0.127, min_via_diameter=0.45,
-                     min_through_hole_diameter=0.25, min_via_annular_width=0.1, min_copper_edge_clearance=0.3,
+        rules.update(min_track_width=0.127, min_clearance=0.127, min_via_diameter=0.5,
+                     min_through_hole_diameter=0.3, min_via_annular_width=0.1, min_copper_edge_clearance=0.3,
                      min_hole_clearance=0.2, min_hole_to_hole=0.25)
         with open(path, "w") as f:
             json.dump(pro, f, indent=2)
