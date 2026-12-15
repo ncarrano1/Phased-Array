@@ -523,7 +523,7 @@ It checks its own output: the Gerber set is complete, the number of drill hits e
 **Two things to check on JLCPCB's site before confirming an order:**
 
 - **Gerber viewer:** the outline is closed, the patches are on the top layer and everything else on the bottom, and, on the coupon panel, the two V-cut lines show in the outline layer.
-- **Parts placement preview:** pin 1 of every chip, and the direction of the LEDs, the USB protection chip, the regulators, the oscillator and the connectors. JLCPCB's library holds some parts at a different zero rotation from KiCad's footprints, and the offset belongs to the library part rather than the package. The placement file corrects for that with `ROTATION` in `fab.py`. The table started from the Fabrication Toolkit plugin that JLCPCB's KiCad guide recommends and was then checked part by part against JLCPCB's placement preview for the **array board** on 2026-12-15. Six entries were wrong or missing and are fixed: the PE44820 (half a turn out), the ADF4351, the USB protection chip, the SWD header and the coupon header (a quarter turn each), and the 5-pin stepper connector (half a turn, which would have reversed the motor plug). Every polarized part on the array board now shows correctly in the preview. The **detector board** has three parts the array board does not (the LNA, the AD8318 and its own connectors) and the **coupon panel** has not been loaded at all, so check those previews the same way. If a part is wrong there, add it to `ROTATION` and regenerate rather than turning it by hand in the viewer.
+- **Parts placement preview:** pin 1 of every chip, and the direction of the LEDs, the USB protection chip, the regulators, the oscillator and the connectors. JLCPCB's library holds some parts at a different zero rotation from KiCad's footprints, and the offset belongs to the library part rather than the package. The placement file corrects for that with `ROTATION` in `fab.py`. The table started from the Fabrication Toolkit plugin that JLCPCB's KiCad guide recommends and was then checked part by part against JLCPCB's placement preview for all three boards on 2026-12-15. Eight entries were wrong or missing and are fixed: the PE44820 (half a turn out), the ADF4351, the USB protection chip, the SWD header and the coupon header (a quarter turn each), the 5-pin stepper connector (half a turn, which would have reversed the motor plug), and on the detector board the AD8318 and the TRF37D73 LNA (a quarter turn each). All three boards have now been through the preview with the corrected file, and every polarized part shows with pin 1 where KiCad has it. If a part is ever wrong there, add it to `ROTATION` and regenerate rather than turning it by hand in the viewer.
 
 **Order settings**, with the option names on JLCPCB's quote form as read on 2026-12-15. Anything not listed stays at its default.
 
@@ -532,7 +532,7 @@ It checks its own output: the Gerber set is complete, the number of drill hits e
 | Base Material, Layers | FR-4, 4 |
 | Dimensions | filled in from the Gerbers: 250 × 110 mm (array), 90 × 80 mm (detector), 80 × 120 mm (coupons) |
 | PCB Qty | 5 (the minimum) |
-| Delivery Format | Single PCB for the array and detector boards. **Panel by Customer** for the coupon panel |
+| Different Design, Delivery Format | 1 and Single PCB for the array and detector boards. **3** for the coupon panel, which sets **Panel by Customer** |
 | PCB Thickness | 1.6 mm |
 | Material Type | FR4 TG135 (the default) |
 | Outer / Inner Copper Weight | 1 oz / 0.5 oz |
@@ -547,7 +547,7 @@ The quote for five bare array boards with these settings was $42.00 before shipp
 
 **Via holes.** An earlier version of these boards had 0.25 mm via holes under the chips. On the form that selects the next "min via hole size" option, which added $18.82, forced a material upgrade ($3.99) and a 4-wire Kelvin test ($18.36): $41 more on the array board alone. All via holes are now 0.3 mm or larger. No copper moved.
 
-**Assembly settings.** As set on the form for the array board on 2026-12-15:
+**Assembly settings.** As set on the form for all three boards on 2026-12-15:
 
 | Setting | Value |
 |---|---|
@@ -557,9 +557,22 @@ The quote for five bare array boards with these settings was $42.00 before shipp
 | Tooling holes | Added by JLCPCB |
 | Confirm Parts Placement | **Yes** |
 
-**Array board quote (2026-12-15).** With the settings above, HASL, five bare boards and two assembled, JLCPCB's final quote page shows **$343.59** before shipping and duties: PCB $42.00 and assembly $301.59, of which the parts are $228.60 and the extended-part fees $55.62. Nothing was added to the cart.
+**Quotes (2026-12-15).** JLCPCB's final quote page for each board, with the settings above, HASL, five bare boards and two assembled, before shipping and duties. Nothing was added to the cart.
+
+| Board | PCB | Assembly | of which parts | Total |
+|---|---|---|---|---|
+| Array board | $42.00 | $301.59 | $228.60 | **$343.59** |
+| Detector board | $8.00 | $97.41 | $41.39 | **$105.41** |
+| Coupon panel | $64.08 | $86.64 | $50.56 | **$150.72** |
+| All three | | | | **$599.72** |
+
+The coupon panel costs more than its size suggests because it holds three different designs. Declaring that on the form ("Different Design" 3, which also forces "Panel by Customer") adds a $33.08 panel charge to the PCB and $16.48 to the assembly; with one design declared the bare panel was $31.00. Its PCB Remark carries the V-cut note from the table above.
 
 ![JLCPCB quote for the array board](docs/fab/array_board_quote.png)
+
+![JLCPCB quote for the detector board](docs/fab/detector_board_quote.png)
+
+![JLCPCB quote for the coupon panel](docs/fab/coupons_quote.png)
 
 Not decided here: surface finish (ENIG is flatter for the 0.5 mm pitch chips, HASL is cheaper), board colour, and whether JLCPCB hand-solders the through-hole parts (SMAs, JST headers, pin headers) or you do. The script does not upload or order anything.
 
@@ -616,7 +629,7 @@ The ADF4351's reference input is now 1.7 mm long (it was 8.5 mm), straight from 
   - **Board flatness.** The front copper is only the patches while the back is a full pour, so the 250 mm array board may bow slightly. Adding front copper around the patches would change the antenna, so it is left alone.
   - **USB inrush.** About 32 µF (array) and 21 µF (detector) sit on VBUS; the USB 2.0 limit is 10 µF. Hosts rarely enforce it.
 - A 3D check of connector clearances against the motor mount and cables
-- JLCPCB quotes for the detector board and the coupon panel. The array board is quoted: **$343.59** on 2026-12-15 for 5 bare boards with 2 assembled, before shipping and duties (PCB $42.00; assembly $301.59, of which parts $228.60 and extended-part fees $55.62). Its placement rotations are checked in JLCPCB's preview; the other two boards' are not yet (see Ordering files)
+- Placing the order. All three boards are quoted ($599.72 together before shipping, see Ordering files) and their placement rotations are checked in JLCPCB's preview
 
 ## Repo layout
 
@@ -633,7 +646,7 @@ The ADF4351's reference input is now 1.7 mm long (it was 8.5 mm), straight from 
 - `pc/` — Python measurement software: board control, pattern cuts, beam tracking, REV calibration, phase table, plots against the model (`pc/README.md`)
 - `docs/schematics/` — schematic PDFs
 - `docs/layout/` — copper plots and 3D renders of each board
-- `docs/fab/` — the JLCPCB quote page for the array board
+- `docs/fab/` — the JLCPCB quote page for each board
 - `docs/hfss_patch_guide.md` — step-by-step HFSS guide for the patch: model, tuning, tolerance sweep, pattern export
 - `docs/ads_wilkinson_guide.md` — step-by-step ADS guide for the Wilkinson stage: LineCalc, circuit model, Momentum, targets
 - `docs/ads/` — ADS screenshots and native Data Display plots

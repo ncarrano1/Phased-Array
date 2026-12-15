@@ -17,8 +17,8 @@ and hardware/fab/stock.csv: today's JLCPCB stock, library type and price of ever
 quantity the order needs.
 
 Nothing here uploads or orders anything. Check JLCPCB's Gerber viewer and its parts placement preview
-before confirming an order: the rotations in the placement file were checked there for the array board
-(see ROTATION), not yet for the detector board or the coupon panel.
+before confirming an order. The rotations in the placement files were checked there for all three
+boards on 2026-12-15 (see ROTATION).
 """
 import csv
 import datetime
@@ -50,7 +50,7 @@ ACCEPTED = {"silk_edge_clearance"}
 # the offset belongs to the library part, not to the package: two JST XH headers here differ by half a
 # turn. The table started from the Fabrication Toolkit plugin that JLCPCB's KiCad guide recommends
 # (bennymeg/Fabrication-Toolkit, transformations.csv) and was then corrected against JLCPCB's own
-# placement preview for the array board on 2026-12-15, part by part. An entry marked "preview" was seen
+# placement preview for all three boards on 2026-12-15, part by part. An entry marked "preview" was seen
 # correct there with the part number given; the others are still the toolkit's value. First match wins.
 ROTATION = [
     (r"^LQFP-48", 270),                              # preview, C80488 STM32F072C8T6
@@ -62,6 +62,8 @@ ROTATION = [
     (r"^SOT-23", 180),
     (r"^QFN-32", 270),                               # preview, PE44820 (the toolkit's 90 is half a turn out)
     (r"^LFCSP-32", 270),                             # preview, C654681 ADF4351BCPZ
+    (r"^LFCSP-16", 270),                             # preview, C578694 AD8318ACPZ
+    (r"^Texas_DSG0008A_WSON-8", 270),                # preview, C2151367 TRF37D73
     (r"^QFN-", 90),
     (r"^SW_SPST_B3", 90),                            # preview, C231329 B3U-1000P
     (r"^PinHeader_2x05_P1\.27mm_Vertical_SMD", 90),  # preview, C2935458
