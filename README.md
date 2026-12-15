@@ -28,6 +28,16 @@ A 2.4 GHz, 1×4 electronically steered patch array, taken from simulation to a f
 - REV (rotating element electric field vector) calibration using power-only measurements
 - Coupons on the same panel: single phase shifter, Wilkinson divider, through line
 
+## Test setup (concept)
+
+![Test setup: array board on the turntable, detector board down the range](docs/setup/test_setup.png)
+
+The array board stands on edge on a frame that a 28BYJ-48 turns about a vertical axis, so the four patches sweep in azimuth past the detector board. Both boards connect to the PC over USB; the stepper and the home sensor plug into the array board. The second view is from the detector end, looking at the patches.
+
+![The same setup seen from the detector end](docs/setup/test_setup_from_detector.png)
+
+The board faces in these pictures are KiCad's 3D renders of the real layouts. The housing, frame and detector stand are a concept only: nothing mechanical has been designed or checked for clearance yet, and the frame would need to be plastic so it does not disturb the pattern. The range is drawn at 0.9 m so both ends fit; tests run at 2–3 m. `scripts/test_setup_render.py` makes both images.
+
 ## Status
 
 Schematics, BOM and layout of all three boards are done and have been through a design review (see Design review below). All three pass DRC with no violations and match their schematics. The array and detector boards have no unconnected nets. On the coupon panel KiCad lists two unconnected ground items: the grounds of its three strips, which are pulled back from the V-cuts and become separate boards when snapped apart. The only DRC flags left are the USB-C connector's library outline at the board edge, where the connector overhangs by design. The patch size and feed position in the layout are the HFSS design (below); the Wilkinson arm length is the ADS Momentum design (below).
@@ -497,6 +507,8 @@ All parts are on the back, so JLCPCB assembles one side, and nothing but the pat
 
 Patches, net ties, test pads and mounting holes are copper or holes, not parts, so they have no model. `render.sh` writes 3D top and bottom views (`*_3d_top.png`, `*_3d_bottom.png`) next to the copper plots.
 
+![The three boards, component side](docs/layout/boards_3d.png)
+
 **Patch dimensions** come from HFSS: 36.7 × 28.22 mm (matched at 2.410 GHz), with the feed 7.5 mm from centre (`gen_footprints.py`, and `PATCH_L` and `FEED` in `layout_array.py` and `layout_detector.py`).
 
 **Wilkinson arms:** `ARM = 18.85` (arm tops 18.10 mm above each junction) and `ARM_GAP = 0.75` in `layout_array.py` and `layout_coupons.py` are the ADS Momentum design. Change both together and rerun.
@@ -647,6 +659,7 @@ The ADF4351's reference input is now 1.7 mm long (it was 8.5 mm), straight from 
 - `docs/schematics/` — schematic PDFs
 - `docs/layout/` — copper plots and 3D renders of each board
 - `docs/fab/` — the JLCPCB quote page for each board
+- `docs/setup/` — concept renders of the test setup; `scripts/test_setup_render.py` makes them
 - `docs/hfss_patch_guide.md` — step-by-step HFSS guide for the patch: model, tuning, tolerance sweep, pattern export
 - `docs/ads_wilkinson_guide.md` — step-by-step ADS guide for the Wilkinson stage: LineCalc, circuit model, Momentum, targets
 - `docs/ads/` — ADS screenshots and native Data Display plots
